@@ -1,0 +1,26 @@
+:host { display: block; }
+.hero { min-height: 330px; display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; position: relative; overflow: hidden; padding: 2.7rem 3rem; border: 1px solid var(--line); background: radial-gradient(ellipse at 83% 50%, rgba(130,61,66,.17), transparent 42%), linear-gradient(115deg, #1d1c1a 5%, #191817 72%, #211b1a); }
+.hero::after { content: ''; position: absolute; inset: 0; opacity: .12; pointer-events: none; background-image: linear-gradient(30deg, transparent 49.7%, var(--bronze) 50%, transparent 50.3%), linear-gradient(150deg, transparent 49.7%, var(--bronze) 50%, transparent 50.3%); background-size: 48px 84px; mask-image: linear-gradient(90deg, transparent 55%, #000); }
+.hero-copy { position: relative; z-index: 1; max-width: 560px; }
+.eyebrow { color: var(--bronze); font-size: .68rem; letter-spacing: .17em; margin: 0 0 1.2rem; }
+.eyebrow span { display: inline-block; width: 18px; height: 1px; margin: 0 .5rem .2rem 0; background: var(--bronze); }
+h1 { color: var(--ivory); font: 500 clamp(2.6rem, 5vw, 4.3rem)/.99 var(--font-display); letter-spacing: -.035em; margin: 0; }
+h1 em { color: var(--bronze); font-weight: 400; }
+.intro { color: var(--text-muted); line-height: 1.7; font-size: .95rem; max-width: 480px; margin: 1.3rem 0 1.25rem; }
+.hero-note { display: flex; align-items: flex-start; gap: .75rem; color: var(--ivory); font-size: .8rem; line-height: 1.55; }
+.hero-note > span:first-child { color: var(--bronze); font-size: 1.1rem; }
+.hero-note small { color: var(--text-muted); }
+.sigil { justify-self: center; position: relative; z-index: 1; color: var(--bronze); text-align: center; }
+.sigil-ring { width: 190px; height: 190px; border: 1px solid rgba(180,154,96,.4); border-radius: 50%; outline: 1px solid rgba(180,154,96,.13); outline-offset: 9px; display: grid; place-items: center; position: relative; }
+.sigil-ring::before,.sigil-ring::after { content: ''; position: absolute; inset: 17px; border: 1px solid rgba(180,154,96,.19); transform: rotate(45deg); }
+.sigil-ring::after { transform: rotate(0deg); border-radius: 50%; }
+.sigil-ring span { font-size: 5.5rem; opacity: .78; }
+.sigil-ring i { position: absolute; top: 16px; font-size: 1.1rem; font-style: normal; }
+.sigil small { display: block; font-size: .53rem; letter-spacing: .2em; margin-top: 1.6rem; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin: 2.5rem 0 1rem; }
+.section-heading .eyebrow { margin-bottom: .5rem; }
+.section-heading h2 { color: var(--ivory); font: 500 1.65rem var(--font-display); margin: 0; }
+.section-heading > span { color: var(--text-faint); font-size: .65rem; letter-spacing: .12em; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; }
+.pillars p { color: var(--text-muted); line-height: 1.6; font-size: .84rem; }
+@media (max-width: 840px) { .hero { grid-template-columns: 1fr; padding: 2rem; } .sigil { display: none; } .pillars { grid-template-columns: 1fr; } }

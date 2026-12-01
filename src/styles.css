@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  color-scheme: dark;
+  --charcoal: #151515;
+  --stone: #292724;
+  --surface-raised: #201f1c;
+  --ivory: #D8CEB7;
+  --bronze: #B49A60;
+  --crimson: #823D42;
+  --line: rgba(216, 206, 183, .12);
+  --text-muted: #aaa394;
+  --text-faint: #777367;
+  --font-display: 'Libre Baskerville', Georgia, serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--charcoal); }
+button, a { font: inherit; }
+::selection { background: rgba(130, 61, 66, .65); color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }

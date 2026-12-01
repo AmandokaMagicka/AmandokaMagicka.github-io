@@ -1,0 +1,35 @@
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" routerLink="/" aria-label="Amandoka Magicka, início">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-copy"><strong>Amandoka</strong><small>MAGICKA</small></span>
+    </a>
+
+    <div class="sidebar-rule"></div>
+    <p class="nav-label">JORNADA</p>
+    <nav class="primary-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="nav-icon" aria-hidden="true">⌂</span> Início
+      </a>
+      <a routerLink="/sobre" routerLinkActive="active">
+        <span class="nav-icon" aria-hidden="true">✧</span> Sobre o projeto
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Projeto em construção</span>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <span class="breadcrumb">AMANDOKA MAGICKA <span aria-hidden="true">/</span> <strong>UM MUNDO A SER ESCRITO</strong></span>
+      <span class="local-badge"><span aria-hidden="true">◈</span> EXPERIÊNCIA LOCAL</span>
+    </header>
+    <div class="page-content">
+      <router-outlet />
+    </div>
+    <footer class="app-footer"><span>Um mundo à espera de ser escrito.</span><span>EDIÇÃO DE FUNDAÇÃO</span></footer>
+  </main>
+</div>

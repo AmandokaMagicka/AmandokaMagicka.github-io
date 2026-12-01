@@ -1,0 +1,9 @@
+import { Routes } from '@angular/router';
+import { AboutPage } from './features/home/about-page';
+import { HomePage } from './features/home/home-page';
+
+export const routes: Routes = [
+  { path: '', component: HomePage, title: 'Início | Amandoka Magicka' },
+  { path: 'sobre', component: AboutPage, title: 'Sobre | Amandoka Magicka' },
+  { path: '**', redirectTo: '' },
+];

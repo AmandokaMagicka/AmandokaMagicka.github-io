@@ -1,0 +1,52 @@
+# Dependencies
+/node_modules/
+
+# Angular cache, test coverage, and build output
+/.angular/cache/
+/dist/
+/out-tsc/
+/coverage/
+/bazel-out/
+
+# Temporary files and logs
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+~$*
+
+# Environment and local credential files
+.env
+.env.*
+!.env.example
+/.npmrc
+.gh-token
+.github-token
+*.token
+credentials.json
+secrets.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+
+# IDE settings (keep shared VS Code recommendations and tasks)
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+
+# Miscellaneous OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+node_modules
