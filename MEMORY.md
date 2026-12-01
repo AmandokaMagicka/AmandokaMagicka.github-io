@@ -21,3 +21,8 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 ## Ambiente de desenvolvimento nesta máquina
 
 Node.js não estava disponível no PATH. Para validar a F00, foi baixada a distribuição portátil Node.js 26.14.0 em `%LOCALAPPDATA%\AmandokaMagicka\node-v26.14.0-win-x64`; esse caminho é local à máquina e não é requisito do repositório.
+
+## Publicação
+
+- GitHub Pages: https://amandokamartins.github.io/amandoka-magicka/ (público; fonte em `main`).
+- Workflow `.github/workflows/pages.yml`; primeiro deploy confirmado com sucesso na execução 46751214670. Cada push em `main` publica a versão compilada.
