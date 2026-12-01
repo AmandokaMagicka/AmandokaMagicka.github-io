@@ -3,15 +3,19 @@
 ## Estrutura
 
 ```text
-src/app/
-├── core/
-│   ├── services/   # integrações de infraestrutura
-│   └── storage/    # persistência local versionada
-├── features/home/  # páginas da fundação
-├── features/profile/ # perfil local
-├── core/profile/   # modelo e regras do perfil
-├── shared/components/
-└── app.config.ts   # provedores globais
+src/
+├── engine/dice/   # motor TypeScript puro, independente de Angular
+└── app/
+    ├── core/
+    │   ├── dice/      # persistência do histórico local
+    │   ├── profile/   # modelo e regras do perfil
+    │   ├── services/  # integrações de infraestrutura
+    │   └── storage/   # persistência local versionada
+    ├── features/dice/ # interface de dados e rolagens
+    ├── features/home/ # páginas da fundação
+    ├── features/profile/ # perfil local
+    ├── shared/components/
+    └── app.config.ts  # provedores globais
 ```
 
 ## Limites
@@ -20,10 +24,15 @@ src/app/
 - Serviços em `core` não dependem de componentes.
 - `LocalStorageService` oferece `get`, `set` e `remove` com envelope de versão 1. Valores inválidos ou de outra versão são removidos e lidos como ausentes.
 - LocalProfileService mantém o perfil local no LocalStorage, preserva createdAt ao editar e valida nome/avatar fora da apresentação. Os avatares são opções pré-definidas, sem imagens persistidas.
+- `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20.
+- Limites do motor: 100 dados por rolagem e modificador absoluto de 1.000.000. Vantagem/desvantagem aceita somente um `1d20`, lança duas faces e seleciona o maior/menor.
+- `DiceHistoryService` usa `LocalStorageService`, filtra entradas inválidas ao ler e conserva no máximo 100 resultados.
 - `PublicDataService` lê JSON tipado via `HttpClient`. Requer URL base explícita e aceita somente caminhos relativos terminados em `.json`.
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
-- Rotas atuais: `/`, `/sobre` e `/perfil`; caminhos desconhecidos redirecionam para `/`.
+- Rotas atuais: `/`, `/sobre`, `/perfil` e `/dados`; caminhos desconhecidos redirecionam para `/`.
 - O workflow `.github/workflows/pages.yml` publica o build estático no GitHub Pages a cada push em `main`; o build de Pages usa `/amandoka-magicka/` como base e duplica o shell em `404.html` para fallback de rotas.
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
+
+Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).

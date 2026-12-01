@@ -9,3 +9,4 @@
 - As fontes atuais podem carregar do Google Fonts; há fontes locais de fallback.
 
 - A página de perfil usa as superfícies, tipografia e acentos da paleta existente; os avatares são glifos estilizados por CSS, sem imagens persistidas.
+- A página de dados mantém a paleta escura, superfícies de pedra e destaques em bronze; as faces animam com CSS e respeitam a preferência de movimento reduzido.

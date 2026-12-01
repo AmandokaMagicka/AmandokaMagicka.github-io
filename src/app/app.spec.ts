@@ -46,4 +46,17 @@ describe('App', () => {
     expect(rendered.querySelector('a[routerLink="/perfil"]')?.textContent).toContain('Perfil local');
     expect(rendered.querySelector('h1')?.textContent).toContain('Perfil local');
   });
+
+  it('navigates to the dice roller from the application shell', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/dados');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('a[routerLink="/dados"]')?.textContent).toContain('Dados');
+    expect(rendered.querySelector('h1')?.textContent).toContain('Dados & rolagens');
+  });
 });
