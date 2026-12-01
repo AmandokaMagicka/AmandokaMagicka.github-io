@@ -5,7 +5,7 @@ Estados possíveis: **planejada**, **em andamento**, **concluída**. Só marque 
 | ID | Funcionalidade | Estado |
 |---|---|---|
 | F00 | Fundação do projeto | Concluída — 8 testes aprovados, build de produção e smoke test HTTP local aprovados |
-| F01 | Perfil local | Planejada |
+| F01 | Perfil local | Concluída — 13 testes aprovados; build de produção aprovado |
 | F02 | Motor de dados e rolagens | Planejada |
 | F03 | Motor de regras D&D 2024 | Planejada |
 | F04 | Criação de personagens | Planejada |

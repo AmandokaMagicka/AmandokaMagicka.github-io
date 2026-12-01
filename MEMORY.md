@@ -15,8 +15,10 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 
 ## Estado atual
 
+- F01 — Perfil local: concluída; criação, edição e exclusão confirmada; nome e avatar validados; data de criação preservada; dados restaurados pelo LocalStorageService. 5 arquivos de teste, 13 testes aprovados; build de produção sem erros.
+- Próxima etapa: F02 não iniciada. Aguardar aprovação explícita.
+
 - F00 — Fundação: concluída. 3 arquivos de teste, 8 testes aprovados; build de produção sem erros; servidor local respondeu HTTP 200 em `/` e `/sobre`.
-- Próxima etapa: nenhuma iniciada. Aguardar aprovação explícita.
 
 ## Ambiente de desenvolvimento nesta máquina
 

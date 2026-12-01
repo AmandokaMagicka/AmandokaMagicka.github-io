@@ -7,3 +7,5 @@
 - A fundação já inclui shell responsivo, navegação lateral em desktop e navegação compacta em telas estreitas.
 - Elementos e ornamentos são feitos em HTML/CSS. Nenhuma ação depende de texto embutido em imagem.
 - As fontes atuais podem carregar do Google Fonts; há fontes locais de fallback.
+
+- A página de perfil usa as superfícies, tipografia e acentos da paleta existente; os avatares são glifos estilizados por CSS, sem imagens persistidas.

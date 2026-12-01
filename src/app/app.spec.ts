@@ -33,4 +33,17 @@ describe('App', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent)
       .toContain('Um grimório em construção');
   });
+
+  it('navigates to the local profile page from the application shell', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/perfil');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('a[routerLink="/perfil"]')?.textContent).toContain('Perfil local');
+    expect(rendered.querySelector('h1')?.textContent).toContain('Perfil local');
+  });
 });
