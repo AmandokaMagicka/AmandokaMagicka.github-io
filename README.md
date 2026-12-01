@@ -32,6 +32,12 @@ npm test -- --no-watch
 npm run build
 ```
 
+## Publicação no GitHub Pages
+
+O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) compila e publica o site a cada push em `main`; também pode ser iniciado manualmente pela aba **Actions**. O build aplica o caminho do repositório e gera `404.html` para manter as rotas Angular funcionando ao recarregar a página.
+
+Endereço do site: <https://amandokamartins.github.io/amandoka-magicka/>.
+
 ## Dados públicos
 
 O serviço `PublicDataService` só faz requisições quando `PUBLIC_DATA_BASE_URL` recebe uma URL explícita. O valor padrão é `null`; nenhum repositório público foi definido ainda. Os testes usam respostas JSON locais simuladas pelo cliente HTTP de teste.

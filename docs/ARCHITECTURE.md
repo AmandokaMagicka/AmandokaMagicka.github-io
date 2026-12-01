@@ -21,5 +21,6 @@ src/app/
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
 - Rotas atuais: `/` e `/sobre`; caminhos desconhecidos redirecionam para `/`.
+- O workflow `.github/workflows/pages.yml` publica o build estático no GitHub Pages a cada push em `main`; o build de Pages usa `/amandoka-magicka/` como base e duplica o shell em `404.html` para fallback de rotas.
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
