@@ -101,3 +101,7 @@ Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md).
 
 ## F02-R4 — fronteira da física 3D
 `ArcaneDiceTable` encapsula a dependência visual Dice Box e só inicializa após solicitação explícita de rolagem. A página passa a expressão/modo, recebe faces encerradas e encaminha os valores a `resolveDiceRollFromFaces`; fallback chama o motor aleatório normal. Os assets MIT do tema são servidos de `public/assets/dice-box/`, e o caminho via `document.baseURI` atende subdiretórios do GitHub Pages. O bundle e renderer são lazy; não afetam outras rotas.
+
+## F04-B — referências de classe e espécie
+
+`src/engine/characters/class-species.ts` é uma regra TypeScript pura. Deriva opções de classe/espécie/subclasse dos catálogos carregados por `CatalogDataService`, usa `toEngineClassReference` do adaptador F03 e `effectiveAbilityScore` do motor F03-A. `validateCharacter` aplica validação estrutural a rascunhos; `validatePlayableCharacter` exige espécie/classe, limite de nível, subclassificação no marco SRD e elegibilidade de multiclasse. Concessões e características não são executadas nesta etapa.

@@ -10,6 +10,7 @@ import { characterProficiencyBonus, ProficiencyGrant, SkillName, validateProfici
 import { RecoverableResource, createRestState } from '../rules/rests';
 import { CatalogCategory, CatalogFile, CatalogManifest } from '../catalog/catalog-types';
 import { toEngineClassReference } from '../catalog/catalog-adapters';
+import { validateClassSpeciesChoices } from './class-species';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -169,10 +170,21 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
   validateReferences(character, index);
   validateCharacterState(character);
   if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);
+  else {
+    const issue = validateClassSpeciesChoices(character, index);
+    if (issue) throw new CharacterValidationError(issue.message, issue.code);
+  }
   return character;
 }
 
 export function validatePlayableCharacter(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  const classSpeciesIssue = validateClassSpeciesChoices(character, index, true);
+  if (classSpeciesIssue) {
+    const message = classSpeciesIssue.code === 'incomplete'
+      ? `Rascunho incompleto: ${classSpeciesIssue.message}`
+      : classSpeciesIssue.message;
+    throw new CharacterValidationError(message, classSpeciesIssue.code);
+  }
   if (!validText(character.name) || !Number.isSafeInteger(character.experience) || character.experience < 0
     || !character.species || !character.background || !character.abilities || !character.hitPoints || !character.armorClassSetup
     || !character.movement || getCharacterLevel(character) < 1 || getCharacterLevel(character) > 20) {

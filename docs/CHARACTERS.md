@@ -27,3 +27,11 @@ O migrador aceita o formato legado v0 e a coleção não versionada `records`. E
 A forma cobre origem, classe, XP/nível, seis atributos, proficiências, PV, Dados de Vida, CA, movimento, idiomas, talento e equipamento descritos em Character Creation, Level Advancement, Ability Scores, Proficiency, Armor Class e Equipment do [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf). F04-A não implementa escolhas automáticas nem executa características, magias ou efeitos de itens. A progressão de XP/nível continua manual: o motor existente não contém uma política de progressão de personagem completa.
 
 F04-A não cria interface, galeria, miniaturas ou integração com perfil/campanha. Não altera imagens nem persiste conteúdo visual binário.
+
+## F04-B — escolha de classe e espécie
+
+O módulo puro `src/engine/characters/class-species.ts` fornece opções diretamente do índice dos catálogos F03-G. Só oferece classes reconhecidas pelo adaptador de classe/dados de vida F03-D; espécie e subclasse permanecem IDs do catálogo, sem cópia de dados nem aplicação automática de características. A subclasse é filtrada pelo vínculo estável `subclass_of.key` e exigida a partir do 3º nível. O total de níveis não pode exceder 20.
+
+A validação de multiclasse usa os pré-requisitos do SRD 5.2.1, p. 25: valor 13 nos atributos exigidos por cada classe, incluindo a alternativa do Guerreiro e os pares de Monge, Paladino e Patrulheiro. Consulta o valor efetivo pelo motor F03-A. Como depende de atributos distribuídos, a elegibilidade de multiclasse só fica validável quando F04-D fornecer esses valores. Rascunhos podem manter escolhas incompletas.
+
+Esta etapa limita-se a modelos, opções e validação: não inclui interface, concessões automáticas ou progressão de características.
