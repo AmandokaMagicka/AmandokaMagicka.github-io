@@ -37,3 +37,14 @@ Fontes oficiais consultadas:
 
 - [SRD 5.2.1 (PDF), D&D Beyond/Wizards of the Coast](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf)
 - [Hub do System Reference Document, D&D Beyond](https://www.dndbeyond.com/srd)
+
+## F02-R3 — Mesa arcana e classificação contextual (2026-12-02)
+
+A página `/dados` apresenta configuração e mesa em painéis compactos, com círculo arcano em CSS e silhuetas SVG originais para d4, d6, d8, d10, d12, d20 e d100. As faces exibidas são os resultados já produzidos pelo motor; a animação CSS não participa do sorteio. A mesa oferece animação, som sintetizado pela Web Audio API, volume, ação instantânea e tela cheia. Movimento reduzido desativa o giro animado.
+
+O seletor distingue rolagem livre, teste de atributo, teste de resistência e ataque. Contextos de regra usam d20 normal e exigem CD/CA informada pela pessoa usuária; natural 20/1 só define crítico/erro automático em ataque. Testes comuns comparam o total com CD sem exceções automáticas por face. A rolagem livre preserva os sete dados, três modalidades e a extensão manual de conjuntos completos já autorizada em F02-R2. Seu histórico continua local e clicável para rever faces e totais sem rolar novamente.
+
+Referência de experiência consultada em 2026-12-02: [Rolagem de Dados para RPG, Club Martech](https://clubmartech.com.br/ferramenta/jogar-dados-online/). Foram adaptadas a proximidade entre configuração, ação, resultado e histórico e a consulta de rolagens anteriores; identidade, arte, textos e regras são próprios do Amandoka Magicka.
+
+Validação F02-R3 (2026-12-02): 12 testes focados em `/dados` passaram. A suíte completa executou 312 testes: 310 passaram e 2 falharam nos testes preexistentes de `local-account.service.spec.ts` (arquivos locais não rastreados e fora desta funcionalidade). Build de produção aprovado; permanece o aviso CSS preexistente da home (7,97 kB para orçamento recomendado de 4 kB). `git diff --check` aprovado com avisos de conversão LF/CRLF. Capturas reais Edge de estado inicial: `artifacts/dice-table-desktop.png` e `artifacts/dice-table-mobile-390css.png`; a mesa foi inspecionada nas duas larguras. Testes de áudio/tela cheia em navegador não foram automatizados. Aprovação visual final continua dependendo da Criadora.
+Validação complementar em 2026-12-02: a suíte combinada mais recente executou 317 testes em 28 arquivos e todos passaram, incluindo os testes locais de conta mencionados na execução inicial. Build de produção e git diff --check também passaram; o aviso CSS da home permanece.

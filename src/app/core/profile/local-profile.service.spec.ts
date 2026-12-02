@@ -1,5 +1,6 @@
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfileService } from './local-profile.service';
+import { LocalAccountService } from './local-account.service';
 
 describe('LocalProfileService', () => {
   let service: LocalProfileService;
@@ -85,5 +86,22 @@ describe('LocalProfileService', () => {
       profileVersion: 2, avatarSource: 'preset', creatorIdentity: null,
     });
     expect(service.profile).toMatchObject({ avatar: 'zodiac-leo', zodiacId: 'zodiac-leo' });
+  });
+
+  it('stores profiles per signed-in local account', async () => {
+    const accounts = new LocalAccountService(storage);
+    const profiles = new LocalProfileService(storage, accounts);
+    await accounts.register('Morgana', 'a long test passphrase');
+    const morgana = profiles.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    accounts.signOut();
+
+    await accounts.register('Selene', 'another long passphrase');
+    expect(profiles.profile).toBeNull();
+    const selene = profiles.save('Selene', 'neutral', undefined, { zodiacId: 'zodiac-pisces' });
+
+    accounts.signOut();
+    await accounts.login('Morgana', 'a long test passphrase');
+    expect(profiles.profile).toEqual(morgana);
+    expect(profiles.profile).not.toEqual(selene);
   });
 });

@@ -5,6 +5,8 @@ import { LocalStorageService } from '../storage/local-storage.service';
 export interface DiceHistoryEntry {
   createdAt: string;
   result: DiceRollResult;
+  context?: 'free' | 'check' | 'save' | 'attack';
+  target?: number | null;
 }
 
 export const DICE_HISTORY_STORAGE_KEY = 'amandoka-magicka.dice-history';
@@ -20,8 +22,8 @@ export class DiceHistoryService {
     return stored.filter(isHistoryEntry).slice(0, MAX_DICE_HISTORY_ENTRIES);
   }
 
-  add(result: DiceRollResult): DiceHistoryEntry[] {
-    const next = [{ createdAt: new Date().toISOString(), result }, ...this.history]
+  add(result: DiceRollResult, context: DiceHistoryEntry['context'] = 'free', target: number | null = null): DiceHistoryEntry[] {
+    const next = [{ createdAt: new Date().toISOString(), result, context, target }, ...this.history]
       .slice(0, MAX_DICE_HISTORY_ENTRIES);
     this.storage.set(DICE_HISTORY_STORAGE_KEY, next);
     return next;
@@ -48,7 +50,9 @@ function isHistoryEntry(value: unknown): value is DiceHistoryEntry {
       : rolls.length === count * 2
         && kept.length === count
         && sameFaces(kept, selectKeptSet(rolls, count, mode)));
-  return typeof result['expression'] === 'string'
+  const validContext = value['context'] === undefined || value['context'] === 'free' || value['context'] === 'check' || value['context'] === 'save' || value['context'] === 'attack';
+  const validTarget = value['target'] === undefined || value['target'] === null || (typeof value['target'] === 'number' && Number.isSafeInteger(value['target']));
+  return validContext && validTarget && typeof result['expression'] === 'string'
     && typeof count === 'number'
     && Number.isInteger(count)
     && count >= 1

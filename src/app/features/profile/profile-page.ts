@@ -1,7 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LocalProfileService } from '../../core/profile/local-profile.service';
+import { LocalAccountService } from '../../core/profile/local-account.service';
+import { VisualPreferencesService } from '../../core/profile/visual-preferences.service';
 import { LocalProfile, PROFILE_AVATARS, ProfileAvatar, ProfileImageSelection, ProfileValidationErrors, validateProfile } from '../../core/profile/local-profile';
 import { PROFILE_AVATAR_GROUPS, findProfileAvatar } from '../../core/profile/profile-avatars';
 import { ProfileImageService } from '../../core/profile/profile-image.service';
@@ -34,7 +36,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           @else { <p>Nenhum perfil salvo neste navegador.</p><div class="actions"><button class="primary-button" type="button" (click)="startCreation()">Criar perfil</button><button type="button" (click)="cancelFlow()">Cancelar</button></div> }
         </section>
       }
-      @if (mode === 'create' && storedProfile) {
+      @if (mode === 'create' && storedProfile?.zodiacId) {
         <section class="editor"><p>Já existe um perfil salvo neste navegador. Entre para retomá-lo e preserve os dados existentes.</p><button class="primary-button" type="button" (click)="startLogin()">Entrar</button><button type="button" (click)="cancelFlow()">Cancelar</button></section>
       }
       @if (profile && mode === 'view') {
@@ -93,23 +95,48 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
         @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda não estão integrados; marcos de tempo consideram somente uso visível.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><span class="achievement-mark" aria-hidden="true">{{ rarityIcon(achievement.rarity) }}</span><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} · Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} · Bloqueada</small> }</div></article> }</div></section> }
         @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Coleção</h2><p class="subtle">Suas miniaturas e recompensas cosméticas aparecerão aqui quando forem conquistadas.</p></section> }
         @if (activeTab === 'history') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Histórico de aventuras</h2><p class="subtle">Suas campanhas aparecerão aqui quando o sistema de aventuras estiver disponível.</p></section> }
-        @if (activeTab === 'settings') { <section class="legacy-panel"><p class="eyebrow">PREFERÊNCIAS LOCAIS</p><h2>Configurações</h2><label class="audio-toggle"><input type="checkbox" [checked]="audioPreferences.enabled" (change)="updateAudio({ enabled: $any($event.target).checked })" /> Sons de conquistas</label><label class="audio-toggle" for="profile-volume">Volume: {{ (audioPreferences.volume * 100) | number:'1.0-0' }}%</label><input id="profile-volume" type="range" min="0" max="100" step="1" [value]="audioPreferences.volume * 100" (input)="updateAudio({ volume: +$any($event.target).value / 100 })" /></section> }
+        @if (activeTab === 'settings') {
+          <section class="legacy-panel">
+            <p class="eyebrow">PREFERÊNCIAS DA CONTA</p><h2>Configurações</h2>
+            <h3>Preferências visuais</h3>
+            <label class="audio-toggle"><input type="checkbox" [checked]="visualPreferences.reducedMotion" (change)="visualPreferences.setReducedMotion($any($event.target).checked)" /> Reduzir animações</label>
+            <label class="audio-toggle"><input type="checkbox" [checked]="audioPreferences.enabled" (change)="updateAudio({ enabled: $any($event.target).checked })" /> Sons de conquistas</label>
+            <label class="audio-toggle" for="profile-volume">Volume: {{ (audioPreferences.volume * 100) | number:'1.0-0' }}%</label>
+            <input id="profile-volume" type="range" min="0" max="100" step="1" [value]="audioPreferences.volume * 100" (input)="updateAudio({ volume: +$any($event.target).value / 100 })" />
+            <button type="button" class="secondary-button" (click)="testNotification()">Testar notificação</button>
+            @if (accounts.signedIn) {
+              <div class="account-security">
+                <h3>Alterar senha</h3>
+                <label for="current-password">Senha atual</label><input id="current-password" type="password" autocomplete="current-password" [(ngModel)]="accountCurrentPassword" />
+                <label for="new-password">Nova senha</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" [(ngModel)]="accountNewPassword" />
+                <label for="confirm-new-password">Confirmar nova senha</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" [(ngModel)]="accountConfirmPassword" />
+                @if (accountMessage) { <p role="status">{{ accountMessage }}</p> }
+                <button class="secondary-button" type="button" (click)="changeAccountPassword()">Salvar nova senha</button>
+              </div>
+              <div class="account-security danger-zone"><h3>Excluir conta</h3><p>Remove o acesso local e o perfil salvo neste navegador.</p><button class="delete-button" type="button" (click)="deleteAccount()">Excluir conta</button></div>
+            }
+          </section>
+        }
       }
 
-      @if ((mode === 'create' && !storedProfile) || (mode === 'edit' && profile)) {
+      @if ((mode === 'create' && !storedProfile?.zodiacId) || (mode === 'edit' && profile)) {
       <section class="editor" aria-labelledby="editor-title">
         <p class="eyebrow">{{ profile ? 'PERSONALIZAÇÃO' : 'PRIMEIROS PASSOS' }}</p>
         <h2 id="editor-title">{{ profile ? 'Editar perfil' : 'Criar perfil' }}</h2>
+        @if (!profile && accounts.activeNickname) { <p class="subtle">Conta: <strong>{{ accounts.activeNickname }}</strong></p> }
         <nav class="creation-progress" aria-label="Etapas do perfil">
-          @for (step of creationSteps; track step.id) { <button type="button" [class.current]="creationStep === step.id" [attr.aria-current]="creationStep === step.id ? 'step' : null" (click)="goToStep(step.id)"><span>{{ step.id }}</span>{{ step.label }}</button> }
+          @for (step of creationSteps; track step.id) { @if (mode === 'edit' || step.id !== 1) { <button type="button" [class.current]="creationStep === step.id" [attr.aria-current]="creationStep === step.id ? 'step' : null" (click)="goToStep(step.id)"><span>{{ step.id }}</span>{{ step.label }}</button> } }
         </nav>
         <form (ngSubmit)="save()" #profileForm="ngForm" novalidate>
-          @if (creationStep === 1) {
+          @if (creationStep === 1 && mode === 'edit') {
+          @if (accounts.signedIn) { <p>Nickname da conta: <strong>{{ accounts.activeNickname }}</strong></p> }
+          @else {
           <label for="username">Nome de usuário</label>
           <input id="username" name="username" [(ngModel)]="username" (ngModelChange)="clearErrors()" required minlength="2" maxlength="24" autocomplete="nickname" aria-describedby="username-hint username-error reserved-explanation" />
           <small id="username-hint" class="hint">De 2 a 24 caracteres. Nicknames que imitem a Criadora são reservados.</small>
           @if (errors.username) { <small id="username-error" class="error" role="alert">{{ reservedMessage || errors.username }}</small> }
           @if (reservedExplanation) { <small id="reserved-explanation" class="reserved-explanation" role="status">{{ reservedExplanation }}</small> }
+          }
           <div class="step-actions"><button type="button" class="primary-button" (click)="nextStep()">Continuar para a foto</button></div>
           }
 
@@ -136,7 +163,6 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             }
           </fieldset>
 
-          @if (profile) {
             <fieldset class="image-source-fieldset">
               <legend>Imagem de capa</legend>
               <label class="upload-label" for="cover-image">{{ coverPreviewUrl ? 'Substituir capa' : 'Enviar capa' }}</label>
@@ -145,7 +171,6 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
               @if (coverPreviewUrl) { <div class="image-preview"><img class="cover-preview" [src]="coverPreviewUrl" alt="Pré-visualização da capa" /><button type="button" class="remove-image-button" (click)="removeCover()">Remover capa</button></div> }
               @if (coverError) { <small class="error" role="alert">{{ coverError }}</small> }
             </fieldset>
-          }
 
           <div class="actions"><button type="button" class="secondary-button" (click)="previousStep()">Voltar</button><button type="button" class="primary-button" (click)="nextStep()">Continuar para a identidade</button></div>
           }
@@ -164,18 +189,18 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           }
 
           @if (creationStep === 4) {
-
-          <fieldset class="audio-settings">
-            <legend>Notificações e áudio</legend>
-            <label class="audio-toggle"><input type="checkbox" [ngModel]="audioPreferences.enabled" name="achievement-sounds" (ngModelChange)="updateAudio({ enabled: $event })" /> Sons de conquistas</label>
-            <label class="audio-toggle" for="achievement-volume">Volume: {{ (audioPreferences.volume * 100) | number:'1.0-0' }}%</label>
-            <input id="achievement-volume" name="achievement-volume" type="range" min="0" max="100" step="1" [ngModel]="audioPreferences.volume * 100" (ngModelChange)="updateAudio({ volume: $event / 100 })" />
-            <button type="button" class="secondary-button" (click)="testNotification()">Testar notificação</button>
-          </fieldset>
+          <section class="profile-finish-preview" aria-label="Prévia do perfil">
+            <p class="eyebrow">PRÉVIA DO PERFIL</p>
+            @if (coverPreviewUrl) { <img class="cover-preview" [src]="coverPreviewUrl" alt="Prévia da imagem de capa" /> }
+            @if (imageSource === 'custom' && imagePreviewUrl) { <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Prévia da foto de perfil" /> }
+            @else { <span class="avatar avatar-large" aria-hidden="true">◉</span> }
+            <h3>{{ accounts.activeNickname || username }}</h3>
+            @if (chosenZodiacId) { <p>{{ symbolName(chosenZodiacId) }}@if (chosenArcanaId) { · {{ symbolName(chosenArcanaId) }} }</p> }
+          </section>
 
           <div class="actions">
             <button type="button" class="secondary-button" (click)="previousStep()">Voltar</button>
-            <button class="primary-button" type="submit" [disabled]="!chosenZodiacId">{{ profile ? 'Salvar alterações' : 'Criar perfil' }}</button>
+            <button class="primary-button" type="submit" [disabled]="!chosenZodiacId">{{ profile ? 'Salvar alterações' : 'Finalizar perfil' }}</button>
             @if (profile) { <button class="delete-button" type="button" (click)="deleteProfile()">Excluir perfil</button> }
           </div>
           }
@@ -204,12 +229,18 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
 
 })
 export class ProfilePage implements OnInit, OnDestroy {
+  readonly accounts = inject(LocalAccountService);
+  readonly visualPreferences = inject(VisualPreferencesService);
   readonly avatarGroups = PROFILE_AVATAR_GROUPS;
   readonly achievements = ALL_ACHIEVEMENTS;
   readonly tabs = [{ id: 'overview', label: 'Visão geral', icon: '⌂' }, { id: 'achievements', label: 'Conquistas', icon: '✧' }, { id: 'collection', label: 'Coleção', icon: '◇' }, { id: 'history', label: 'Histórico de aventuras', icon: '◷' }, { id: 'settings', label: 'Configurações', icon: '⚙' }] as const;
   activeTab: string = 'overview';
   demoNotification = false;
   audioPreferences = { enabled: true, volume: 0.65 };
+  accountCurrentPassword = '';
+  accountNewPassword = '';
+  accountConfirmPassword = '';
+  accountMessage = '';
   constructor(private readonly profiles: LocalProfileService, private readonly images: ProfileImageService, private readonly audio: LegacyAudioService, private readonly achievementService: AchievementService, readonly usage: TimeTrackingService, private readonly route: ActivatedRoute, private readonly router: Router, private readonly location: Location) { this.audioPreferences = { ...audio.preferences }; }
   private demoTimer: ReturnType<typeof setTimeout> | null = null;
   symbolModal: { kind: 'zodiac' | 'arcana'; item: SymbolOption | null } | null = null;
@@ -219,7 +250,7 @@ export class ProfilePage implements OnInit, OnDestroy {
   get storedProfile(): LocalProfile | null { return this.profiles.profile; }
   username = '';
   selectedAvatar: ProfileAvatar = 'neutral';
-  readonly creationSteps = [{ id: 1, label: 'Identidade' }, { id: 2, label: 'Foto' }, { id: 3, label: 'Símbolos' }, { id: 4, label: 'Conclusão' }] as const;
+  readonly creationSteps = [{ id: 1, label: 'Identidade' }, { id: 2, label: 'Foto e capa' }, { id: 3, label: 'Símbolos' }, { id: 4, label: 'Prévia' }] as const;
   creationStep: 1 | 2 | 3 | 4 = 1;
   imageSource: 'preset' | 'custom' = 'preset';
   imagePreviewUrl: string | null = null;
@@ -245,7 +276,21 @@ export class ProfilePage implements OnInit, OnDestroy {
     this.navigationSubscription = this.router.events?.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.applyRouteState()) ?? null;
     this.route.queryParamMap.subscribe((params) => {
       const requested = params.get('mode');
+      if (!requested && this.accounts.signedIn && !this.profiles.profile) {
+        this.mode = 'create';
+        this.username = this.accounts.activeNickname ?? '';
+        this.creationStep = 2;
+        this.loadProfile();
+        void this.router.navigate(['/perfil'], { queryParams: { mode: 'create' } });
+        return;
+      }
       this.mode = requested === 'create' || requested === 'edit' || requested === 'login' ? requested : 'view';
+      if (this.mode === 'create') {
+        if (!this.accounts.signedIn) { void this.router.navigate(['/']); return; }
+        this.username = this.accounts.activeNickname ?? '';
+        this.creationStep = 2;
+        this.loadProfile();
+      }
       const tab = params.get('tab');
       if (tab === 'achievements' || tab === 'collection' || tab === 'history' || tab === 'overview' || tab === 'settings') this.activeTab = tab;
       if (this.mode === 'edit' && this.profiles.activeProfile) this.loadProfile();
@@ -294,6 +339,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     let newImageRef = this.savedImageRef;
     let newlyStoredImage = false;
     let newCoverRef = this.savedCoverRef;
+    const oldCoverRef = this.profile?.coverImageRef ?? null;
     let newlyStoredCover = false;
       if (this.coverRemovalPending) newCoverRef = null;
     try {
@@ -307,7 +353,7 @@ export class ProfilePage implements OnInit, OnDestroy {
         : { source: 'preset' };
       const oldImageRef = this.profile?.customImageRef ?? null;
       let savedProfile = this.profiles.save(this.username, 'neutral', selection, { zodiacId: this.chosenZodiacId, arcanaId: this.chosenArcanaId });
-      if ((newlyStoredCover || this.coverRemovalPending) && (newCoverRef || this.coverRemovalPending)) savedProfile = this.profiles.updatePersonalization({ zodiacId: savedProfile.zodiacId ?? null, arcanaId: savedProfile.arcanaId ?? null, coverImageRef: newCoverRef }) ?? savedProfile;
+      if ((newCoverRef !== (savedProfile.coverImageRef ?? null) || this.coverRemovalPending) && (newCoverRef || this.coverRemovalPending)) savedProfile = this.profiles.updatePersonalization({ zodiacId: savedProfile.zodiacId ?? null, arcanaId: savedProfile.arcanaId ?? null, coverImageRef: newCoverRef }) ?? savedProfile;
       if (Object.keys(this.pendingSymbols).length) this.profile = this.profiles.updatePersonalization({
         zodiacId: 'zodiacId' in this.pendingSymbols ? this.pendingSymbols.zodiacId! : savedProfile.zodiacId ?? null,
         arcanaId: 'arcanaId' in this.pendingSymbols ? this.pendingSymbols.arcanaId! : savedProfile.arcanaId ?? null,
@@ -315,7 +361,7 @@ export class ProfilePage implements OnInit, OnDestroy {
       }) ?? savedProfile;
       else this.profile = savedProfile;
       this.pendingSymbols = {};
-      const oldCoverRef = this.savedCoverRef;
+      this.accounts.clearProfileDraft();
       this.savedCoverRef = this.profile.coverImageRef ?? null;
       this.selectedCover = null;
       if (oldCoverRef && oldCoverRef !== this.savedCoverRef) await this.images.remove(oldCoverRef).catch(() => undefined);
@@ -347,9 +393,13 @@ export class ProfilePage implements OnInit, OnDestroy {
     if (!file) return;
     try {
       await this.images.validate(file);
-      this.selectedImage = file;
+      const previousRef = this.savedImageRef;
+      this.savedImageRef = await this.images.save(file);
+      this.selectedImage = null;
       this.setPreviewUrl(URL.createObjectURL(file));
       this.imageSource = 'custom';
+      this.accounts.updateProfileDraft({ imageRef: this.savedImageRef });
+      if (!this.profile && previousRef && previousRef !== this.savedImageRef) await this.images.remove(previousRef).catch(() => undefined);
       this.errors = {};
       this.imageError = '';
     } catch (error) {
@@ -363,12 +413,24 @@ export class ProfilePage implements OnInit, OnDestroy {
       this.coverRemovalPending = false;
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    try { await this.images.validate(file); this.selectedCover = file; this.setCoverPreviewUrl(URL.createObjectURL(file)); }
+    try {
+      await this.images.validate(file);
+      const previousRef = this.savedCoverRef;
+      this.savedCoverRef = await this.images.save(file);
+      this.selectedCover = null;
+      this.accounts.updateProfileDraft({ coverImageRef: this.savedCoverRef });
+      if (!this.profile && previousRef && previousRef !== this.savedCoverRef) await this.images.remove(previousRef).catch(() => undefined);
+      this.setCoverPreviewUrl(URL.createObjectURL(file));
+    }
     catch (error) { this.coverError = this.errorMessage(error); }
   }
   async removeCover(): Promise<void> {
+    const previousRef = this.savedCoverRef;
     this.selectedCover = null;
     this.coverRemovalPending = true;
+    this.savedCoverRef = null;
+    this.accounts.updateProfileDraft({ coverImageRef: null });
+    if (!this.profile && previousRef) await this.images.remove(previousRef).catch(() => undefined);
     if (this.profile) this.profile = { ...this.profile, coverImageRef: null };
     this.revokeCoverPreviewUrl();
   }
@@ -384,7 +446,9 @@ export class ProfilePage implements OnInit, OnDestroy {
         return;
       }
     }
+    if (!this.profile && imageRef) await this.images.remove(imageRef).catch(() => undefined);
     this.savedImageRef = null;
+    this.accounts.updateProfileDraft({ imageRef: null });
     this.selectedImage = null;
     this.imageSource = 'preset';
     this.revokePreviewUrl();
@@ -441,6 +505,7 @@ export class ProfilePage implements OnInit, OnDestroy {
       this.profile = this.profiles.updatePersonalization(changes) ?? { ...this.profile, ...changes };
       this.pendingSymbols = {};
     }
+    if (this.mode === 'create') this.accounts.updateProfileDraft(this.symbolModal.kind === 'arcana' ? { arcanaId: null } : { zodiacId: null });
     this.closeSymbol();
   }
   closeSymbol(): void { this.symbolModal = null; }
@@ -448,6 +513,9 @@ export class ProfilePage implements OnInit, OnDestroy {
     if (!this.symbolModal?.item) return;
     const field = this.symbolModal.kind === 'zodiac' ? 'zodiacId' : 'arcanaId';
     this.pendingSymbols[field] = this.symbolModal.item.id;
+    this.accounts.updateProfileDraft(field === 'zodiacId'
+      ? { zodiacId: this.symbolModal.item.id }
+      : { arcanaId: this.symbolModal.item.id });
     if (this.profile && this.mode === 'view') {
       const changes = { zodiacId: this.chosenZodiacId, arcanaId: this.chosenArcanaId, coverImageRef: this.profile.coverImageRef ?? null };
       this.profile = this.profiles.updatePersonalization(changes) ?? { ...this.profile, ...changes };
@@ -462,6 +530,29 @@ export class ProfilePage implements OnInit, OnDestroy {
   updateAudio(changes: Partial<typeof this.audioPreferences>): void { this.audioPreferences = { ...this.audioPreferences, ...changes }; this.audio.savePreferences(this.audioPreferences); }
   testNotification(): void { this.demoNotification = true; this.audio.playTest(); if (this.demoTimer) clearTimeout(this.demoTimer); this.demoTimer = setTimeout(() => { this.demoNotification = false; this.demoTimer = null; }, 5000); }
   closeDemoNotification(): void { this.demoNotification = false; if (this.demoTimer) clearTimeout(this.demoTimer); this.demoTimer = null; }
+  async changeAccountPassword(): Promise<void> {
+    this.accountMessage = '';
+    if (this.accountNewPassword !== this.accountConfirmPassword) { this.accountMessage = 'As novas senhas não coincidem.'; return; }
+    try {
+      await this.accounts.changePassword(this.accountCurrentPassword, this.accountNewPassword);
+      this.accountCurrentPassword = '';
+      this.accountNewPassword = '';
+      this.accountConfirmPassword = '';
+      this.accountMessage = 'Senha alterada neste navegador.';
+    } catch (error) {
+      this.accountMessage = error instanceof Error && error.message === 'password-invalid' ? 'A nova senha precisa ter ao menos 10 caracteres.' : 'Não foi possível validar a senha atual.';
+    }
+  }
+  async deleteAccount(): Promise<void> {
+    if (!window.confirm('Excluir esta conta local e o perfil associado? Esta ação não pode ser desfeita.')) return;
+    const imageRef = this.profile?.customImageRef ?? this.accounts.profileDraft?.imageRef ?? null;
+    const coverRef = this.profile?.coverImageRef ?? this.accounts.profileDraft?.coverImageRef ?? null;
+    this.profiles.delete();
+    this.accounts.deleteAccount();
+    if (imageRef) await this.images.remove(imageRef).catch(() => undefined);
+    if (coverRef) await this.images.remove(coverRef).catch(() => undefined);
+    await this.router.navigate(['/']);
+  }
   formatDuration(milliseconds: number): string { const minutes = Math.floor(milliseconds / 60_000); const hours = Math.floor(minutes / 60); const rest = minutes % 60; return `${hours}h ${rest.toString().padStart(2, '0')}min`; }
 
   nextStep(): void {
@@ -475,7 +566,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     this.errors = { ...this.errors, zodiac: undefined };
   }
 
-  previousStep(): void { if (this.creationStep > 1) this.creationStep = (this.creationStep - 1) as 1 | 2 | 3 | 4; }
+  previousStep(): void { if (this.mode === 'create' && this.creationStep === 2) { void this.router.navigate(['/']); return; } if (this.creationStep > 1) this.creationStep = (this.creationStep - 1) as 1 | 2 | 3 | 4; }
   goToStep(step: 1 | 2 | 3 | 4): void { if (step <= this.creationStep) this.creationStep = step; else if (step === this.creationStep + 1) this.nextStep(); }
 
   sampleArt(id: string): { src: string; alt: string; caption: string; number?: string } | null {
@@ -516,7 +607,10 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   private loadProfile(): void {
     this.profile = this.profiles.profile;
-    if (!this.profile) return;
+    if (!this.profile) {
+      if (this.mode === 'create') void this.restoreProfileDraft();
+      return;
+    }
     this.username = this.profile.username;
     this.selectedAvatar = this.profile.avatar as ProfileAvatar;
     this.imageSource = this.profile.avatarSource ?? 'preset';
@@ -529,6 +623,23 @@ export class ProfilePage implements OnInit, OnDestroy {
       }).catch((error: unknown) => { this.imageError = this.errorMessage(error); });
     }
     if (this.savedCoverRef) void this.images.load(this.savedCoverRef).then((image) => { if (image) this.setCoverPreviewUrl(URL.createObjectURL(image)); else this.coverError = 'A capa não foi encontrada no armazenamento local.'; }).catch((error: unknown) => { this.coverError = this.errorMessage(error); });
+  }
+
+  private async restoreProfileDraft(): Promise<void> {
+    const draft = this.accounts.profileDraft;
+    if (!draft) return;
+    this.pendingSymbols = { zodiacId: draft.zodiacId ?? null, arcanaId: draft.arcanaId ?? null };
+    if (draft.imageRef) {
+      this.savedImageRef = draft.imageRef;
+      this.imageSource = 'custom';
+      const image = await this.images.load(draft.imageRef).catch(() => null);
+      if (image) this.setPreviewUrl(URL.createObjectURL(image));
+    }
+    if (draft.coverImageRef) {
+      this.savedCoverRef = draft.coverImageRef;
+      const image = await this.images.load(draft.coverImageRef).catch(() => null);
+      if (image) this.setCoverPreviewUrl(URL.createObjectURL(image));
+    }
   }
 
   private setPreviewUrl(url: string): void {

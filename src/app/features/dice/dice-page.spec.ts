@@ -102,4 +102,83 @@ describe('DicePage', () => {
     expect(page.isKept(page.lastRoll!, 2)).toBe(true);
     vi.restoreAllMocks();
   });
+
+  it('forces normal d20 and requires an explicit target in rule contexts', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.setMode('advantage');
+    page.setContext('check');
+    expect(page.expression).toBe('1d20');
+    expect(page.mode).toBe('normal');
+    expect(page.canRoll).toBe(false);
+    page.target = 15;
+    expect(page.canRoll).toBe(true);
+    page.setContext('attack');
+    expect(page.target).toBe(15);
+    expect(page.canRoll).toBe(true);
+  });
+
+  it('classifies natural 1 and 20 only as automatic attack outcomes', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.setContext('attack');
+    page.target = 25;
+    vi.spyOn(Math, 'random').mockReturnValue(0.99999);
+    page.roll();
+    expect(page.lastRoll?.naturalResult).toBe(20);
+    expect(page.outcome).toBe('Acerto crítico');
+    vi.restoreAllMocks();
+
+    const second = TestBed.createComponent(DicePage).componentInstance;
+    second.setContext('attack');
+    second.target = 2;
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    second.roll();
+    expect(second.outcome).toBe('Erro automático');
+    vi.restoreAllMocks();
+  });
+
+  it('does not make natural 1 or 20 automatic outcomes on checks', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.setContext('check');
+    page.target = 21;
+    vi.spyOn(Math, 'random').mockReturnValue(0.99999);
+    page.roll();
+    expect(page.outcome).toBe('Falha');
+    vi.restoreAllMocks();
+
+    const second = TestBed.createComponent(DicePage).componentInstance;
+    second.setContext('save');
+    second.target = 1;
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    second.roll();
+    expect(second.outcome).toBe('Sucesso');
+    vi.restoreAllMocks();
+  });
+
+  it('supports an instant result and reviewing a prior history entry', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.instantRoll();
+    expect(page.rolling).toBe(false);
+    const prior = page.history[0];
+    page.lastRoll = null;
+    page.showHistory(prior);
+    expect(page.lastRoll).toBe(prior.result);
+    expect(page.selectedHistory).toBe(prior);
+  });
+
+  it('restores the context and explicit target when reviewing a historical result', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.setContext('attack');
+    page.target = 19;
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    page.roll();
+    const entry = page.history[0];
+    expect(entry.context).toBe('attack');
+    expect(entry.target).toBe(19);
+    page.setContext('free');
+    page.showHistory(entry);
+    expect(page.context).toBe('attack');
+    expect(page.target).toBe(19);
+    expect(page.outcome).toBe('Erro');
+    vi.restoreAllMocks();
+  });
 });
