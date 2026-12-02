@@ -25,15 +25,15 @@ import { RouterLink } from '@angular/router';
       <header class="section-heading"><div><p class="eyebrow">ESCOLHA POR ONDE COMEÇAR</p><h2 id="discover-title">Seu espaço entre as estrelas</h2></div></header>
       <div class="discovery-grid">
         <a class="discovery-card identity-card" routerLink="/perfil">
-          <img src="/assets/mystic/arcana-high-priestess-sample.png" alt="Ilustração original da Sacerdotisa do tarô" loading="lazy" />
+          <img src="assets/mystic/arcana-high-priestess-sample.png" alt="Ilustração original da Sacerdotisa do tarô" loading="lazy" />
           <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>Crie seu perfil</h3><p>Escolha seu nickname, signo e, se desejar, um arcano para representar sua jornada.</p><span class="card-link">Explorar perfil <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="discovery-card dice-card" routerLink="/dados">
-          <img class="dice-card-art" src="/assets/scenes/amethyst-dice-card.png" alt="" loading="lazy" />
+          <img class="dice-card-art" src="assets/scenes/amethyst-dice-card.png" alt="" loading="lazy" />
           <div class="card-copy"><p class="eyebrow">FERRAMENTA DE JOGO</p><h3>Dados &amp; rolagens</h3><p>Prepare expressões, role seus dados e consulte o histórico guardado neste dispositivo.</p><span class="card-link">Abrir os dados <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="discovery-card legacy-card" routerLink="/perfil" [queryParams]="{tab:'achievements'}">
-          <img src="/assets/mystic/zodiac-scorpio-sample.png" alt="Ilustração original do signo de Escorpião" loading="lazy" />
+          <img src="assets/mystic/zodiac-scorpio-sample.png" alt="Ilustração original do signo de Escorpião" loading="lazy" />
           <div class="card-copy"><p class="eyebrow">MARCOS PESSOAIS</p><h3>Seu legado</h3><p>Acompanhe as conquistas e as estatísticas disponíveis para seu perfil local.</p><span class="card-link">Ver conquistas <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
