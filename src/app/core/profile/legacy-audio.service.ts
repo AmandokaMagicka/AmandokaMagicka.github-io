@@ -16,6 +16,7 @@ export class LegacyAudioService {
   savePreferences(preferences: LegacyAudioPreferences): void {
     this.storage.set(KEY, { enabled: preferences.enabled, volume: Math.max(0, Math.min(1, preferences.volume)) });
   }
+  stop(): void { void this.activeContext?.close().catch(() => undefined); this.activeContext = null; }
   playTest(): void { this.play(740, .12); }
   playRarity(rarity: string): void {
     const base = rarity === 'mythic' ? 1046 : rarity === 'legendary' ? 880 : rarity === 'epic' ? 784 : rarity === 'rare' ? 659 : rarity === 'uncommon' ? 587 : 494;

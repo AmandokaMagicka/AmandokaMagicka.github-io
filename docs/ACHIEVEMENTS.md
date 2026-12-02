@@ -36,3 +36,11 @@ Sem campanha/personagem, não há eventos legítimos para desbloqueio, coleção
 
 
 F01-R4 changes presentation only. Platform-time achievement thresholds, rarity, local persistence, notification queue, and audio behavior remain unchanged; statistics and rewards do not affect D&D rules.
+
+## Correção de sessão e isolamento (2026-12-02)
+
+A causa do progresso de visitantes era a inicialização incondicional de `TimeTrackingService`, que carregava/gravava uma chave global e chamava `processPlatformTime` sem autenticação; `AchievementService` também permitia `processEvent` sem validar sessão e usava um único registro global. Os dois métodos de domínio agora exigem sessão ativa, e tempo/conquistas são persistidos sob chaves da conta identificada pelo nickname normalizado. O tempo é restaurado após login, sem contabilizar o período anterior ao login. Logout salva o checkpoint, libera o lease, limpa fila/toast, interrompe áudio e cancela o timer; a aba sincroniza mudanças da sessão por evento `storage`.
+
+As antigas chaves compartilhadas de tempo e conquistas permanecem intactas e não são importadas, apagadas ou atribuídas a contas: não existe vínculo seguro para distinguir dados legítimos de possíveis registros indevidos. Não foi possível inspecionar o LocalStorage de uma sessão real do navegador nesta execução; portanto, não há evidência para afirmar se conquistas indevidas foram persistidas historicamente. Não há sistema de recompensas implementado; raridade continua cosmética.
+
+Validação em 2026-12-02: testes focados nos serviços de conta, tempo e conquistas passaram (14/14 em dois arquivos). A suíte completa não iniciou porque a compilação de testes acusa erros em arquivos fora desta correção: `legacy-page.html` referencia `LocalAccountService.activeAccount`, inexistente, e `src/engine/characters/character.ts` referencia `getHitDicePool` não declarado. O build de produção também parou no erro de `activeAccount` no template não rastreado `legacy-page.html` (uma tentativa anterior relatou CSS ausente para `legacy-page.css`, que apareceu no workspace depois). `git diff --check` passou; Git apenas reporta conversão LF/CRLF. O workspace já contém alterações não relacionadas em andamento; elas foram preservadas.

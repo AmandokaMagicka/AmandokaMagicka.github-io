@@ -1,14 +1,24 @@
 import { TestBed } from '@angular/core/testing';
 import { AchievementService } from './achievement.service';
 import { LocalStorageService } from '../storage/local-storage.service';
+import { LocalAccountService } from './local-account.service';
 
 describe('AchievementService', () => {
-  beforeEach(() => { localStorage.clear(); TestBed.configureTestingModule({}); });
+  beforeEach(async () => { localStorage.clear(); TestBed.configureTestingModule({}); await TestBed.inject(LocalAccountService).register('Morgana', 'a long test passphrase'); });
 
   it('does not unlock anything without a recognized legitimate game event', () => {
     const service = TestBed.inject(AchievementService);
     expect(service.processEvent({ id: 'dice-only', type: 'dice.natural-20', campaignId: '', occurredAt: new Date().toISOString() })).toEqual([]);
     expect(service.unlocked).toEqual([]);
+  });
+
+  it('rejects all progress writes after logout', () => {
+    const accounts = TestBed.inject(LocalAccountService); accounts.signOut();
+    const service = TestBed.inject(AchievementService);
+    const before = TestBed.inject(LocalStorageService).get('amandoka-magicka.legacy.morgana');
+    expect(service.processPlatformTime(10 * 60_000, new Date().toISOString())).toEqual([]);
+    expect(service.processEvent({ id: 'guest-event', type: 'enemy.defeated', campaignId: 'campaign', occurredAt: new Date().toISOString() })).toEqual([]);
+    expect(TestBed.inject(LocalStorageService).get('amandoka-magicka.legacy.morgana')).toEqual(before);
   });
 
   it('processes campaign events once and persists an unlocked record', () => {
@@ -20,7 +30,7 @@ describe('AchievementService', () => {
     expect(service.unlocked.some((item) => item.achievementId === 'blood-on-blade')).toBe(true);
     expect(service.gameStats.campaignsStarted).toBe(1);
     expect(service.gameStats.charactersCreated).toBe(1);
-    expect(TestBed.inject(LocalStorageService).get('amandoka-magicka.legacy')).toBeTruthy();
+    expect(TestBed.inject(LocalStorageService).get('amandoka-magicka.legacy.morgana')).toBeTruthy();
   });
 
   it('unlocks platform-time milestones exactly once at measured thresholds', () => {

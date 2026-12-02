@@ -49,6 +49,8 @@ export class App implements OnInit, OnDestroy {
     this.authError = '';
     setTimeout(() => document.getElementById('account-nickname')?.focus());
   }
+  @HostListener('document:amandoka-register')
+  openRegistrationFromPage(): void { this.openProfileMode('create'); }
   closeAuth(): void {
     this.authMode = null; this.authError = ''; this.authPassword = ''; this.authConfirm = '';
     setTimeout(() => { if (this.authTrigger?.isConnected) this.authTrigger.focus(); this.authTrigger = null; });
@@ -78,6 +80,7 @@ export class App implements OnInit, OnDestroy {
     try {
       if (this.authMode === 'register') await this.accounts.register(this.authNickname, this.authPassword, this.keepConnected);
       else await this.accounts.login(this.authNickname, this.authPassword, this.keepConnected);
+      this.usage.startSession();
       const existing = this.profiles.profile;
       if (existing) this.profiles.activate();
       this.closeAuth();
@@ -90,7 +93,7 @@ export class App implements OnInit, OnDestroy {
             : 'Nickname ou senha incorretos.';
     } finally { this.authBusy = false; }
   }
-  logout(): void { this.profiles.deactivate(); this.accounts.signOut(); void this.router.navigate(['/']); }
+  logout(): void { this.usage.endSession(); this.profiles.deactivate(); this.accounts.signOut(); void this.router.navigate(['/']); }
   private refreshHeaderPhoto(): void {
     const reference = this.profiles.activeProfile?.customImageRef ?? null;
     if (reference === this.headerImageRef) return;

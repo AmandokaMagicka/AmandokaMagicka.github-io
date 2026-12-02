@@ -33,9 +33,9 @@ import { RouterLink } from '@angular/router';
           <img class="dice-card-art" src="assets/scenes/amethyst-dice-card.png" alt="" loading="lazy" />
           <div class="card-copy"><p class="eyebrow">FERRAMENTA DE JOGO</p><h3>Dados &amp; rolagens</h3><p>Prepare expressões, role seus dados e consulte o histórico guardado neste dispositivo.</p><span class="card-link">Abrir os dados <span aria-hidden="true">↗</span></span></div>
         </a>
-        <a class="discovery-card legacy-card" routerLink="/perfil" [queryParams]="{tab:'achievements'}">
+        <a class="discovery-card legacy-card" routerLink="/legado">
           <img src="assets/mystic/zodiac-scorpio-sample.png" alt="Ilustração original do signo de Escorpião" loading="lazy" />
-          <div class="card-copy"><p class="eyebrow">MARCOS PESSOAIS</p><h3>Seu legado</h3><p>Acompanhe as conquistas e as estatísticas disponíveis para seu perfil local.</p><span class="card-link">Ver conquistas <span aria-hidden="true">↗</span></span></div>
+          <div class="card-copy"><p class="eyebrow">SUA HISTÓRIA</p><h3>Seu legado</h3><p>Conheça o universo, os personagens e as memórias que poderão acompanhar sua jornada.</p><span class="card-link">Conhecer o universo <span aria-hidden="true">↗</span></span></div>
         </a>
       </div>
       <p class="world-note"><span aria-hidden="true">✧</span> Campanhas e personagens ainda não estão disponíveis. Seus espaços permanecem reservados para futuras aventuras.</p>

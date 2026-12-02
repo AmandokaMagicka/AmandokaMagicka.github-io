@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { normalizeNickname, validateNickname } from './reserved-nickname';
 
@@ -17,23 +17,34 @@ const ITERATIONS = 210_000;
 
 @Injectable({ providedIn: 'root' })
 export class LocalAccountService {
-  private current: string | null;
+  private readonly current = signal<string | null>(null);
+  private readonly sessionListeners = new Set<(nickname: string | null) => void>();
 
   constructor(private readonly storage: LocalStorageService) {
     const session = storage.get<{ active: boolean; nickname: string }>(SESSION_KEY);
     const account = session?.nickname ? this.findAccount(session.nickname) : null;
-    this.current = session?.active && account ? account.nickname : null;
-    if (!this.current) storage.remove(SESSION_KEY);
+    this.current.set(session?.active && account ? account.nickname : null);
+    if (!this.current()) storage.remove(SESSION_KEY);
+    if (typeof window !== 'undefined') window.addEventListener('storage', this.onStorage);
   }
 
-  get account(): LocalAccount | null { return this.current ? this.findAccount(this.current) : null; }
-  get activeNickname(): string | null { return this.current; }
-  get signedIn(): boolean { return this.current !== null; }
+  get account(): LocalAccount | null { return this.current() ? this.findAccount(this.current()!) : null; }
+  get activeNickname(): string | null { return this.current(); }
+  get signedIn(): boolean { return this.current() !== null; }
   get profileDraft(): LocalAccount['profileDraft'] { return this.account?.profileDraft ?? undefined; }
+  onSessionChange(listener: (nickname: string | null) => void): () => void { this.sessionListeners.add(listener); return () => this.sessionListeners.delete(listener); }
+  private notifySession(): void { for (const listener of this.sessionListeners) listener(this.activeNickname); }
+  private readonly onStorage = (event: StorageEvent): void => {
+    if (event.key !== SESSION_KEY) return;
+    const session = event.newValue ? safeSession(event.newValue) : null;
+    const account = session?.nickname ? this.findAccount(session.nickname) : null;
+    this.current.set(session?.active && account ? account.nickname : null);
+    this.notifySession();
+  };
 
   updateProfileDraft(changes: NonNullable<LocalAccount['profileDraft']>): void {
     const account = this.account;
-    if (this.current && account) this.replaceAccount({ ...account, profileDraft: { ...account.profileDraft, ...changes } });
+    if (this.current() && account) this.replaceAccount({ ...account, profileDraft: { ...account.profileDraft, ...changes } });
   }
 
   clearProfileDraft(): void {
@@ -66,7 +77,7 @@ export class LocalAccountService {
 
   async changePassword(currentPassword: string, newPassword: string): Promise<void> {
     const account = this.account;
-    if (!this.current || !account) throw new Error('not-signed-in');
+    if (!this.current() || !account) throw new Error('not-signed-in');
     if (!passwordValid(newPassword)) throw new Error('password-invalid');
     const actual = await this.derive(currentPassword, decode(account.salt));
     if (!constantTimeEqual(actual, account.passwordHash)) throw new Error('credentials-invalid');
@@ -74,10 +85,10 @@ export class LocalAccountService {
     this.replaceAccount({ ...account, salt: encode(salt), passwordHash: await this.derive(newPassword, salt) });
   }
 
-  signOut(): void { this.current = null; this.storage.remove(SESSION_KEY); }
+  signOut(): void { this.current.set(null); this.storage.remove(SESSION_KEY); this.notifySession(); }
 
   deleteAccount(): void {
-    const deleting = this.current;
+    const deleting = this.current();
     this.signOut();
     if (!deleting) return;
     const store = this.accountStore;
@@ -87,9 +98,10 @@ export class LocalAccountService {
   }
 
   private signIn(nickname: string, remember: boolean): void {
-    this.current = nickname;
+    this.current.set(nickname);
     if (remember) this.storage.set(SESSION_KEY, { active: true, nickname });
     else this.storage.remove(SESSION_KEY);
+    this.notifySession();
   }
 
   private get accountStore(): AccountStore {
@@ -130,4 +142,8 @@ function isAccount(value: unknown): value is LocalAccount {
 }
 function isAccountStore(value: unknown): value is AccountStore {
   return typeof value === 'object' && value !== null && 'accounts' in value && Array.isArray(value.accounts) && value.accounts.every(isAccount);
+}
+function safeSession(raw: string): { active: boolean; nickname: string } | null {
+  try { const value = JSON.parse(raw) as unknown; return typeof value === 'object' && value !== null && 'active' in value && value.active === true && 'nickname' in value && typeof value.nickname === 'string' ? value as { active: boolean; nickname: string } : null; }
+  catch { return null; }
 }

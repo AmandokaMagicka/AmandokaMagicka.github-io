@@ -4,6 +4,8 @@ import { AchievementService } from './achievement.service';
 import { LegacyAudioService } from './legacy-audio.service';
 import { LegacyNotificationService } from './legacy-notification.service';
 import { LocalStorageService } from '../storage/local-storage.service';
+import { LocalAccountService } from './local-account.service';
+import { normalizeNickname } from './reserved-nickname';
 
 export interface TimeTrackingClock { now(): number; every(callback: () => void, milliseconds: number): ReturnType<typeof setInterval>; cancel(handle: ReturnType<typeof setInterval>): void; }
 export const TIME_TRACKING_CLOCK = new InjectionToken<TimeTrackingClock>('TIME_TRACKING_CLOCK', { providedIn: 'root', factory: () => ({ now: () => Date.now(), every: (cb, ms) => setInterval(cb, ms), cancel: (handle) => clearInterval(handle) }) });
@@ -68,24 +70,29 @@ export class TimeTrackingService implements OnDestroy {
   private wasVisible: boolean;
   private lastCheckpointOwnedLease = false;
   private destroyed = false;
+  private activeAccount: string | null;
+  private readonly removeSessionListener: () => void;
 
   constructor(
     private readonly storage: LocalStorageService,
     private readonly achievements: AchievementService,
     private readonly audio: LegacyAudioService,
     private readonly notifications: LegacyNotificationService,
+    private readonly accounts: LocalAccountService,
     @Inject(TIME_TRACKING_CLOCK) private readonly clock: TimeTrackingClock,
     @Inject(DOCUMENT) private readonly document: Document,
   ) {
     try { this.lease = new TabLeaseCoordinator(localStorage, this.ownerId); } catch { this.lease = null; }
     const now = clock.now(); this.lastActivityAt = now;
-    const saved = readStoredState(storage.get<unknown>(STORAGE_KEY));
+    this.activeAccount = this.accountId();
+    const saved = this.activeAccount ? readStoredState(storage.get<unknown>(this.storageKey())) : null;
     const lastAccessAt = new Date(now).toISOString();
     this.accumulator = new VisibleTimeAccumulator(now, saved?.platformMs ?? 0);
     this.wasVisible = this.visible();
-    this.persist(lastAccessAt);
+    if (this.activeAccount) this.persist(lastAccessAt);
     this.publish(lastAccessAt);
-    this.timer = clock.every(() => this.checkpoint(), TICK_MS);
+    this.removeSessionListener = accounts.onSessionChange(() => this.syncSession());
+    if (this.activeAccount) this.timer = clock.every(() => this.checkpoint(), TICK_MS);
     document.addEventListener('visibilitychange', this.onVisibilityChange);
     for (const eventName of ['pointerdown', 'keydown', 'scroll', 'touchstart']) document.addEventListener(eventName, this.onActivity, { passive: true });
   }
@@ -93,7 +100,16 @@ export class TimeTrackingService implements OnDestroy {
   /** Test seam and deterministic manual checkpoint. */
   checkpoint(now = this.clock.now(), wasVisibleBeforeTransition = false): void {
     if (this.destroyed) return;
-    const shared = readStoredState(this.storage.get<unknown>(STORAGE_KEY));
+    const account = this.accountId();
+    if (account !== this.activeAccount) {
+      this.releaseLease(); this.notifications.clear(); this.audio.stop();
+      this.activeAccount = account; this.accumulator.totalMs = account ? (readStoredState(this.storage.get<unknown>(this.storageKey()))?.platformMs ?? 0) : 0;
+      this.accumulator.sessionMs = 0; this.accumulator.resetCheckpoint(now); this.lastCheckpointOwnedLease = false;
+      this.publish('');
+      return;
+    }
+    if (!account) { this.releaseLease(); this.lastCheckpointOwnedLease = false; this.accumulator.resetCheckpoint(now); this.publish(''); return; }
+    const shared = readStoredState(this.storage.get<unknown>(this.storageKey()));
     if (shared) this.accumulator.synchronizeTotal(shared.platformMs);
     const visible = wasVisibleBeforeTransition || this.visible();
     if (!visible) { this.lastCheckpointOwnedLease = false; this.releaseLease(); this.accumulator.checkpoint(now, false, false); this.wasVisible = false; this.publish(shared?.lastAccessAt); return; }
@@ -117,10 +133,11 @@ export class TimeTrackingService implements OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.removeSessionListener();
     if (this.timer) this.clock.cancel(this.timer);
     this.document.removeEventListener('visibilitychange', this.onVisibilityChange);
     for (const eventName of ['pointerdown', 'keydown', 'scroll', 'touchstart']) this.document.removeEventListener(eventName, this.onActivity);
-    if (this.visible()) this.checkpoint();
+    if (this.activeAccount && this.visible()) this.checkpoint();
     this.releaseLease();
   }
 
@@ -138,7 +155,33 @@ export class TimeTrackingService implements OnDestroy {
   }
   private releaseLease(): void { this.lease?.release(); }
   private persist(lastAccessAt = this.stats().lastAccessAt): void {
-    try { this.storage.set(STORAGE_KEY, { schemaVersion: 1, platformMs: this.accumulator.totalMs, lastAccessAt } satisfies StoredTimeState); } catch { /* Tracking must never prevent the application from running. */ }
+    if (!this.activeAccount) return;
+    try { this.storage.set(this.storageKey(), { schemaVersion: 1, platformMs: this.accumulator.totalMs, lastAccessAt } satisfies StoredTimeState); } catch { /* Tracking must never prevent the application from running. */ }
+  }
+  endSession(): void {
+    if (this.activeAccount) this.checkpoint();
+    this.releaseLease(); this.notifications.clear(); this.audio.stop();
+    if (this.timer) this.clock.cancel(this.timer);
+    this.timer = null; this.activeAccount = null; this.accumulator.totalMs = 0; this.accumulator.sessionMs = 0; this.publish('');
+  }
+  startSession(): void {
+    const account = this.accountId(); if (!account) return;
+    this.activeAccount = account; const now = this.clock.now();
+    const saved = readStoredState(this.storage.get<unknown>(this.storageKey()));
+    this.accumulator.totalMs = saved?.platformMs ?? 0; this.accumulator.sessionMs = 0; this.accumulator.resetCheckpoint(now);
+    this.publish(saved?.lastAccessAt ?? '');
+    if (!this.timer) this.timer = this.clock.every(() => this.checkpoint(), TICK_MS);
+  }
+  private accountId(): string | null { const nickname = this.accounts.activeNickname; return nickname ? normalizeNickname(nickname) : null; }
+  private storageKey(): string { return `${STORAGE_KEY}.${this.activeAccount ?? ''}`; }
+  private syncSession(): void {
+    const next = this.accountId(); if (next === this.activeAccount) return;
+    if (this.timer) this.clock.cancel(this.timer); this.timer = null;
+    this.releaseLease(); this.notifications.clear(); this.audio.stop(); this.activeAccount = next;
+    const now = this.clock.now(); const saved = next ? readStoredState(this.storage.get<unknown>(this.storageKey())) : null;
+    this.accumulator.totalMs = saved?.platformMs ?? 0; this.accumulator.sessionMs = 0; this.accumulator.resetCheckpoint(now);
+    this.lastCheckpointOwnedLease = false; this.publish(saved?.lastAccessAt ?? '');
+    if (next) this.timer = this.clock.every(() => this.checkpoint(), TICK_MS);
   }
   private publish(lastAccessAt = this.stats().lastAccessAt): void {
     this.stats.set({ platformMs: this.accumulator.totalMs, currentSessionMs: this.accumulator.sessionMs, lastAccessAt, campaignPlayedMs: 0,

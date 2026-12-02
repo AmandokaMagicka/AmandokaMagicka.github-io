@@ -165,6 +165,16 @@ describe('DicePage', () => {
     expect(page.selectedHistory).toBe(prior);
   });
 
+  it('clears the table result while keeping the local roll history', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.instantRoll();
+    expect(page.lastRoll).not.toBeNull();
+    expect(page.history).toHaveLength(1);
+    page.clearTable();
+    expect(page.lastRoll).toBeNull();
+    expect(page.history).toHaveLength(1);
+  });
+
   it('restores the context and explicit target when reviewing a historical result', () => {
     const page = TestBed.createComponent(DicePage).componentInstance;
     page.setContext('attack');

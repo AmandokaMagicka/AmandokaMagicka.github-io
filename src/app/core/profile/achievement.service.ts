@@ -1,5 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { LocalStorageService } from '../storage/local-storage.service';
+import { LocalAccountService } from './local-account.service';
+import { normalizeNickname } from './reserved-nickname';
 
 export type AchievementRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
 export interface AchievementDefinition { id: string; name: string; description: string; rarity: AchievementRarity; scope: 'universal' | 'campaign'; campaignId?: string; }
@@ -38,7 +40,10 @@ interface LegacyState { version: 1; processedEventIds: string[]; unlocked: Unloc
 @Injectable({ providedIn: 'root' })
 export class AchievementService {
   readonly unlockedRecords = signal<readonly UnlockedAchievement[]>([]);
-  constructor(private readonly storage: LocalStorageService) { this.unlockedRecords.set([...this.state().unlocked]); }
+  constructor(private readonly storage: LocalStorageService, private readonly accounts: LocalAccountService) {
+    this.unlockedRecords.set([...this.state().unlocked]);
+    accounts.onSessionChange(() => this.unlockedRecords.set([...this.state().unlocked]));
+  }
   get unlocked(): readonly UnlockedAchievement[] { return this.unlockedRecords(); }
   get gameStats(): { campaignsStarted: number; campaignsCompleted: number; charactersCreated: number } {
     const stats = this.state().stats;
@@ -46,7 +51,7 @@ export class AchievementService {
   }
 
   processPlatformTime(totalVisibleMs: number, unlockedAt: string): readonly AchievementDefinition[] {
-    if (!Number.isFinite(totalVisibleMs) || totalVisibleMs < 0 || !Number.isFinite(Date.parse(unlockedAt))) return [];
+    if (!this.accounts.signedIn || !Number.isFinite(totalVisibleMs) || totalVisibleMs < 0 || !Number.isFinite(Date.parse(unlockedAt))) return [];
     const thresholds = [
       ['platform-newcomer', 10 * 60_000], ['platform-apprentice', 60 * 60_000], ['platform-tavern-regular', 5 * 60 * 60_000],
       ['platform-time-traveler', 10 * 60 * 60_000], ['platform-grimoire-devotee', 25 * 60 * 60_000], ['platform-chronicle-keeper', 50 * 60 * 60_000],
@@ -61,13 +66,13 @@ export class AchievementService {
       current.unlocked.push({ achievementId: id, unlockedAt, sourceEventId: `platform-time:${id}` });
       unlocked.add(id); newlyUnlocked.push(definition);
     }
-    if (newlyUnlocked.length) { this.storage.set(KEY, current); this.unlockedRecords.set([...current.unlocked]); }
+    if (newlyUnlocked.length) { this.storage.set(this.storageKey(), current); this.unlockedRecords.set([...current.unlocked]); }
     return newlyUnlocked;
   }
 
   /** Called only by future game systems with legitimate campaign events. Replays are idempotent. */
   processEvent(event: GameIntegrationEvent): readonly UnlockedAchievement[] {
-    if (!event.id || !event.campaignId || !event.occurredAt || !Number.isFinite(Date.parse(event.occurredAt))) return [];
+    if (!this.accounts.signedIn || !event.id || !event.campaignId || !event.occurredAt || !Number.isFinite(Date.parse(event.occurredAt))) return [];
     const current = this.state();
     if (current.processedEventIds.includes(event.id)) return [];
     const definition = EVENT_ACHIEVEMENTS[event.type];
@@ -81,18 +86,22 @@ export class AchievementService {
     if (event.type === 'campaign.started' || event.type === 'campaign.started-with-first-character') current.stats.campaignsStarted++;
     if (event.type === 'campaign.completed') current.stats.campaignsCompleted++;
     if (event.type === 'character.created' || event.type === 'campaign.started-with-first-character') current.stats.charactersCreated++;
-    this.storage.set(KEY, current);
+    this.storage.set(this.storageKey(), current);
     this.unlockedRecords.set([...current.unlocked]);
     return result;
   }
 
   private state(): LegacyState {
-    const value = this.storage.get<unknown>(KEY);
+    const nickname = this.accounts.activeNickname;
+    if (!nickname) return { version: 1, processedEventIds: [], unlocked: [] };
+    const key = this.storageKey();
+    const value = this.storage.get<unknown>(key);
     if (isLegacyState(value)) return value;
     const empty: LegacyState = { version: 1, processedEventIds: [], unlocked: [] };
-    if (value !== null) this.storage.set(KEY, empty);
+    if (value !== null) this.storage.set(key, empty);
     return empty;
   }
+  private storageKey(): string { const nickname = this.accounts.activeNickname; return `${KEY}.${nickname ? normalizeNickname(nickname) : ''}`; }
 }
 
 const EVENT_ACHIEVEMENTS: Record<string, string> = {

@@ -36,7 +36,7 @@ src/
 - `PublicDataService` lê JSON tipado via `HttpClient`. Requer URL base explícita e aceita somente caminhos relativos terminados em `.json`.
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
-- Rotas atuais: `/`, `/sobre`, `/perfil` e `/dados`; caminhos desconhecidos redirecionam para `/`.
+- Rotas atuais: `/`, `/sobre`, `/legado`, `/perfil` e `/dados`; caminhos desconhecidos redirecionam para `/`. A apresentação pública `/legado` lê `LocalAccountService.signedIn` somente para escolher a chamada final e emite um evento de interface para abrir o modal de cadastro do shell; não inicializa tempo ou conquistas.
 - O workflow `.github/workflows/pages.yml` publica o build estático no GitHub Pages a cada push em `main`; o build de Pages usa `/amandoka-magicka/` como base e duplica o shell em `404.html` para fallback de rotas.
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
@@ -98,3 +98,6 @@ Esta autenticação é uma camada de teste local, sujeita a alteração pelo pr�
 `src/engine/characters` contém modelo, validação, derivação e migração puros, compostos pelos tipos dos motores F02/F03. `CharacterService` exige sessão ativa local e persiste uma coleção mult personagem por conta via `LocalStorageService`, com namespace pela conta e sua data de criação; IDs usados permanecem reservados mesmo após exclusão. `CatalogDataService.loadBundle()` fornece catálogo e manifesto para validar IDs e registrar compatibilidade do snapshot. Rascunhos só ficam jogáveis pela operação validada `complete`; campanhas não são vinculadas nesta etapa.
 
 Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md). F04-A não altera interface, perfil ou imagens. Seleções automáticas por classe/antecedente/talento, efeitos mecânicos, progressão de XP e integração de campanha permanecem pendentes.
+
+## F02-R4 — fronteira da física 3D
+`ArcaneDiceTable` encapsula a dependência visual Dice Box e só inicializa após solicitação explícita de rolagem. A página passa a expressão/modo, recebe faces encerradas e encaminha os valores a `resolveDiceRollFromFaces`; fallback chama o motor aleatório normal. Os assets MIT do tema são servidos de `public/assets/dice-box/`, e o caminho via `document.baseURI` atende subdiretórios do GitHub Pages. O bundle e renderer são lazy; não afetam outras rotas.

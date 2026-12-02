@@ -11,11 +11,11 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F01-R3 | Identidade, personalização e Legado do Aventureiro | Em andamento — perfil, abas, capa, símbolos, conquistas temporais, notificações/áudio e tempo visível; itens restantes descritos em `PROFILE.md` |
 | F01-R4 | Correção do fluxo de acesso e criação de perfil | Concluída — 271 testes em 22 arquivos aprovados; cabeçalho contextual, retomada local sem credenciais e criação explícita com signo obrigatório |
 | F01-R6 | Separação de cadastro, acesso e perfil | Em andamento — modal, credenciais locais com Web Crypto, perfis e drafts por conta; capturas reais entregues, revisão visual da Criadora pendente |
+| F01-R7 | Apresentação Seu Legado | Em andamento — rota `/legado`, apresentação ilustrada e CTAs por sessão implementados; suíte com 330 testes aprovados e uma falha em F04-A; build Angular gerado com avisos; capturas Edge de visitante desktop/mobile entregues; verificação visual conectada e aprovação da Criadora pendentes |
 | F02 | Motor de dados e rolagens | ConcluÃ­da â€” motor, histÃ³rico e interface F02-R1; validaÃ§Ã£o F02-R1 registrada em `DICE_ENGINE.md` |
 | F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
 | F02-R3 | Mesa arcana e resultados contextualizados | Em andamento — implementação inicial em `/dados`; validação por testes/build/capturas e aprovação visual pendentes |
 | F03 | Motor de regras D&D 2024 | Concluída — F03-A–H integradas; 305 testes em 26 arquivos, TypeScript, build e checagem de catálogos/referências aprovados; limites e pendências em `RULES_INTEGRATION.md` |
-| F04 | CriaÃ§Ã£o de personagens | Planejada |
 | F04 | Criação de personagens | Em andamento — F04-A concluída; próximas subetapas aguardam aprovação |
 | F04-A | Modelo e persistência de personagens | Concluída — agregado tipado, migração defensiva, referências SRD, conclusão validada, acesso por sessão; 328 testes, TypeScript e build aprovados em worktree limpo |
 | F05 | PersonalizaÃ§Ã£o visual de miniaturas | Planejada |
@@ -69,3 +69,7 @@ Emergency stabilization (2026-12-02): 6,383 local Edge profile/capture files und
 
 F01-R6 (2026-12-02): cabeçalho abre modais de cadastro/login sem navegar; cadastro cria uma conta local e segue para personalização com nickname já preenchido. Senhas são derivadas com PBKDF2/SHA-256 e sal aleatório via Web Crypto; várias contas têm perfis e drafts isolados no navegador. O signo é obrigatório para concluir. O draft mantém escolhas e referências de imagens no LocalStorage/IndexedDB e permite retomada. Configurações concentram sons, volume, teste de notificação, redução de animações, alteração de senha e exclusão local. Capturas reais Edge estão em artifacts/account-*.png. O mockup específico do pop-up MesaQuest não veio anexado; a aprovação visual da Criadora continua pendente. Autenticação é somente local e não prova identidade remota. Publicação de JSON de teste criptografado aguarda dados fictícios aprovados e infraestrutura/destino/chaves fora do frontend.
 Validação F01-R6: 317 testes em 28 arquivos aprovados; npm run build aprovado com o aviso CSS preexistente da home (7,97 kB, orçamento recomendado 4 kB); git diff --check sem erros (avisos de conversão LF/CRLF). As capturas Edge foram geradas novamente após a validação final.
+
+| F02-R4 | Dados físicos 3D Dice Box, tema Ametista Arcana, integração de faces no motor e compatibilidade com Pages | Implementação e validação técnica concluídas; revisão visual da Criadora pendente |
+
+A Criadora deve revisar as capturas reais desktop, vantagem e mobile de F02-R4. Não iniciar a próxima funcionalidade antes dessa revisão. A captura de crítico natural não foi obtida e não é critério visual validado.

@@ -19,3 +19,8 @@
 
 - F01-R5 MesaQuest-inspired visual pass: use the publicly visible MesaQuest layout only as a usability reference; do not copy its brand, writing, code, or art. The target site was visually inspected in Edge at desktop width on 2026-12-02. Keep the actual approved Amandoka mockups available before claiming comparison with them, and wait for the Creator's review of new application captures before starting another feature.
 - The home must present only implemented destinations and must not imply campaigns are playable. Keep profile, creator protection, privacy, persistence, rules, dice, and account settings behavior intact during visual work.
+
+- Nenhum sistema de progressão individual, conquista, recompensa ou contabilização de tempo poderá funcionar sem uma sessão ativa vinculada a uma conta.
+
+## F02-R4 — dados físicos 3D
+A exceção autorizada para WebGL é `@3d-dice/dice-box`, exclusivamente na mesa de `/dados`. Carregue a biblioteca sob demanda, use somente faces retornadas pelos dados físicos como entrada da resolução pura e mantenha o motor sem dependência de apresentação. Os arquivos de tema são estáticos e locais; derive o caminho de assets da URL base do documento para suportar GitHub Pages. Preserve resultados/histórico e espere a revisão da Criadora das capturas antes de iniciar outra funcionalidade.

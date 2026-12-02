@@ -16,6 +16,10 @@ export class LegacyNotificationService {
     this.queue.push(notification);
     if (!this.current()) this.showNext();
   }
+  clear(): void {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null; this.queue.length = 0; this.current.set(null); this.remainingMs = 5000; this.paused = false;
+  }
   pause(): void {
     if (this.paused || !this.current()) return;
     this.paused = true;

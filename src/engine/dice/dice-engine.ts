@@ -25,7 +25,7 @@ export interface DiceRollResult {
 }
 
 export class DiceRollError extends Error {
-  constructor(message: string, readonly code: 'invalid-expression' | 'too-many-dice' | 'invalid-random-source' | 'invalid-mode') {
+  constructor(message: string, readonly code: 'invalid-expression' | 'too-many-dice' | 'invalid-random-source' | 'invalid-mode' | 'invalid-dice-results') {
     super(message);
     this.name = 'DiceRollError';
   }
@@ -68,10 +68,28 @@ export function rollDiceExpression(
   }
   const numberOfDice = parsed.count * (mode === 'normal' ? 1 : 2);
   const rolls = Array.from({ length: numberOfDice }, () => rollDie(parsed.sides, random));
-  let kept = rolls;
+  return resolveDiceRollFromFaces(expression, mode, rolls);
+}
+
+/** Validates die faces returned by an external roller and applies this engine's rules. */
+export function resolveDiceRollFromFaces(
+  expression: string,
+  mode: RollMode,
+  rolls: readonly number[],
+): DiceRollResult {
+  const parsed = parseDiceExpression(expression);
+  if (!['normal', 'advantage', 'disadvantage'].includes(mode)) {
+    throw new DiceRollError('Modo de rolagem inválido.', 'invalid-mode');
+  }
+  const expectedDice = parsed.count * (mode === 'normal' ? 1 : 2);
+  if (rolls.length !== expectedDice || rolls.some((face) => !Number.isInteger(face) || face < 1 || face > parsed.sides)) {
+    throw new DiceRollError('A mesa retornou faces inválidas para esta expressão.', 'invalid-dice-results');
+  }
+  const faces = [...rolls];
+  let kept = faces;
   if (mode !== 'normal') {
-    const firstSet = rolls.slice(0, parsed.count);
-    const secondSet = rolls.slice(parsed.count);
+    const firstSet = faces.slice(0, parsed.count);
+    const secondSet = faces.slice(parsed.count);
     const firstTotal = firstSet.reduce((sum, face) => sum + face, 0);
     const secondTotal = secondSet.reduce((sum, face) => sum + face, 0);
     const chooseFirst = mode === 'advantage' ? firstTotal >= secondTotal : firstTotal <= secondTotal;
@@ -84,7 +102,7 @@ export function rollDiceExpression(
     expression: normalizeDiceExpression(parsed),
     ...parsed,
     mode,
-    rolls,
+    rolls: faces,
     kept,
     naturalResult,
     total: kept.reduce((sum, face) => sum + face, parsed.modifier),

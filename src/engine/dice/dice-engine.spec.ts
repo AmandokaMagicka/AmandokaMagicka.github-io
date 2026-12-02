@@ -1,4 +1,4 @@
-import { DiceRollError, DIE_SIDES, parseDiceExpression, rollDiceExpression } from './dice-engine';
+import { DiceRollError, DIE_SIDES, parseDiceExpression, resolveDiceRollFromFaces, rollDiceExpression } from './dice-engine';
 
 describe('dice engine', () => {
   it('parses supported dice and modifiers', () => {
@@ -90,5 +90,14 @@ describe('dice engine', () => {
 
   it('rejects invalid random samples', () => {
     expect(() => rollDiceExpression('1d6', 'normal', () => 1)).toThrowError(DiceRollError);
+  });
+
+  it('validates external faces and calculates without drawing a second result', () => {
+    const result = resolveDiceRollFromFaces('2d6+3', 'advantage', [1, 4, 6, 2]);
+    expect(result.rolls).toEqual([1, 4, 6, 2]);
+    expect(result.kept).toEqual([6, 2]);
+    expect(result.total).toBe(11);
+    expect(() => resolveDiceRollFromFaces('2d6', 'normal', [1])).toThrowError(DiceRollError);
+    expect(() => resolveDiceRollFromFaces('1d6', 'normal', [7])).toThrowError(DiceRollError);
   });
 });
