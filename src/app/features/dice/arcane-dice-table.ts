@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnDestroy } from '@angular/core';
 
 interface DiceBoxDieResult { value: number; rollId: number | string; }
 interface DiceBoxInstance {
@@ -14,14 +14,15 @@ interface DiceBoxInstance {
   standalone: true,
   template: `
     <div class="arcane-dice-scene" aria-label="Mesa tridimensional de dados">
-      <div id="dice-canvas-host" class="dice-box-canvas"></div>
-      @if (!initialized && !initializing && !failed) { <p class="scene-note">Os dados aguardam o chamado.</p> }
+      <div id="dice-canvas-host" class="dice-box-host"></div>
+      @if (showReadyMessage && !initialized && !initializing && !failed) { <p class="scene-note">Os dados aguardam o chamado.</p> }
       @if (failed) { <p class="scene-note" role="status">Mesa 3D indisponível. A rolagem instantânea continua disponível.</p> }
     </div>
   `,
   styleUrl: './arcane-dice-table.css',
 })
 export class ArcaneDiceTableComponent implements OnDestroy {
+  @Input() showReadyMessage = true;
   initialized = false;
   initializing = false;
   failed = false;
@@ -87,16 +88,17 @@ export class ArcaneDiceTableComponent implements OnDestroy {
       container: '#dice-canvas-host',
       assetPath,
       theme: 'ametista-arcana',
-      themeColor: '#ffffff',
-      scale: window.innerWidth <= 600 ? 6 : 8,
+      themeColor: '#56376e',
+      scale: window.innerWidth <= 600 ? 8 : 9,
       enableShadows: window.innerWidth > 700,
       gravity: 3,
       friction: 0.95,
       restitution: 0,
       linearDamping: 0.85,
       angularDamping: 0.85,
-      throwForce: 2,
-      spinForce: 2,
+      startingHeight: 4,
+      throwForce: 0.5,
+      spinForce: 1.5,
     });
   }
 

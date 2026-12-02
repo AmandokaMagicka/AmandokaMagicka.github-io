@@ -2,6 +2,7 @@
 @import './app/features/profile/profile-page.css';
 @import './app/app.css';
 @import './app/features/dice/dice-page.css';
+@import './app/features/home/home-hero-brand.css';
 
 :root {
   color-scheme: dark;

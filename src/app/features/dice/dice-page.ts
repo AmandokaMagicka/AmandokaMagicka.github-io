@@ -29,7 +29,7 @@ type RollContext = 'free' | 'check' | 'save' | 'attack';
         </section>
         <section class="table-panel" aria-live="polite" aria-label="Mesa de rolagem" [class.rolling]="rolling" [class.success]="outcome === 'Sucesso' || outcome === 'Acerto'" [class.failure]="outcome === 'Falha' || outcome === 'Erro automático'" [class.critical]="outcome === 'Acerto crítico'">
           <div class="table-head"><span>✦ MESA ARCANA ✦</span><div class="table-head-actions"><button type="button" class="utility-button" aria-label="Limpar mesa" title="Limpar mesa" (click)="clearTable()">Limpar</button><button type="button" class="utility-button" aria-label="Alternar tela cheia" (click)="toggleFullscreen()">⛶</button></div></div>
-          <div class="arcane-ring"><span class="star star-one" aria-hidden="true">✧</span><span class="star star-two" aria-hidden="true">✦</span><app-arcane-dice-table />
+          <div class="arcane-ring"><span class="star star-one" aria-hidden="true">✧</span><span class="star star-two" aria-hidden="true">✦</span><app-arcane-dice-table [showReadyMessage]="!lastRoll" />
             @if (lastRoll && !lastRollUsed3d) { <p class="instant-faces">{{ lastRoll.rolls.join(' · ') }}</p> }
             @if (lastRoll && lastRoll.rolls.length > visualDieLimit) { <small class="visual-limit">A mesa mostra até {{ visualDieLimit }} dados por rolagem; o cálculo inclui todos os {{ lastRoll.rolls.length }} resultados.</small> }
           </div>

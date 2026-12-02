@@ -165,6 +165,20 @@ describe('DicePage', () => {
     expect(page.selectedHistory).toBe(prior);
   });
 
+  it('hides the idle message while an instant result is on the table', () => {
+    const fixture = TestBed.createComponent(DicePage);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.scene-note')).not.toBeNull();
+
+    fixture.componentInstance.instantRoll();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.scene-note')).toBeNull();
+
+    fixture.componentInstance.clearTable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.scene-note')).not.toBeNull();
+  });
+
   it('clears the table result while keeping the local roll history', () => {
     const page = TestBed.createComponent(DicePage).componentInstance;
     page.instantRoll();

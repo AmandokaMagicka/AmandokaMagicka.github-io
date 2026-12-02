@@ -27,3 +27,14 @@
 .profile-page .symbol-grid button:hover{border-color:#b08d57;background:#2b2233}
 @media(max-width:560px){.profile-page .symbol-modal{padding:1.1rem .8rem}.profile-page .symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.profile-page app-tarot-card.sample-art{width:min(58vw,190px)}.profile-page .symbol-grid button{min-height:104px}.profile-page app-tarot-card.symbol-tarot-card{width:56px}}
 .profile-page app-tarot-card.sample-art{padding:0;border:0;background:transparent;box-shadow:none}
+.profile-page .identity-badges{gap:1rem;align-items:flex-start;margin:.65rem 0}
+.profile-page .identity-badge{display:grid;justify-items:center;align-content:start;gap:.35rem;min-width:64px;color:var(--aged-gold)}
+.profile-page .identity-badge strong{max-width:100px;margin:0;text-align:center;line-height:1.25}
+.profile-page .identity-badges .zodiac-emblem,.profile-page .zodiac-emblem{display:block;width:54px;height:54px;flex:none;object-fit:contain;border:0;border-radius:0}
+.profile-page app-tarot-card.profile-arcana-card,.profile-page app-tarot-card.finish-arcana-card{width:34px;flex:none;pointer-events:none}
+.profile-page .finish-identity{display:flex;align-items:flex-start;justify-content:center;gap:1.1rem;margin:.5rem 0}
+.profile-page .finish-identity .zodiac-emblem{width:54px;height:54px}
+.profile-page .symbol-grid .zodiac-option-emblem{width:58px;height:58px;object-fit:contain;border:0;border-radius:0}
+.profile-page .symbol-grid button{align-items:center}
+.profile-page .identity-choice .identity-choice-value{display:flex;align-items:center;gap:.55rem}
+.profile-page .zodiac-choice-emblem{width:30px;height:30px;object-fit:contain;vertical-align:middle}

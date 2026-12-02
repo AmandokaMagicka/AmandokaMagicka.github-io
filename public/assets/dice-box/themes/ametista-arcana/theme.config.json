@@ -1,11 +1,9 @@
 ﻿{
   "name": "Ametista Arcana",
   "systemName": "ametista-arcana",
-  "author": "Amandoka Magicka, derived from @3d-dice/theme-gemstone",
+  "author": "Amandoka Magicka, using original @3d-dice/dice-box models",
   "version": 1,
-  "meshName": "ametista-arcana",
   "meshFile": "ametista-arcana.json",
-  "material": { "type": "color", "diffuseTexture": { "light": "diffuse-light.png", "dark": "diffuse-dark.png" }, "bumpTexture": "normal.png", "diffuseLevel": 1, "bumpLevel": 0.7 },
-  "d4FaceDown": false,
+  "material": { "type": "color", "diffuseTexture": { "light": "diffuse-light.png", "dark": "diffuse-dark.png" }, "bumpTexture": "normal.png", "diffuseLevel": 1, "bumpLevel": 0.5 },
   "diceAvailable": ["d4", "d6", "d8", "d10", "d12", "d20", "d100"]
 }

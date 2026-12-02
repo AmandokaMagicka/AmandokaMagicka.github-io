@@ -63,8 +63,8 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             </h2>
             <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p>
             <div class="identity-badges" aria-label="Identidade mística escolhida">
-              @if (profile.zodiacId) { @if (sampleArt(profile.zodiacId); as art) { <img [src]="art.src" [alt]="art.alt" /> } @else { <span>{{ avatarSymbol(profile.zodiacId) }}</span> }<strong>{{ symbolName(profile.zodiacId) }}</strong> }
-              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /> } @else { <span aria-hidden="true">✧</span> }<strong>{{ symbolName(profile.arcanaId) }}</strong> }
+              @if (profile.zodiacId) { <div class="identity-badge"><img class="zodiac-emblem" [src]="zodiacIcon(profile.zodiacId)" alt="" /><strong>{{ symbolName(profile.zodiacId) }}</strong></div> }
+              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <div class="identity-badge"><app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /><strong>{{ symbolName(profile.arcanaId) }}</strong></div> } }
             </div>
             <small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small>
           </div>
@@ -74,7 +74,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           <p class="subtle">O signo é obrigatório; o arcano é opcional. As escolhas são estéticas e não alteram regras ou atributos.</p>
           @if (!profile.zodiacId) { <p class="error" role="status">Perfil incompleto: escolha um signo do zodíaco para finalizar sua identidade mística.</p> }
           <div class="symbol-actions">
-            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico · Obrigatório</span><strong>{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button>
+            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico · Obrigatório</span><strong class="identity-choice-value">@if (profile.zodiacId) { <img class="zodiac-choice-emblem" [src]="zodiacIcon(profile.zodiacId)" alt="" /> }{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button>
             <button type="button" class="identity-choice" (click)="openSymbol('arcana')"><span>Arcano maior · Opcional</span><strong>{{ symbolName(profile.arcanaId) || 'Escolher carta' }}</strong></button>
           </div>
         </section>
@@ -181,7 +181,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           <section class="mystic-identity" aria-labelledby="mystic-identity-title">
             <p class="eyebrow">IDENTIDADE MÍSTICA</p><h3 id="mystic-identity-title">Símbolos que acompanham sua jornada</h3>
             <p class="subtle">A escolha é pessoal e não precisa corresponder à sua data de nascimento.</p>
-            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico — Obrigatório</span><strong>{{ symbolName(chosenZodiacId) || 'Escolha um signo' }}</strong></button>
+            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico — Obrigatório</span><strong class="identity-choice-value">@if (chosenZodiacId) { <img class="zodiac-choice-emblem" [src]="zodiacIcon(chosenZodiacId)" alt="" /> }{{ symbolName(chosenZodiacId) || 'Escolha um signo' }}</strong></button>
             <p class="hint">Escolha um signo para representar sua identidade mística.</p>
             <button type="button" class="identity-choice" (click)="openSymbol('arcana')"><span>Arcano maior — Opcional</span><strong>{{ symbolName(chosenArcanaId) || 'Escolha uma carta' }}</strong></button>
             <p class="hint">Escolha uma carta de tarô que represente sua personalidade ou jornada.</p>
@@ -197,7 +197,10 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             @if (imageSource === 'custom' && imagePreviewUrl) { <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Prévia da foto de perfil" /> }
             @else { <span class="avatar avatar-large" aria-hidden="true">◉</span> }
             <h3>{{ accounts.activeNickname || username }}</h3>
-            @if (chosenZodiacId) { <p>{{ symbolName(chosenZodiacId) }}@if (chosenArcanaId) { · {{ symbolName(chosenArcanaId) }} }</p> }
+            @if (chosenZodiacId) { <div class="finish-identity">
+              <div class="identity-badge"><img class="zodiac-emblem" [src]="zodiacIcon(chosenZodiacId)" alt="" /><strong>{{ symbolName(chosenZodiacId) }}</strong></div>
+              @if (chosenArcanaId && sampleArt(chosenArcanaId); as art) { <div class="identity-badge"><app-tarot-card class="finish-arcana-card" [art]="art" [compact]="true" /><strong>{{ symbolName(chosenArcanaId) }}</strong></div> }
+            </div> }
           </section>
 
           <div class="actions">
@@ -218,7 +221,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { @if (symbolModal.kind === 'arcana') { <app-tarot-card class="sample-art" [art]="art" [loading]="'eager'" /> } @else { <figure class="sample-art zodiac-preview"><img [src]="art.src" [alt]="art.alt" decoding="async" /><figcaption>{{ art.caption }}</figcaption></figure> } }
             @else if (symbolModal.item) { <div class="art-pending" aria-live="polite"><span aria-hidden="true">✧</span><p>{{ artPendingMessage(symbolModal.item.id) }}</p></div> }
             <div class="symbol-grid" aria-label="Opções disponíveis">
-              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (mouseenter)="schedulePreview(item)" (mouseleave)="scheduleHidePreview()" (focus)="schedulePreview(item)" (blur)="scheduleHidePreview()" (keydown.escape)="hidePreview()" (click)="selectSymbolOption(item.id)">@if (sampleArt(item.id); as art) { @if (symbolModal.kind === 'arcana') { <app-tarot-card class="symbol-tarot-card" [art]="art" [compact]="true" /> } @else { <img class="symbol-thumbnail" [src]="art.src" alt="" loading="lazy" decoding="async" /> } }<span>{{ item.name }}</span></button> }
+              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (mouseenter)="schedulePreview(item)" (mouseleave)="scheduleHidePreview()" (focus)="schedulePreview(item)" (blur)="scheduleHidePreview()" (keydown.escape)="hidePreview()" (click)="selectSymbolOption(item.id)">@if (symbolModal.kind === 'zodiac') { <img class="zodiac-emblem zodiac-option-emblem" [src]="zodiacIcon(item.id)" alt="" loading="lazy" decoding="async" /> } @else if (sampleArt(item.id); as art) { <app-tarot-card class="symbol-tarot-card" [art]="art" [compact]="true" />}<span>{{ item.name }}</span></button> }
             </div>
             @if (previewItem && symbolModal) { @let details = symbolDetails(previewItem.id); <app-symbol-preview [kind]="symbolModal.kind" [title]="previewItem.name" [number]="sampleArt(previewItem.id)?.number || ''" [archetype]="details.archetype" [meaning]="details.meaning" [keywords]="details.keywords" [description]="details.description" [art]="sampleArt(previewItem.id)" (mouseenter)="clearPreviewTimer()" (mouseleave)="hidePreview()" /> }
             @if (symbolModal.kind === 'arcana' && symbolModal.item) { <button type="button" class="remove-symbol" (click)="removeSymbol()">Remover escolha</button> }
@@ -487,7 +490,11 @@ export class ProfilePage implements OnInit, OnDestroy {
   selectAvatar(avatar: ProfileAvatar): void { this.selectedAvatar = avatar; this.clearErrors(); }
   clearErrors(): void { this.errors = {}; this.reservedMessage = ''; this.reservedExplanation = ''; }
   avatarLabel(avatar: string): string { return findProfileAvatar(avatar)?.name ?? avatar; }
-  avatarSymbol(avatar: string): string { return findProfileAvatar(avatar)?.symbol ?? '✦'; }
+  zodiacIcon(id: string): string {
+    const sign = id.startsWith('zodiac-') ? id.slice('zodiac-'.length) : '';
+    const signs = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+    return signs.includes(sign) ? `assets/mystic/zodiac-icons/${sign}.svg` : '';
+  }
   symbolName(id: string | null | undefined): string { return id ? this.avatarLabel(id) : ''; }
   openSymbol(kind: 'zodiac' | 'arcana'): void {
     const group = PROFILE_AVATAR_GROUPS.find((entry) => entry.id === (kind === 'zodiac' ? 'zodiac' : 'arcana'))!;

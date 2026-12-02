@@ -35,6 +35,57 @@ describe('App', () => {
     expect(rendered.querySelector('h1')?.textContent).toContain('A sua jornada');
   });
 
+  it('opens account registration from the guest home action and keeps dice available', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('.hero-actions')?.textContent).toContain('Criar minha conta');
+    expect(rendered.querySelector('.hero-actions .quiet-link')?.textContent).toContain('Rolar os dados');
+    rendered.querySelector<HTMLButtonElement>('.hero-actions .primary-link')?.click();
+    fixture.detectChanges();
+    expect(rendered.querySelector('.auth-dialog h1')?.textContent).toContain('Criar uma conta');
+  });
+
+  it('sends a connected account without a completed profile to personalization', async () => {
+    seedConnectedAccount('Incomplete');
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('.hero-actions')?.textContent).toContain('Completar meu perfil');
+    expect(rendered.querySelector('.hero-actions')?.textContent).toContain('Rolar os dados');
+    rendered.querySelector<HTMLAnchorElement>('.hero-actions .primary-link')?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(TestBed.inject(Router).url).toContain('/perfil?mode=create');
+  });
+
+  it('removes profile creation calls for a connected account with a completed profile', async () => {
+    seedConnectedAccount('Ready');
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const profiles = TestBed.inject(LocalProfileService);
+    profiles.save('Ready', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('.hero-actions .primary-link')).toBeNull();
+    expect(rendered.querySelector('.hero-actions')?.textContent).toContain('Rolar os dados');
+    expect(rendered.querySelector('.hero-actions')?.textContent).not.toContain('Descobrir meu perfil');
+    expect(rendered.querySelector('.hero-actions')?.textContent).not.toContain('Criar minha conta');
+    expect(rendered.querySelector('.hero-copy .intro')?.textContent).not.toContain('Crie uma identidade');
+    expect(rendered.querySelector('.identity-card-complete')?.textContent).toContain('menu da sua conta no cabeçalho');
+  });
+
   it('navigates to the about page', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
