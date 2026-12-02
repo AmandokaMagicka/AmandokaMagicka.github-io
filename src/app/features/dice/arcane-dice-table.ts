@@ -89,7 +89,7 @@ export class ArcaneDiceTableComponent implements OnDestroy {
       assetPath,
       theme: 'ametista-arcana',
       themeColor: '#56376e',
-      scale: window.innerWidth <= 600 ? 8 : 9,
+      scale: 9,
       enableShadows: window.innerWidth > 700,
       gravity: 3,
       friction: 0.95,
