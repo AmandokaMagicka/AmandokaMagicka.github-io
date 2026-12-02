@@ -49,6 +49,21 @@ describe('App', () => {
 
   });
 
+  it('keeps saved profiles separate from active sessions in the header', async () => {
+    const fixture = TestBed.createComponent(App);
+    const profiles = TestBed.inject(LocalProfileService);
+    profiles.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    profiles.deactivate();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar perfil');
+    expect(rendered.querySelector('.user-menu')).toBeNull();
+  });
+
   it('shows the active profile menu and logout preserves its saved data', async () => {
     const fixture = TestBed.createComponent(App);
     const profiles = TestBed.inject(LocalProfileService);
@@ -63,6 +78,9 @@ describe('App', () => {
     fixture.detectChanges();
     expect(profiles.activeProfile).toBeNull();
     expect(profiles.profile).toEqual(saved);
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar perfil');
+    expect(rendered.querySelector('.user-menu')).toBeNull();
   });
 
   it('navigates to the dice roller from the application shell', async () => {

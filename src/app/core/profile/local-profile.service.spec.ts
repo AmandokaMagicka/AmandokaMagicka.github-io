@@ -21,6 +21,19 @@ describe('LocalProfileService', () => {
     expect(service.save('Morgana Vale', 'neutral', undefined, { zodiacId: 'zodiac-leo' }).createdAt).toBe(created.createdAt);
   });
 
+  it('restores an active local session across reloads and keeps a saved profile inactive after logout', () => {
+    const saved = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    expect(new LocalProfileService(storage).activeProfile).toEqual(saved);
+
+    service.deactivate();
+    const reloadedAfterLogout = new LocalProfileService(storage);
+    expect(reloadedAfterLogout.profile).toEqual(saved);
+    expect(reloadedAfterLogout.activeProfile).toBeNull();
+
+    expect(reloadedAfterLogout.activate()).toEqual(saved);
+    expect(new LocalProfileService(storage).activeProfile).toEqual(saved);
+  });
+
   it('rejects invalid values and removes the profile on deletion', () => {
     expect(() => service.save('A', 'moon')).toThrow('Perfil inválido.');
     service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });

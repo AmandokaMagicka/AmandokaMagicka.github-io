@@ -5,15 +5,23 @@ import { isCanonicalCreatorNickname, normalizeNickname } from './reserved-nickna
 import { PROFILE_AVATAR_CATALOG } from './profile-avatars';
 
 const PROFILE_STORAGE_KEY = 'amandoka-magicka.local-profile';
+const PROFILE_SESSION_KEY = 'amandoka-magicka.local-profile-session';
 
 @Injectable({ providedIn: 'root' })
 export class LocalProfileService {
   private active = false;
-  constructor(private readonly storage: LocalStorageService) {}
+  constructor(private readonly storage: LocalStorageService) {
+    this.active = storage.get<boolean>(PROFILE_SESSION_KEY) === true && this.profile !== null;
+    if (!this.active) storage.remove(PROFILE_SESSION_KEY);
+  }
 
   get activeProfile(): LocalProfile | null { return this.active ? this.profile : null; }
-  activate(): LocalProfile | null { this.active = this.profile !== null; return this.activeProfile; }
-  deactivate(): void { this.active = false; }
+  activate(): LocalProfile | null {
+    this.active = this.profile !== null;
+    if (this.active) this.storage.set(PROFILE_SESSION_KEY, true);
+    return this.activeProfile;
+  }
+  deactivate(): void { this.active = false; this.storage.remove(PROFILE_SESSION_KEY); }
 
   get profile(): LocalProfile | null {
     const stored = this.storage.get<unknown>(PROFILE_STORAGE_KEY);
@@ -60,11 +68,13 @@ export class LocalProfileService {
     };
     this.storage.set(PROFILE_STORAGE_KEY, profile);
     this.active = true;
+    this.storage.set(PROFILE_SESSION_KEY, true);
     return profile;
   }
 
   delete(): void {
     this.active = false;
+    this.storage.remove(PROFILE_SESSION_KEY);
     this.storage.remove(PROFILE_STORAGE_KEY);
   }
 
