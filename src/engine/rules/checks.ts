@@ -6,6 +6,7 @@ import {
   calculateAbilityCheckHalfProficiency, calculateSkillModifier, hasSavingThrowProficiency, hasToolProficiency, ProficiencyGrant,
   SkillName, SKILL_NAMES, validateProficiencyGrants,
 } from './proficiencies';
+import { ConditionState, deriveD20ConditionEffects, validateConditionState } from './conditions';
 
 export const DIFFICULTY_CLASSES = {
   'very-easy': 5,
@@ -41,6 +42,9 @@ interface TestRequestBase {
   /** Supplying this choice spends Heroic Inspiration and rerolls exactly one initial d20. */
   heroicInspiration?: HeroicInspirationReroll;
   random?: RandomSource;
+  /** Optional condition state of the acting creature. */
+  conditionState?: ConditionState;
+  conditionContext?: { sensoryRequirement?: 'sight' | 'hearing'; visibleFearSourceIds?: readonly string[] };
 }
 export type AbilityTestRequest = TestRequestBase & { type: 'ability'; ability: AbilityName };
 export type SkillTestRequest = TestRequestBase & { type: 'skill'; skill: SkillName; ability?: AbilityName };
@@ -76,6 +80,8 @@ export interface CheckResolution {
   advantageSources: TestSource[];
   disadvantageSources: TestSource[];
   heroicInspirationSpent: boolean;
+  automaticFailureSources: TestSource[];
+  fatalConditionSources: TestSource[];
 }
 
 export class D20TestError extends Error {
@@ -99,6 +105,10 @@ export function resolveD20Test(request: D20TestRequest): CheckResolution {
   const checkAbility = skillResult?.ability ?? resolvedAbility;
   if (!checkAbility) throw new D20TestError('Atributo não pôde ser determinado para o teste.');
 
+  const conditionEffects = request.conditionState ? deriveD20ConditionEffects(request.conditionState, {
+    testType: request.type, ability: checkAbility, ...request.conditionContext,
+  }) : { advantage: [], disadvantage: [], modifiers: [], automaticFailures: [], fatalSources: [] };
+
   const abilityModifier = calculateAbilityModifier(effectiveAbilityScore(request.scores[checkAbility]));
   let proficiencyModifier = skillResult?.proficiencyModifier ?? 0;
   let proficiencySources: TestSource[] = [];
@@ -121,8 +131,8 @@ export function resolveD20Test(request: D20TestRequest): CheckResolution {
       .filter((grant) => sourceIds.has(grant.source.id)).map((grant) => ({ ...grant.source })));
   }
 
-  let advantageSources = (request.advantageSources ?? []).map((source) => ({ ...source }));
-  const disadvantageSources = (request.disadvantageSources ?? []).map((source) => ({ ...source }));
+  let advantageSources = dedupeSources([...(request.advantageSources ?? []).map((source) => ({ ...source })), ...conditionEffects.advantage]);
+  const disadvantageSources = dedupeSources([...(request.disadvantageSources ?? []).map((source) => ({ ...source })), ...conditionEffects.disadvantage]);
   if (skillResult?.advantage && request.type === 'tool') {
     const relatedSkillGrants = request.proficiencyGrants.filter((grant) => grant.kind === 'skill'
       && grant.target === request.relatedSkill && grant.rank !== 'half');
@@ -163,6 +173,11 @@ export function resolveD20Test(request: D20TestRequest): CheckResolution {
   for (const modifier of request.circumstantialModifiers ?? []) {
     modifiers.push({ kind: 'circumstantial', amount: modifier.amount, sources: [{ id: modifier.id, name: modifier.name }] });
   }
+  for (const modifier of conditionEffects.modifiers) {
+    modifiers.push({ kind: 'circumstantial', amount: modifier.amount, sources: dedupeSources(modifier.sources.map((source) => ({
+      id: `condition:${source.id}`, name: `${modifier.name}: ${source.name}`,
+    }))) });
+  }
   const total = used + modifiers.reduce((sum, modifier) => sum + modifier.amount, 0);
   const margin = total - dc.value;
   return {
@@ -174,11 +189,13 @@ export function resolveD20Test(request: D20TestRequest): CheckResolution {
     modifiers,
     difficultyClass: dc,
     total,
-    success: total >= dc.value,
+    success: conditionEffects.automaticFailures.length === 0 && conditionEffects.fatalSources.length === 0 && total >= dc.value,
     margin,
     advantageSources,
     disadvantageSources,
     heroicInspirationSpent: rerolls.length > 0,
+    automaticFailureSources: conditionEffects.automaticFailures,
+    fatalConditionSources: conditionEffects.fatalSources,
   };
 }
 
@@ -188,6 +205,12 @@ function validateRequest(request: D20TestRequest): void {
   }
   if (!request.scores || !Array.isArray(request.proficiencyGrants)) throw new D20TestError('Atributos e proficiências são obrigatórios.');
   validateProficiencyGrants(request.proficiencyGrants);
+  if (request.conditionState !== undefined) validateConditionState(request.conditionState);
+  if (request.conditionContext?.sensoryRequirement !== undefined && !['sight', 'hearing'].includes(request.conditionContext.sensoryRequirement)) {
+    throw new D20TestError('Requisito sensorial inválido.');
+  }
+  if (request.conditionContext?.visibleFearSourceIds !== undefined && (!Array.isArray(request.conditionContext.visibleFearSourceIds)
+    || request.conditionContext.visibleFearSourceIds.some((id) => typeof id !== 'string' || !id.trim()))) throw new D20TestError('Fontes de medo visíveis inválidas.');
   if (!Number.isInteger(request.proficiencyBonus) || request.proficiencyBonus < 2 || request.proficiencyBonus > 9) {
     throw new D20TestError('Bônus de proficiência deve ser inteiro entre 2 e 9.');
   }
