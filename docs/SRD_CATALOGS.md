@@ -44,4 +44,8 @@ Runtime validation checks manifest and catalog versions, categories, record shap
 
 The catalog does not duplicate F02 or F03 rules. `toEngineSkillReference` maps SRD skill names and associated abilities into F03-B types. `toEngineClassReference` validates class IDs through the F03-D Hit Die table. Other catalog mechanics are supplied as data for existing and future engines; no character builder, combat, or spellcasting integration is added here. Class features, subclass features, species traits, feats, monster actions, and equipment effects are marked pending because their applicable rules systems are outside this scope or are not fully executable yet.
 
-Catalog loading is available as a service contract, but no catalog page or character-creation flow consumes it in F03-G. Creature stat blocks are retained as reference data and do not execute attacks, conditions, movement, or rests.
+Catalog loading is available through `CatalogDataService`; no catalog page or character-creation flow consumes it in F03-G. Creature stat blocks are retained as reference data and do not execute attacks, conditions, movement, or rests.
+
+## Final integration evidence (2026-12-02)
+
+All 15 manifest entries and 867 records were read from disk. Every declared count and category matched; record IDs were unique across catalogs; all relationship IDs resolved. The engine adapter tests verify skill and class mappings against the F03-B/F03-D contracts. The full suite passed with 305 tests in 26 files. TypeScript and production build passed; the build reports one home CSS budget warning (7.97 kB, 3.97 kB over its 4 kB warning budget). This validates catalog structure and references, not every source mechanic line by line. See [F03 integration audit](RULES_INTEGRATION.md) for the SRD and F04 boundary.

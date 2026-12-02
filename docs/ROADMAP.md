@@ -12,7 +12,7 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F01-R4 | Correção do fluxo de acesso e criação de perfil | Concluída — 271 testes em 22 arquivos aprovados; cabeçalho contextual, retomada local sem credenciais e criação explícita com signo obrigatório |
 | F02 | Motor de dados e rolagens | ConcluÃ­da â€” motor, histÃ³rico e interface F02-R1; validaÃ§Ã£o F02-R1 registrada em `DICE_ENGINE.md` |
 | F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
-| F03 | Motor de regras D&D 2024 | Em andamento â€” dividida nas subetapas F03-A a F03-H |
+| F03 | Motor de regras D&D 2024 | Concluída — F03-A–H integradas; 305 testes em 26 arquivos, TypeScript, build e checagem de catálogos/referências aprovados; limites e pendências em `RULES_INTEGRATION.md` |
 | F04 | CriaÃ§Ã£o de personagens | Planejada |
 | F05 | PersonalizaÃ§Ã£o visual de miniaturas | Planejada |
 | F06 | Ficha de personagem | Planejada |
@@ -43,8 +43,8 @@ F00 limita-se ao shell, navegaÃ§Ã£o, tema, serviÃ§os de infraestrutura, te
 | F03-D | Pontos de vida e classe de armadura | ConcluÃ­da â€” 206 testes em 16 arquivos, build de produÃ§Ã£o sem avisos e `git diff --check` aprovados |
 | F03-E | Condições e estados | Concluída — 246 testes em 19 arquivos; build de produção e `git diff --check` aprovados |
 | F03-F | Descansos e recuperação | Concluída — 267 testes em 22 arquivos e build aprovados em worktree limpo; working tree compartilhado bloqueado por erro preexistente no perfil |
-| F03-G | Catalogs and SRD data models | Completed — 283 tests; production build and git diff --check passed |
-| F03-H | ValidaÃ§Ã£o integrada | Planejada |
+| F03-G | Catálogos e modelos de dados SRD | Concluída — 15 catálogos/867 registros; contagens e referências verificadas na integração final |
+| F03-H | Validação integrada | Concluída — 305 testes, TypeScript e build aprovados; 15 catálogos/867 registros e referências conferidos; aviso CSS da home registrado |
 
 AtualizaÃ§Ã£o F03-E (2026-12-01): concluÃ­da â€” 246 testes em 19 arquivos, build de produÃ§Ã£o aprovado e `git diff --check` aprovado. Escopo, efeitos que aguardam sistemas futuros e referÃªncias estÃ£o em `CONDITIONS.md`.
 

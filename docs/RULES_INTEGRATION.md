@@ -1,10 +1,10 @@
 # F03-H — Auditoria e validação integrada do motor
 
-## Escopo e método
+## Escopo
 
-Auditoria dos motores F02 e F03-A a F03-F presentes na base `421fb53`, em TypeScript puro e sem dependência de Angular. A conferência normativa usa o SRD 5.2.1, que o [hub oficial do SRD](https://www.dndbeyond.com/srd) ainda apresenta como a versão inglesa mais recente (página atualizada em 2 de março de 2026). As referências de página abaixo são as páginas impressas no [PDF oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+F03-H integra a auditoria de regras F02/F03-A–F, os catálogos versionados da F03-G e os testes de integração em `src/engine/rules/integration.spec.ts`. A referência normativa é o [SRD 5.2.1 oficial](https://www.dndbeyond.com/srd), publicado pela Wizards of the Coast sob CC BY 4.0. O hub oficial continua apresentando 5.2.1 como a versão inglesa mais recente (atualizado em 2 de março de 2026). As páginas citadas na matriz são as páginas impressas do [PDF oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
 
-F03-G está em desenvolvimento numa sessão paralela e não integra esta base. A auditoria não altera MEMORY.md, ROADMAP.md, perfil, interface, catálogos ou main. Os contratos futuros são identificados como pendentes; sua presença em tipos ou metadados não significa que o jogo já execute a regra.
+F03-G adiciona 15 catálogos estáticos e adaptadores, sem tela de criação. O motor de regras segue TypeScript puro e sem dependência Angular. Marcações `pending` indicam dados que ainda não são executados; contratos informativos não equivalem a regras aplicadas.
 
 ## Matriz de integração
 
@@ -51,6 +51,25 @@ Base: `421fb53` (`main`/`origin/main` no momento de criação do worktree). Resu
 
 O Node.js 26.14.0 portátil da máquina foi usado adicionando seu diretório ao `PATH` do processo. As dependências foram completadas somente em `node_modules` ignorado dentro do worktree para contornar a cópia inicial incompleta; nenhum arquivo versionado do checkout principal foi alterado.
 
-## Estado parcial e dependências
+## Registro inicial da F03-H
 
-F03-H fica **parcialmente concluída**. Os motores existentes foram auditados e a matriz documenta execução real, cobertura, contratos futuros e limitações. A validação integrada final depende da integração da F03-G: seus catálogos/modelos precisarão ser conectados aos motores e a matriz reavaliada contra esse contrato. Não integrar ou declarar F03-H concluída nesta etapa.
+Na branch de trabalho inicial, a F03-H aguardava a integração da F03-G. Essa pendência foi resolvida na validação final abaixo.
+
+## Validação integrada final (2026-12-02)
+
+- Integração Git: `feature/f03-h` foi incorporada a `main` por cherry-pick do commit `ffd2ea6`; sem conflitos. F03-G já estava em `main` no commit `725e735`.
+- Catálogos: 15 arquivos, 867 registros. JSON, categorias, contagens do manifesto, IDs únicos e todas as referências entre catálogos foram verificados por script local; nenhum erro encontrado.
+- Adaptadores: testes ligam as perícias do catálogo aos identificadores/atributos F03-B e classes aos dados de vida F03-D. Classes sem suporte (ex.: Artificer) são rejeitadas em vez de receber um dado inventado.
+- Regras: 305 testes em 26 arquivos passaram; TypeScript estrito passou; build de produção passou. O build emite um aviso de orçamento CSS da home (7,97 kB contra 4,00 kB recomendado). `git diff --check` passou, com aviso de conversão LF/CRLF.
+- SRD: a revisão não reproduziu divergências nos caminhos executados e a matriz registra cenários exercitados. O catálogo deriva de Open5e filtrado por `srd-2024`, cuja revisão de origem é identificada como SRD 5.2; a comparação de categorias/contagens com 5.2.1 não representa auditoria linha a linha de cada campo. Permanece necessária uma revisão mecânica detalhada de transcrição antes de tratar todos os registros como autoridade validada.
+- Cobertura: comportamento documentado na matriz, sem alegar percentual de linhas. Os cenários integrados cobrem geração → modificador → teste proficiente; Expertise e vantagem/desvantagem; condições/Exaustão e descanso; PV temporários, dano, Constituição, descanso e multiclasse; CA e chaves de acúmulo; interrupção e entradas inválidas.
+
+### Contratos e pendências para F04
+
+F04 pode reutilizar o motor de atributos e os fluxos de geração, os nomes/atributos de perícias, os cálculos de bônus de proficiência, os registros de classes/dados de vida e a progressão de PV. Os catálogos de espécie, classe, antecedente e talentos estão carregáveis, mas são dados de referência. Ainda não há modelo agregado de personagem, validação de invariantes da ficha, composição automática de escolhas/concessões por classe ou antecedente, nem aplicação de traços raciais, talentos e características. F04 precisa definir esses contratos e selecionar explicitamente conteúdo executável; não deve assumir que todo texto mecânico catalogado já tem motor.
+
+Continuam para sistemas futuros: ataques e combate, movimento/alvos, aplicação de resistência e imunidade a tipos de dano, efeitos completos de equipamento, magias/características, progressão de nível, eventos automáticos de jogo e persistência/migração de personagem/campanha. Petrificado ainda não reduz dano no motor de PV; efeitos condicionais não consumidos permanecem pendentes.
+
+### Resultado
+
+F03-A–H e a integração dos catálogos atendem ao escopo documentado: motores suportados executáveis, referências verificadas, cobertura comportamental registrada e limitações explicitadas. F03 pode ser marcada concluída com a ressalva de que regras e registros classificados como pendentes pertencem aos sistemas futuros; isso não certifica a transcrição mecânica de todos os 867 registros.

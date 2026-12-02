@@ -78,3 +78,9 @@ Validation: 300 tests across 25 files passed; `npm run build:pages` passed with 
 The 2026-12-02 visual pass introduces an original SVG moon sigil, a generated static cinematic citadel scene, a home experience that links only to currently available profile and dice features, and shared visual treatments across the application shell, profile, and dice views. The two-column mobile navigation preserves visibility without horizontal scrolling. It changes presentation only and preserves the existing profile, creator-protection, persistence, notification, achievement, time-tracking, audio, and dice systems.
 
 The written brief arrived without its approved mockup image; visual comparison to that reference remains open. Four zodiac samples and all 22 Major Arcana illustrations are retained. Eight zodiac medallions remain on the art backlog; target dimensions and visual direction are recorded in `DESIGN.md` and `MEMORY.md`. Browser evidence is saved in `artifacts/`.
+
+## F03 — catálogos e fronteiras dos motores (2026-12-02)
+
+`src/engine/catalog` contém validadores de manifesto, registros e referências, mais adaptadores para perícias F03-B e classes/dados de vida F03-D. `CatalogDataService` carrega os 15 JSON locais versionados; `PUBLIC_DATA_BASE_URL` continua sem configuração. Os 867 registros preservam status de execução; conteúdo pendente é dado de referência e não deve ser tratado como regra executável.
+
+A auditoria final integrou F03-G e F03-H. Testes e limites estão em [RULES_INTEGRATION.md](RULES_INTEGRATION.md), dados e proveniência em [SRD_CATALOGS.md](SRD_CATALOGS.md). F04 pode compor os contratos de atributos, perícias, PV e dados de vida, mas precisa definir o modelo agregado de personagem, suas invariantes e concessões automáticas por espécie/classe/antecedente. Combate, movimento, resistência a dano, magia, características e progressão detalhada permanecem sistemas futuros.
