@@ -5,6 +5,7 @@
 ```text
 src/
 ├── engine/dice/   # motor TypeScript puro, independente de Angular
+├── engine/rules/  # regras puras organizadas por subetapa F03
 └── app/
     ├── core/
     │   ├── dice/      # persistência do histórico local
@@ -27,6 +28,7 @@ src/
 - `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20.
 - Limites do motor: 100 dados por rolagem e modificador absoluto de 1.000.000. Vantagem/desvantagem aceita somente um `1d20`, lança duas faces e seleciona o maior/menor.
 - `DiceHistoryService` usa `LocalStorageService`, filtra entradas inválidas ao ler e conserva no máximo 100 resultados.
+- `src/engine/rules/abilities.ts` implementa F03-A sem Angular: score base, modificações, valor efetivo, modificador tabelado, array padrão, point buy, rolagem 4d6 descartando o menor e aumentos de atributos de background.
 - `PublicDataService` lê JSON tipado via `HttpClient`. Requer URL base explícita e aceita somente caminhos relativos terminados em `.json`.
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
@@ -34,5 +36,7 @@ src/
 - O workflow `.github/workflows/pages.yml` publica o build estático no GitHub Pages a cada push em `main`; o build de Pages usa `/amandoka-magicka/` como base e duplica o shell em `404.html` para fallback de rotas.
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
+
+F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md); somente esta subetapa foi implementada até sua aprovação.
 
 Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).

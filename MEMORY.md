@@ -12,6 +12,7 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 - `LocalStorageService` usa envelope `schemaVersion: 1`, retorna `null` e remove conteúdo malformado ou incompatível.
 - F02 usa `src/engine/dice` para regras puras de dados sem dependência de Angular; a aleatoriedade aceita fonte substituível e o histórico local fica limitado a 100 entradas.
 - A regra consultada para vantagem/desvantagem é a do SRD 5.2.1: dois d20 e escolha do maior/menor. O motor identifica faces naturais selecionadas 1/20 sem atribuir consequências.
+- F03-A mantém regras de atributos em `src/engine/rules/abilities.ts`, independente do Angular, e reutiliza o motor F02 para geração aleatória.
 - `PublicDataService` usa `PUBLIC_DATA_BASE_URL`; o valor inicial é `null`, pois ainda não existe repositório de dados aprovado.
 - Repositório Git tem remoto `origin` no GitHub; pushes em `main` publicam via GitHub Pages.
 
@@ -19,7 +20,9 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 
 - F01 — Perfil local: concluída; criação, edição e exclusão confirmada; nome e avatar validados; data de criação preservada; dados restaurados pelo LocalStorageService. 5 arquivos de teste, 13 testes aprovados; build de produção sem erros.
 - F02 — Motor de dados e rolagens: concluída; d4 a d100, expressões com modificador, vantagem/desvantagem de d20, faces/totais, histórico persistente e página `/dados`. 8 arquivos de teste, 41 testes aprovados; build de produção sem erros nem avisos.
-- Próxima etapa: F03 não iniciada. Aguardar aprovação explícita.
+- F03 — Motor de regras D&D 2024: em andamento, dividido nas subetapas F03-A a F03-H conforme aprovação do usuário.
+- F03-A — Atributos e modificadores: concluída; seis atributos, modificadores de 3–20, array padrão, compra por pontos de 27, geração 4d6 descartando o menor, aumentos de background e modelo extensível de modificações. Suíte completa: 9 arquivos, 72 testes aprovados; build de produção sem erros ou avisos.
+- Próxima etapa: F03-B não iniciada. Aguardar aprovação explícita.
 
 - F00 — Fundação: concluída. 3 arquivos de teste, 8 testes aprovados; build de produção sem erros; servidor local respondeu HTTP 200 em `/` e `/sobre`.
 

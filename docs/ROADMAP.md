@@ -7,7 +7,7 @@ Estados possíveis: **planejada**, **em andamento**, **concluída**. Só marque 
 | F00 | Fundação do projeto | Concluída — 8 testes aprovados, build de produção e smoke test HTTP local aprovados |
 | F01 | Perfil local | Concluída — 13 testes aprovados; build de produção aprovado |
 | F02 | Motor de dados e rolagens | Concluída — 41 testes aprovados; build de produção sem avisos |
-| F03 | Motor de regras D&D 2024 | Planejada |
+| F03 | Motor de regras D&D 2024 | Em andamento — dividida nas subetapas F03-A a F03-H |
 | F04 | Criação de personagens | Planejada |
 | F05 | Personalização visual de miniaturas | Planejada |
 | F06 | Ficha de personagem | Planejada |
@@ -29,3 +29,14 @@ Estados possíveis: **planejada**, **em andamento**, **concluída**. Só marque 
 | F22 | Comunidade online e publicação | Planejada |
 
 F00 limita-se ao shell, navegação, tema, serviços de infraestrutura, testes e documentação. Nenhuma mecânica de jogo foi implementada.
+
+| Subetapa | Escopo | Estado |
+|---|---|---|
+| F03-A | Atributos e modificadores | Concluída — suíte completa com 72 testes; build de produção aprovado |
+| F03-B | Perícias, proficiência e especialização | Planejada |
+| F03-C | Testes de atributo e salvaguardas | Planejada |
+| F03-D | Pontos de vida e classe de armadura | Planejada |
+| F03-E | Condições e estados | Planejada |
+| F03-F | Descansos e recuperação | Planejada |
+| F03-G | Catálogos e modelos de dados do SRD | Planejada |
+| F03-H | Validação integrada | Planejada |
