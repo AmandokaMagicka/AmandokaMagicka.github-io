@@ -11,6 +11,7 @@
 - A página de perfil usa as superfícies, tipografia e acentos da paleta existente; os 39 avatares predefinidos são glifos com molduras ornamentais por categoria. Fotos personalizadas têm pré-visualização circular e ficam no IndexedDB.
 - O selo exclusivo Criadora usa contorno dourado, brilho discreto e símbolo de coroa, próximo ao nickname. Tentativas de nickname reservado mostram uma explicação objetiva junto a uma mensagem sarcástica variável, mantendo o estilo de fantasia sombria.
 - A página de dados mantém a paleta escura, superfícies de pedra e destaques em bronze; as faces animam com CSS e respeitam a preferência de movimento reduzido.
+- F02-R2 mantém as sete opções de dado e destaca seleção com ametista e ouro envelhecido. Normal, Vantagem e Desvantagem ficam visíveis para qualquer dado. Quantidade e modificador usam steppers horizontais simétricos [−] [valor] [+], com edição direta, alvos de 48px e sem setas nativas redundantes; em mobile os dados refluem para quatro colunas e os controles ocupam a largura disponível.
 
 - Diretriz permanente de UX F01-R3: "A criação, edição, personalização e visualização de perfis do Amandoka Magicka devem utilizar padrões de interação familiares das redes sociais e plataformas de jogos, preservando uma identidade visual medieval sombria e original." A página de perfil inclui navegação por abas, capa temática enviável e modal simbólico; recorte fino e skeletons seguem pendentes.
 
@@ -25,4 +26,30 @@
 
 The palette is centralized in CSS Custom Properties: obsidian #121116, night stone #1C1B23, astral blue #1E2A44, arcane wine #5A2233, hidden green #29443A, aged gold #B08D57, old ivory #DDD3BE, lunar silver #9FA8BA, and ritual amethyst #6E4A8E. Portraits use a neutral image or a user-uploaded file; zodiac and tarot remain separate identity symbols.
 
-The first zodiac sample uses original PNG engravings for Aries, Libra, Scorpio, and Pisces. The other eight zodiac signs remain selectable and await art approval. The Fool, High Priestess, Death, and Sun remain selectable, but their illustrated samples are explicitly pending; no glyph is presented as finished art. The tarot reference tradition is Rider?Waite?Smith, initially published in 1909; see the [Victoria and Albert Museum history](https://www.vam.ac.uk/articles/tarot-cards).
+Original static PNG engravings illustrate Aries, Libra, Scorpio, and Pisces; the other eight zodiac signs remain selectable and await art approval. All 22 Major Arcana now have original static sample illustrations in the selector, with names and Rider–Waite–Smith numerals kept in interface text rather than embedded in the images. The tarot reference tradition was initially published in 1909; see the [Victoria and Albert Museum history](https://www.vam.ac.uk/articles/tarot-cards).
+
+## F01-R5 visual direction and asset inventory (2026-12-02)
+
+The application now uses the requested obsidian, astral-black, night-stone, deep-amethyst, aged-gold, luminous-gold, old-ivory, and lunar-silver palette. The shell uses an original crescent/constellation SVG mark. The home hero uses a static, original generated landscape with HTML text and actions layered above it. The existing profile and dice views receive the shared color and surface treatment. Layouts retain keyboard focus, reduced-motion behavior, and responsive navigation. Do not add art or motion using WebGL, engines, runtime AI, or large DOM constructions.
+
+Asset provenance: `public/assets/brand/moon-sigil.svg` was authored as original project SVG. `public/assets/scenes/astral-citadel-hero.png` was generated specifically for this project on 2026-12-02 using the built-in image generator; no external reference artwork was supplied or used. Both are static assets. The written redesign brief was supplied, but the approved visual mockup itself was not attached, so no pixel-level comparison is claimed.
+
+Pending art deliverables (all original, with individual scenes and a consistent visual system):
+
+- Zodiac medallions: Taurus, Gemini, Cancer, Leo, Virgo, Sagittarius, Capricorn, and Aquarius. Each 1024×1024 square asset, with a recognizable traditional sign subject, correct astrological symbol, ornate circular frame, celestial background, and restrained gold details. Four existing samples (Aries, Libra, Scorpio, Pisces) remain.
+- Major Arcana: all 22 cards are now illustrated by approved original static portrait PNGs in `public/assets/mystic/arcana-*-sample.png`; their individual dimensions vary around a 5:7 portrait ratio. The Fool (0), Magician (I), High Priestess (II), Empress (III), Emperor (IV), Hierophant (V), Lovers (VI), Chariot (VII), Strength (VIII), Hermit (IX), Wheel of Fortune (X), Justice (XI), Hanged Man (XII), Death (XIII), Temperance (XIV), Devil (XV), Tower (XVI), Star (XVII), Moon (XVIII), Sun (XIX), Judgement (XX), World (XXI). Render numbering and titles as HTML for clarity and accessibility.
+- Approved mockup: attach the actual image for visual comparison before making claims about fidelity.
+
+The current profile exposes all symbol choices and identifies pending zodiac art as pending. No generic CSS geometry is claimed as finished zodiac art. Tarot art approval and implementation are complete for this catalog stage. Browser captures are in `artifacts/`; visual comparison against the unattached mockup remains outstanding.
+
+## MesaQuest visual reference pass (2026-12-02)
+
+The public MesaQuest Projects page and its public How It Works, Tables, Systems, and Learn pages were inspected. A real Edge desktop capture of `/projetos` is in `artifacts/mesaquest-projetos-reference.png`. The reference contributes a compact horizontal header, clear page introduction, image-led catalog cards with supporting details, and responsive content organization. The Amandoka adaptation uses its own moon-sigil, obsidian/amethyst/gold palette, original static citadel and mystic art, and only routes that currently exist.
+
+The Amandoka shell now uses a horizontal, responsive header; account actions remain contextual. The home is player-facing and presents the local profile, the existing dice tool, and profile achievements. The footnote explicitly keeps unavailable campaigns out of the playable catalog. Edge application captures: `artifacts/visual-home-desktop-mesaquest.png` and `artifacts/visual-home-mobile-mesaquest.png`.
+
+The written prompt refers to previously approved mockups, but no mockup image was present in the workspace or supplied conversation attachments. No visual comparison against those mockups is claimed. The desktop capture was reviewed at 1440px. A narrow Edge capture was also reviewed at an approximately 390 CSS-pixel layout width (500px window at 1.28 device scale factor): `artifacts/visual-home-mobile-mesaquest-390css.png`. The earlier 390px raster capture clips because Edge's headless window uses a wider layout viewport; it is not used for review. Creator approval of the available captures is still pending.
+
+Account-flow limitation observed during code review: the current `/perfil?mode=create` route shows the existing multi-step profile creation flow in-page, and the login route shows the local resume flow. It is not the requested simple signup modal, and it is local profile reactivation rather than credential-based login. This visual pass retained those existing behaviors and does not represent remote authentication. Resolve that account-flow requirement only in an explicitly scoped account-flow stage.
+
+The production build after the responsive CSS refinement completed successfully. Angular reports a home component stylesheet budget warning at the 8.00 kB error threshold (8.00 kB total against the 4.00 kB warning budget). `git diff --check` passed with line-ending notices. No tests were run for this visual task.

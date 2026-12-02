@@ -11,13 +11,13 @@ Dados aceitos: d4, d6, d8, d10, d12, d20 e d100. O formato aceita uma expressão
 - A fonte aleatória deve retornar um número finito no intervalo `[0, 1)`; cada face é calculada com `floor(amostra × lados) + 1`.
 - A expressão suporta um grupo de dados e um modificador inteiro; não aceita múltiplos grupos ou operações encadeadas.
 
-O resultado inclui todas as faces lançadas, as faces usadas no total, o modificador, o modo e o total. Para vantagem ou desvantagem, só é permitida uma rolagem de 1d20: são geradas duas faces, e apenas a maior ou a menor, respectivamente, é usada.
+O resultado inclui todas as faces lançadas, as faces usadas no total, o modificador, o modo e o total. Em Normal, são rolados `count` dados. Em Vantagem ou Desvantagem do rolador livre, são rolados dois conjuntos consecutivos, cada um com `count` dados; compara-se a soma de cada conjunto e usa-se a maior ou a menor soma, respectivamente. Empates preservam o primeiro conjunto. O modificador é somado uma única vez depois da escolha.
 
 `naturalResult` informa 1 ou 20 quando essa é a face selecionada de um teste com um único d20. É um dado informativo; o motor não converte a face ou o total em sucesso, falha, acerto crítico ou outra consequência.
 
 ## Interface e histórico
 
-A página standalone `/dados` usa uma única expressão sincronizada com os controles visuais de dado, quantidade, modificador e modalidade. A edição de uma expressão incompleta preserva o texto e bloqueia a rolagem; expressões válidas atualizam os controles. Há uma única ação principal de rolagem. Vantagem/desvantagem aparece somente para uma expressão válida de um D20, e a modalidade volta a Normal ao sair desse contexto. O resultado apresenta as faces, a soma ou face escolhida, o modificador e o total. Resultados são guardados por `DiceHistoryService` através do `LocalStorageService`; o histórico conserva no máximo 100 entradas e pode ser limpo pela interface.
+A página standalone `/dados` usa uma única expressão sincronizada com os controles visuais de dado, quantidade, modificador e modalidade. A edição de uma expressão incompleta preserva o texto e bloqueia a rolagem; expressões válidas atualizam os controles. Há uma única ação principal de rolagem. Normal, Vantagem e Desvantagem ficam disponíveis para todos os dados e quantidades do rolador livre; trocar tipo/quantidade não altera a modalidade. Os steppers horizontais permitem edição direta e têm botões simétricos. O resultado apresenta as faces de ambos os conjuntos, identifica o conjunto escolhido, o modificador e o total. Resultados são guardados por `DiceHistoryService` através do `LocalStorageService`; o histórico conserva no máximo 100 entradas e pode ser limpo pela interface.
 
 ## F02-R1 — Reformulação da interface
 
@@ -25,7 +25,9 @@ Os controles mantêm uma configuração efetiva única: dado, quantidade e modif
 
 A validação de uma expressão inválida não grava histórico. Expressões incompletas ficam sem mensagens de erro intrusivas enquanto são digitadas. A rolagem é bloqueada enquanto o feedback de animação impede uma segunda execução acidental.
 
-Validação desta entrega: suíte completa e build de produção tentados em 2026-12-01, mas ambos foram interrompidos na compilação Angular por erros preexistentes no arquivo alterado fora do escopo `src/app/features/profile/profile-page.ts` (TS2531 na linha 288 e TS2304 nas linhas 300). Assim, os testes F02-R1 ainda não chegaram a executar e a funcionalidade permanece em andamento. `git diff --check` passou sem erros; Git mostrou apenas avisos de conversão LF/CRLF.
+F02-R2 estende Vantagem/Desvantagem a qualquer dado e quantidade exclusivamente como opção do rolador livre. Essa escolha é uma regra da casa autorizada pela Criadora; não representa D&D 2024 nem altera o comportamento de testes d20 usados pelas campanhas.
+
+Validação F02-R2 (2026-12-02): suíte completa — 299 testes em 25 arquivos aprovados (`npm.cmd test -- --watch=false --isolate=false`); build de produção aprovado (`npm.cmd run build`); `git diff --check` aprovado. Os testes exercitam todos os sete dados em Normal, Vantagem e Desvantagem, múltiplos dados, modificadores positivos/negativos, soma escolhida, sincronização dos controles, persistência e histórico. O Edge está instalado, mas a execução headless não produziu capturas; não foi possível concluir inspeção visual por screenshot. Breakpoints e estilos foram inspecionados estruturalmente no CSS para desktop e mobile.
 
 ## Referência de regras e escopo
 

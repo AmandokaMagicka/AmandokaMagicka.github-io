@@ -6,6 +6,7 @@ import { PROFILE_IMAGE_REPOSITORY, ProfileImageRepository } from '../../core/pro
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { of } from 'rxjs';
+import { MAJOR_ARCANA_AVATARS } from '../../core/profile/profile-avatars';
 
 class TestImageRepository implements ProfileImageRepository {
   readonly values = new Map<string, Blob>();
@@ -28,6 +29,14 @@ describe('ProfilePage', () => {
         { provide: PROFILE_IMAGE_REPOSITORY, useValue: imageRepository },
       ],
     }).compileComponents();
+  });
+
+  it('provides an original labeled illustration for every Major Arcana card', () => {
+    const page = TestBed.createComponent(ProfilePage).componentInstance;
+    const illustrations = MAJOR_ARCANA_AVATARS.map(({ id }) => page.sampleArt(id));
+    expect(illustrations).toHaveLength(22);
+    expect(illustrations.every((art) => art !== null && art.src.endsWith('.png') && art.number)).toBe(true);
+    expect(illustrations.map((art) => art?.number)).toEqual(['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']);
   });
 
   it('validates the username and creates a profile through the form', async () => {

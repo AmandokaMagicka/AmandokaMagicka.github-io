@@ -60,7 +60,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p>
             <div class="identity-badges" aria-label="Identidade mística escolhida">
               @if (profile.zodiacId) { @if (sampleArt(profile.zodiacId); as art) { <img [src]="art.src" [alt]="art.alt" /> } @else { <span>{{ avatarSymbol(profile.zodiacId) }}</span> }<strong>{{ symbolName(profile.zodiacId) }}</strong> }
-              @if (profile.arcanaId) { <span aria-hidden="true">✧</span><strong>{{ symbolName(profile.arcanaId) }}</strong> }
+              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <img class="arcana-thumb" [src]="art.src" [alt]="art.alt" loading="lazy" /> } @else { <span aria-hidden="true">✧</span> }<strong>{{ symbolName(profile.arcanaId) }}</strong> }
             </div>
             <small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small>
           </div>
@@ -188,10 +188,10 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             <button class="modal-close" type="button" aria-label="Fechar" (click)="closeSymbol()">×</button>
             <p class="eyebrow">{{ symbolModal.kind === 'zodiac' ? 'ZODÍACO' : 'ARCANOS MAIORES' }}</p><h2 id="symbol-title">{{ symbolModal.item?.name || 'Escolha seu símbolo' }}</h2>
             <p class="subtle">{{ symbolModal.item ? symbolDescription(symbolModal.item.id) : 'Escolha uma opção disponível.' }}</p>
-            @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { <figure class="sample-art"><img [src]="art.src" [alt]="art.alt" /><figcaption>{{ art.caption }}</figcaption></figure> }
+            @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { <figure class="sample-art"><img [src]="art.src" [alt]="art.alt" decoding="async" /><figcaption>{{ art.number ? art.number + ' · ' : '' }}{{ art.caption }}</figcaption></figure> }
             @else if (symbolModal.item) { <div class="art-pending" aria-live="polite"><span aria-hidden="true">✧</span><p>{{ artPendingMessage(symbolModal.item.id) }}</p></div> }
             <div class="symbol-grid" aria-label="Opções disponíveis">
-              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (click)="selectSymbolOption(item.id)">{{ item.name }}</button> }
+              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (click)="selectSymbolOption(item.id)">@if (sampleArt(item.id); as art) { <img class="symbol-thumbnail" [src]="art.src" alt="" loading="lazy" decoding="async" /> }<span>{{ item.name }}</span></button> }
             </div>
             @if (symbolModal.kind === 'arcana' && symbolModal.item) { <button type="button" class="remove-symbol" (click)="removeSymbol()">Remover escolha</button> }
             <div class="actions"><button class="primary-button" type="button" [disabled]="!symbolModal.item" (click)="applySymbol()">Aplicar</button><button type="button" (click)="closeSymbol()">Voltar</button></div>
@@ -478,17 +478,39 @@ export class ProfilePage implements OnInit, OnDestroy {
   previousStep(): void { if (this.creationStep > 1) this.creationStep = (this.creationStep - 1) as 1 | 2 | 3 | 4; }
   goToStep(step: 1 | 2 | 3 | 4): void { if (step <= this.creationStep) this.creationStep = step; else if (step === this.creationStep + 1) this.nextStep(); }
 
-  sampleArt(id: string): { src: string; alt: string; caption: string } | null {
-    const samples: Record<string, { src: string; alt: string; caption: string }> = {
+  sampleArt(id: string): { src: string; alt: string; caption: string; number?: string } | null {
+    const samples: Record<string, { src: string; alt: string; caption: string; number?: string }> = {
       'zodiac-aries': { src: 'assets/mystic/zodiac-aries-sample.png', alt: 'Ilustração em gravura astral de Áries', caption: 'Amostra artística · Áries' },
       'zodiac-libra': { src: 'assets/mystic/zodiac-libra-sample.png', alt: 'Ilustração em gravura astral de Libra', caption: 'Amostra artística · Libra' },
       'zodiac-scorpio': { src: 'assets/mystic/zodiac-scorpio-sample.png', alt: 'Ilustração em gravura astral de Escorpião', caption: 'Amostra artística · Escorpião' },
       'zodiac-pisces': { src: 'assets/mystic/zodiac-pisces-sample.png', alt: 'Ilustração em gravura astral de Peixes', caption: 'Amostra artística · Peixes' },
+      'arcana-fool': { src: 'assets/mystic/arcana-fool-sample.png', alt: 'Gravura mística de O Louco, viajante diante de um precipício', caption: 'O Louco', number: '0' },
+      'arcana-magician': { src: 'assets/mystic/arcana-magician-sample.png', alt: 'Gravura mística de O Mago diante de seu altar', caption: 'O Mago', number: 'I' },
+      'arcana-high-priestess': { src: 'assets/mystic/arcana-high-priestess-sample.png', alt: 'Gravura mística da Sacerdotisa entre dois pilares', caption: 'A Sacerdotisa', number: 'II' },
+      'arcana-empress': { src: 'assets/mystic/arcana-empress-sample.png', alt: 'Gravura mística da Imperatriz em seu jardim', caption: 'A Imperatriz', number: 'III' },
+      'arcana-emperor': { src: 'assets/mystic/arcana-emperor-sample.png', alt: 'Gravura mística do Imperador em seu trono', caption: 'O Imperador', number: 'IV' },
+      'arcana-hierophant': { src: 'assets/mystic/arcana-hierophant-sample.png', alt: 'Gravura mística do Hierofante diante de dois acólitos', caption: 'O Hierofante', number: 'V' },
+      'arcana-lovers': { src: 'assets/mystic/arcana-lovers-sample.png', alt: 'Gravura mística dos Enamorados sob um anjo', caption: 'Os Enamorados', number: 'VI' },
+      'arcana-chariot': { src: 'assets/mystic/arcana-chariot-sample.png', alt: 'Gravura mística do Carro puxado por duas esfinges', caption: 'O Carro', number: 'VII' },
+      'arcana-strength': { src: 'assets/mystic/arcana-strength-sample.png', alt: 'Gravura mística de uma mulher junto a um leão', caption: 'A Força', number: 'VIII' },
+      'arcana-hermit': { src: 'assets/mystic/arcana-hermit-sample.png', alt: 'Gravura mística do Eremita com uma lanterna', caption: 'O Eremita', number: 'IX' },
+      'arcana-wheel': { src: 'assets/mystic/arcana-wheel-sample.png', alt: 'Gravura mística da Roda da Fortuna entre nuvens', caption: 'A Roda da Fortuna', number: 'X' },
+      'arcana-justice': { src: 'assets/mystic/arcana-justice-sample.png', alt: 'Gravura mística da Justiça com espada e balança', caption: 'A Justiça', number: 'XI' },
+      'arcana-hanged': { src: 'assets/mystic/arcana-hanged-sample.png', alt: 'Gravura mística do Enforcado suspenso de cabeça para baixo', caption: 'O Enforcado', number: 'XII' },
+      'arcana-death': { src: 'assets/mystic/arcana-death-sample.png', alt: 'Gravura mística de um cavaleiro esquelético montado em um cavalo', caption: 'A Morte', number: 'XIII' },
+      'arcana-temperance': { src: 'assets/mystic/arcana-temperance-sample.png', alt: 'Gravura mística da Temperança vertendo água entre dois cálices', caption: 'A Temperança', number: 'XIV' },
+      'arcana-devil': { src: 'assets/mystic/arcana-devil-sample.png', alt: 'Gravura mística simbólica do Diabo acima de duas figuras acorrentadas', caption: 'O Diabo', number: 'XV' },
+      'arcana-tower': { src: 'assets/mystic/arcana-tower-sample.png', alt: 'Gravura mística de uma torre atingida por um raio', caption: 'A Torre', number: 'XVI' },
+      'arcana-star': { src: 'assets/mystic/arcana-star-sample.png', alt: 'Gravura mística de uma mulher sob a estrela da noite', caption: 'A Estrela', number: 'XVII' },
+      'arcana-moon': { src: 'assets/mystic/arcana-moon-sample.png', alt: 'Gravura mística de uma lua sobre duas torres e um caminho', caption: 'A Lua', number: 'XVIII' },
+      'arcana-sun': { src: 'assets/mystic/arcana-sun-sample.png', alt: 'Gravura mística do Sol radiante sobre um jardim', caption: 'O Sol', number: 'XIX' },
+      'arcana-judgement': { src: 'assets/mystic/arcana-judgement-sample.png', alt: 'Gravura mística de um anjo chamando figuras ao despertar', caption: 'O Julgamento', number: 'XX' },
+      'arcana-world': { src: 'assets/mystic/arcana-world-sample.png', alt: 'Gravura mística de uma figura dançando dentro de uma coroa oval', caption: 'O Mundo', number: 'XXI' },
     };
     return samples[id] ?? null;
   }
   artPendingMessage(id: string): string {
-    if (id.startsWith('arcana-')) return 'A amostra ilustrada desta carta está pendente de validação artística. Esta opção permanece selecionável.';
+    if (id.startsWith('arcana-')) return 'A ilustração desta carta ainda está em preparação. Esta opção permanece selecionável.';
     return 'A ilustração deste signo aguarda a aprovação das amostras antes da expansão do catálogo.';
   }
 

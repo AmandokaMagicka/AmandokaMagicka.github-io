@@ -6,50 +6,32 @@
       <button type="button" aria-label="Fechar notificação" (click)="notifications.close()">×</button>
     </aside>
   }
-  <aside class="sidebar" aria-label="Navegação principal">
+
+  <header class="site-header">
     <a class="brand" routerLink="/" aria-label="Amandoka Magicka, início">
-      <span class="brand-mark" aria-hidden="true">A</span>
+      <img class="brand-mark" src="/assets/brand/moon-sigil.svg" alt="" aria-hidden="true" />
       <span class="brand-copy"><strong>Amandoka</strong><small>MAGICKA</small></span>
     </a>
-
-    <div class="sidebar-rule"></div>
-    <p class="nav-label">JORNADA</p>
-    <nav class="primary-nav">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <span class="nav-icon" aria-hidden="true">⌂</span> Início
-      </a>
-      <a routerLink="/sobre" routerLinkActive="active">
-        <span class="nav-icon" aria-hidden="true">✧</span> Sobre o projeto
-      </a>
-      <a routerLink="/dados" routerLinkActive="active">
-        <span class="nav-icon" aria-hidden="true">◇</span> Dados &amp; rolagens
-      </a>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span aria-hidden="true">⌂</span> Início</a>
+      <a routerLink="/perfil" routerLinkActive="active"><span aria-hidden="true">✧</span> Perfil</a>
+      <a routerLink="/dados" routerLinkActive="active"><span aria-hidden="true">◇</span> Dados &amp; rolagens</a>
     </nav>
-
-    <div class="sidebar-bottom">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>Projeto em construção</span>
-    </div>
-  </aside>
+    @if (profiles.activeProfile; as profile) {
+      <div class="user-header">
+        <button class="notification-button" type="button" aria-label="Notificações" title="Notificações">♧</button>
+        <details class="user-menu">
+          <summary aria-label="Menu do usuário">@if (headerPhotoUrl) { <img class="header-avatar" [src]="headerPhotoUrl" alt="Foto de perfil" /> } @else { <span class="header-avatar" [attr.data-avatar]="profile.avatar" aria-hidden="true">◉</span> }<span class="header-nickname">{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <small class="creator-header-badge" title="Título exclusivo da Criadora">♛ Criadora</small> }</span><span aria-hidden="true">⌄</span></summary>
+          <nav aria-label="Menu do usuário"><a routerLink="/perfil">Meu perfil</a><a routerLink="/perfil" [queryParams]="{mode:'edit'}">Editar perfil</a><a routerLink="/perfil" [queryParams]="{tab:'achievements'}">Conquistas</a><a routerLink="/perfil" [queryParams]="{tab:'settings'}">Configurações</a><button type="button" (click)="logout()">Sair</button></nav>
+        </details>
+      </div>
+    } @else {
+      <div class="guest-actions"><button type="button" (click)="openProfileMode('login')">Entrar</button><button type="button" class="create-profile-button" (click)="openProfileMode('create')">Criar conta</button></div>
+    }
+  </header>
 
   <main class="main-area">
-    <header class="topbar">
-      <span class="breadcrumb">AMANDOKA MAGICKA <span aria-hidden="true">/</span> <strong>UM MUNDO A SER ESCRITO</strong></span>
-      @if (profiles.activeProfile; as profile) {
-        <div class="user-header">
-          <button class="notification-button" type="button" aria-label="Notificações" title="Notificações">♧</button>
-          <details class="user-menu">
-            <summary aria-label="Menu do usuário">@if (headerPhotoUrl) { <img class="header-avatar" [src]="headerPhotoUrl" alt="Foto de perfil" /> } @else { <span class="header-avatar" [attr.data-avatar]="profile.avatar">{{ profile.avatar === 'moon' ? '☾' : '◉' }}</span> }<span class="header-nickname">{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <small class="creator-header-badge" title="Título exclusivo da Criadora">♛ Criadora</small> }</span><span aria-hidden="true">⌄</span></summary>
-            <nav aria-label="Menu do usuário"><a routerLink="/perfil">Meu perfil</a><a routerLink="/perfil" [queryParams]="{mode:'edit'}">Editar perfil</a><a routerLink="/perfil" [queryParams]="{tab:'achievements'}">Conquistas</a><a routerLink="/perfil" [queryParams]="{tab:'settings'}">Configurações</a><button type="button" (click)="logout()">Sair do perfil</button></nav>
-          </details>
-        </div>
-      } @else {
-        <div class="guest-actions"><button type="button" (click)="openProfileMode('login')">Entrar</button><button type="button" class="create-profile-button" (click)="openProfileMode('create')">Criar perfil</button></div>
-      }
-    </header>
-    <div class="page-content">
-      <router-outlet />
-    </div>
-    <footer class="app-footer"><span>Um mundo à espera de ser escrito.</span><span>EDIÇÃO DE FUNDAÇÃO</span></footer>
+    <div class="page-content"><router-outlet /></div>
+    <footer class="app-footer"><span>Um universo de RPG para descobrir.</span><a routerLink="/perfil">Sua identidade mística</a></footer>
   </main>
 </div>

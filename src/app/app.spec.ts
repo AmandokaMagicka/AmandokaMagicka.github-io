@@ -21,7 +21,7 @@ describe('App', () => {
 
     const rendered = fixture.nativeElement as HTMLElement;
     expect(rendered.querySelector('.brand-copy strong')?.textContent).toContain('Amandoka');
-    expect(rendered.querySelector('h1')?.textContent).toContain('Uma história');
+    expect(rendered.querySelector('h1')?.textContent).toContain('A sua jornada');
   });
 
   it('navigates to the about page', async () => {

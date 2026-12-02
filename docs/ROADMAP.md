@@ -49,4 +49,14 @@ F00 limita-se ao shell, navegaÃ§Ã£o, tema, serviÃ§os de infraestrutura, te
 AtualizaÃ§Ã£o F03-E (2026-12-01): concluÃ­da â€” 246 testes em 19 arquivos, build de produÃ§Ã£o aprovado e `git diff --check` aprovado. Escopo, efeitos que aguardam sistemas futuros e referÃªncias estÃ£o em `CONDITIONS.md`.
 
 
-F01-R4 ? mystical visual redesign and player identity: in progress. Palette, four-step profile flow, zodiac requirement, and four zodiac art samples are implemented in this sample stage. Tarot sample art is pending, and expansion of the remaining art awaits Creator approval.
+F01-R4 — mystical visual redesign and player identity: in progress. Palette, four-step profile flow, zodiac requirement, four zodiac art samples, and original illustrations for all 22 Major Arcana are implemented. Remaining zodiac art awaits Creator approval.
+
+F01-R4 art integration validation (2026-12-02): all 300 tests in 25 files passed; production build passed with a 1.67 kB CSS warning over budget on the home page; `git diff --check` passed. Browser rendering was not available for this validation.
+
+| F01-R5 | Complete visual redesign | In progress — original brand SVG, cinematic home scene, shared shell/profile/dice visual treatment, and responsive navigation implemented; eight zodiac medallions and approved-reference comparison remain pending. Major Arcana art is delivered under F01-R4 |
+
+F01-R5 update (2026-12-02): the written brief was supplied without the approved mockup image. Do not mark the redesign complete. Current implementation and static asset provenance are documented in `DESIGN.md`; browser captures are saved under `artifacts/`. Validation observed 299 passing tests and a successful production build with a home CSS budget warning; final mobile recapture is still pending. All 22 Major Arcana art assets were added and approved in the later F01-R4 art integration.
+
+F01-R5 MesaQuest pass (2026-12-02): public reference inspected in Edge and captured at `artifacts/mesaquest-projetos-reference.png`. Horizontal player-facing shell and a home catalog of implemented destinations are in place. Build passed with a home CSS budget warning (7.87 kB / 4.00 kB); tests not run. Desktop app capture reviewed; headless mobile capture clips and is not accepted as responsive validation. Approved mockups were not supplied. Creator visual approval remains outstanding; see `DESIGN.md`.
+
+Validation update: final production build passes after CSS cleanup (8.00 kB home stylesheet, at the 8.00 kB error threshold, and 4.00 kB over the warning budget). Narrow Edge capture `artifacts/visual-home-mobile-mesaquest-390css.png` uses a 500px window at 1.28 device scale factor to render an approximately 390 CSS-pixel layout. This later capture is reviewed; Creator approval is still pending. See `DESIGN.md`.

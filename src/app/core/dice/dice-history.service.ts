@@ -42,6 +42,12 @@ function isHistoryEntry(value: unknown): value is DiceHistoryEntry {
   const mode = result['mode'];
   const rolls = result['rolls'];
   const kept = result['kept'];
+  const validRollGroups = typeof count === 'number' && Array.isArray(rolls) && Array.isArray(kept)
+    && (mode === 'normal'
+      ? rolls.length === count && sameFaces(rolls, kept)
+      : rolls.length === count * 2
+        && kept.length === count
+        && sameFaces(kept, selectKeptSet(rolls, count, mode)));
   return typeof result['expression'] === 'string'
     && typeof count === 'number'
     && Number.isInteger(count)
@@ -57,11 +63,24 @@ function isHistoryEntry(value: unknown): value is DiceHistoryEntry {
     && rolls.every((face) => Number.isInteger(face) && face >= 1 && face <= sides)
     && Array.isArray(kept)
     && kept.every((face) => Number.isInteger(face) && face >= 1 && face <= sides)
-    && (mode === 'normal' ? rolls.length === count && kept.length === count : sides === 20 && count === 1 && rolls.length === 2 && kept.length === 1)
+    && validRollGroups
     && kept.every((face) => rolls.includes(face))
     && (result['naturalResult'] === null || result['naturalResult'] === 1 || result['naturalResult'] === 20)
     && Number.isSafeInteger(result['total'])
     && result['total'] === kept.reduce<number>((sum, face) => sum + face, modifier);
+}
+
+function selectKeptSet(rolls: number[], count: number, mode: unknown): number[] {
+  const first = rolls.slice(0, count);
+  const second = rolls.slice(count);
+  const firstSum = first.reduce((sum, face) => sum + face, 0);
+  const secondSum = second.reduce((sum, face) => sum + face, 0);
+  const chooseFirst = mode === 'advantage' ? firstSum >= secondSum : firstSum <= secondSum;
+  return chooseFirst ? first : second;
+}
+
+function sameFaces(left: number[], right: number[]): boolean {
+  return left.length === right.length && left.every((face, index) => face === right[index]);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

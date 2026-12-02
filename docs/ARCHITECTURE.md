@@ -27,8 +27,8 @@ src/
 - LocalProfileService mantém e migra o perfil local no LocalStorage, preserva `createdAt` e a identidade migrada da Criadora ao editar. Nickname reservado e disponibilidade conhecida ficam em módulo independente. Fotos pessoais ficam no IndexedDB por `ProfileImageService`; o perfil guarda somente a referência e nunca os bytes.
 - Em F01-R4, `LocalProfileService` mantém o estado ativo separado do perfil persistido e registra a sessão em uma chave LocalStorage própria. Na inicialização, só restaura a sessão se a marca existir e o perfil salvo for válido. `activate()` retoma o registro local e `deactivate()` remove somente a marca de sessão; o cabeçalho lê `activeProfile`. Criação exige signo, e o fluxo de entrada local não usa senhas nem representa autenticação.
 - `src/app/core/profile/profile-avatars.ts` define os cinco avatares antigos mais 12 signos e 22 arcanos maiores, organizados por grupo. `profile-image.service.ts` valida PNG/JPEG/WebP por MIME, assinatura e limite de 5 MB, e acessa o IndexedDB sem dependências externas.
-- `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20.
-- Limites do motor: 100 dados por rolagem e modificador absoluto de 1.000.000. Vantagem/desvantagem aceita somente um `1d20`, lança duas faces e seleciona o maior/menor.
+- `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20. Modos Vantagem/Desvantagem em grupos de dados pertencem somente ao rolador livre; `src/engine/rules/checks.ts` conserva a resolução oficial de dois d20 para campanhas.
+- Limites do motor: 100 dados por conjunto e modificador absoluto de 1.000.000. No rolador livre, Vantagem/Desvantagem lança dois conjuntos com a mesma quantidade e seleciona o de maior/menor soma; o modificador ocorre uma vez após a seleção. Essa extensão não se aplica às regras de campanha. A resolução oficial de testes d20 está em `src/engine/rules/checks.ts`.
 - `DiceHistoryService` usa `LocalStorageService`, filtra entradas inválidas ao ler e conserva no máximo 100 resultados.
 - `src/engine/rules/abilities.ts` implementa F03-A sem Angular: score base, modificações, valor efetivo, modificador tabelado, array padrão, point buy, rolagem 4d6 descartando o menor e aumentos de atributos de background.
 - `src/engine/rules/proficiencies.ts` implementa F03-B sem Angular e reutiliza os modificadores F03-A; valida concessões externas, incluindo Expertise, sem acumular bônus indevidos.
@@ -64,3 +64,11 @@ F03-F compõe `rests.ts` com os motores F02/F03-A/F03-D/F03-E. Restituições s�
 
 
 F01-R4 keeps symbolic identity in the profile model but separates it from portrait options. LocalProfileService.save validates the mandatory zodiac at the persistence boundary; migration/read paths continue to accept legacy profiles without a sign. The selector serves four static sample images from public/assets/mystic. No art generation runs in the application.
+
+Major Arcana art is a static catalog of 22 PNG assets under `public/assets/mystic`, resolved by `ProfilePage.sampleArt()` from the stable avatar IDs. Accessible names and Roman card numbers are interface text; art remains separate from portrait selection and has no gameplay effect.
+
+## F01-R5 — Complete visual redesign
+
+The 2026-12-02 visual pass introduces an original SVG moon sigil, a generated static cinematic citadel scene, a home experience that links only to currently available profile and dice features, and shared visual treatments across the application shell, profile, and dice views. The two-column mobile navigation preserves visibility without horizontal scrolling. It changes presentation only and preserves the existing profile, creator-protection, persistence, notification, achievement, time-tracking, audio, and dice systems.
+
+The written brief arrived without its approved mockup image; visual comparison to that reference remains open. Four zodiac samples and all 22 Major Arcana illustrations are retained. Eight zodiac medallions remain on the art backlog; target dimensions and visual direction are recorded in `DESIGN.md` and `MEMORY.md`. Browser evidence is saved in `artifacts/`.

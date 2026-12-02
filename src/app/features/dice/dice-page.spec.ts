@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { DicePage } from './dice-page';
 import { DiceHistoryService } from '../../core/dice/dice-history.service';
+import { DIE_SIDES } from '../../../engine/dice/dice-engine';
 
 describe('DicePage', () => {
   beforeEach(async () => {
@@ -34,7 +35,7 @@ describe('DicePage', () => {
     page.expressionChanged('4d8-2');
     expect([page.sides, page.count, page.modifier]).toEqual([8, 4, -2]);
     page.expressionChanged('1d20+5');
-    expect(page.isSingleD20).toBe(true);
+    expect(page.mode).toBe('normal');
     expect(page.modifier).toBe(5);
     page.expressionChanged('1d20+');
     expect(page.expression).toBe('1d20+');
@@ -53,28 +54,52 @@ describe('DicePage', () => {
     vi.restoreAllMocks();
   });
 
-  it('blocks invalid expressions without adding history and normalizes hidden modes', () => {
+  it('blocks invalid expressions without adding history and preserves the chosen mode', () => {
     const page = TestBed.createComponent(DicePage).componentInstance;
     page.expressionChanged('1d7');
     page.roll();
     expect(page.lastRoll).toBeNull();
     expect(page.history).toHaveLength(0);
-    page.expressionChanged('1d20');
+    page.expressionChanged('2d6');
     page.setMode('advantage');
-    page.expressionChanged('2d20');
-    expect(page.mode).toBe('normal');
+    for (const sides of DIE_SIDES) {
+      page.selectSides(sides);
+      expect(page.mode).toBe('advantage');
+      expect(page.expression).toBe(`2d${sides}`);
+    }
+    page.adjustCount(1);
+    expect(page.mode).toBe('advantage');
+    expect(page.expression).toBe('3d100');
   });
 
-  it('uses advantage independently of a positive modifier', () => {
+  it('uses advantage for multiple dice and applies a positive modifier once', () => {
     const page = TestBed.createComponent(DicePage).componentInstance;
-    page.expressionChanged('1d20+3');
+    page.expressionChanged('2d6+3');
     page.setMode('advantage');
-    const samples = [0.3, 0.75];
+    expect(page.countDescription).toContain('dois conjuntos de 2 dados de 6 faces');
+    expect(page.modifierDescription).toContain('Após escolher o conjunto');
+    expect(page.preview).toContain('escolher a maior soma');
+    const samples = [0.5, 0.25, 0.75, 0.5];
     vi.spyOn(Math, 'random').mockImplementation(() => samples.shift() ?? 0);
     page.roll();
-    expect(page.lastRoll?.rolls).toEqual([7, 16]);
-    expect(page.lastRoll?.kept).toEqual([16]);
-    expect(page.lastRoll?.total).toBe(19);
+    expect(page.lastRoll?.rolls).toEqual([4, 2, 5, 4]);
+    expect(page.lastRoll?.kept).toEqual([5, 4]);
+    expect(page.lastRoll?.total).toBe(12);
+    expect(page.history[0].result.mode).toBe('advantage');
+    vi.restoreAllMocks();
+  });
+
+  it('uses disadvantage for multiple dice and applies a negative modifier once', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.expressionChanged('2d6-2');
+    page.setMode('disadvantage');
+    const samples = [0.9, 0.8, 0, 0.1];
+    vi.spyOn(Math, 'random').mockImplementation(() => samples.shift() ?? 0);
+    page.roll();
+    expect(page.lastRoll?.kept).toEqual([1, 1]);
+    expect(page.lastRoll?.total).toBe(0);
+    expect(page.isKept(page.lastRoll!, 0)).toBe(false);
+    expect(page.isKept(page.lastRoll!, 2)).toBe(true);
     vi.restoreAllMocks();
   });
 });

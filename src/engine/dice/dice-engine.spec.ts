@@ -15,6 +15,14 @@ describe('dice engine', () => {
     expect(high.total).toBe(sides);
   });
 
+  it.each(DIE_SIDES)('rolls multiple d%s normally with positive and negative modifiers', (sides) => {
+    const positive = rollDiceExpression(`2d${sides}+3`, 'normal', () => 0.5);
+    expect(positive.rolls).toHaveLength(2);
+    expect(positive.total).toBe(positive.kept.reduce((sum, face) => sum + face, 3));
+    const negative = rollDiceExpression(`2d${sides}-2`, 'normal', () => 0.5);
+    expect(negative.total).toBe(negative.kept.reduce((sum, face) => sum + face, -2));
+  });
+
   it('returns individual dice and applies positive and negative modifiers', () => {
     const samples = [0, 0.5];
     expect(rollDiceExpression('2d6+3', 'normal', () => samples.shift()!).rolls).toEqual([1, 4]);
@@ -58,8 +66,26 @@ describe('dice engine', () => {
     expect(() => parseDiceExpression(expression)).toThrowError(DiceRollError);
   });
 
-  it('rejects advantage on expressions that are not a single d20 test', () => {
-    expect(() => rollDiceExpression('2d20', 'advantage', () => 0.5)).toThrowError(DiceRollError);
+  it.each(DIE_SIDES)('supports both free-roll modes for multiple d%s and applies the modifier once', (sides) => {
+    const samples = [0, 0.25, 0.5, 0.75, 0.1, 0.2, 0.8, 0.9];
+    const source = () => samples.shift() ?? 0;
+    const expression = `2d${sides}+3`;
+    const advantage = rollDiceExpression(expression, 'advantage', source);
+    expect(advantage.rolls).toHaveLength(4);
+    expect(advantage.kept).toEqual(advantage.rolls.slice(2));
+    expect(advantage.total).toBe(advantage.kept.reduce((sum, face) => sum + face, 3));
+
+    const negativeSamples = [0.9, 0.8, 0, 0.1];
+    const disadvantage = rollDiceExpression(`2d${sides}-2`, 'disadvantage', () => negativeSamples.shift() ?? 0);
+    expect(disadvantage.kept).toEqual(disadvantage.rolls.slice(2));
+    expect(disadvantage.total).toBe(disadvantage.kept.reduce((sum, face) => sum + face, -2));
+  });
+
+  it('chooses between complete set sums and preserves the first set on a tie', () => {
+    const samples = [0.5, 0, 0.25, 0.25];
+    const result = rollDiceExpression('2d4', 'advantage', () => samples.shift() ?? 0);
+    expect(result.rolls).toEqual([3, 1, 2, 2]);
+    expect(result.kept).toEqual([3, 1]);
   });
 
   it('rejects invalid random samples', () => {

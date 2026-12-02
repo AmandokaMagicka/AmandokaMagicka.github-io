@@ -12,3 +12,10 @@
 - Diretriz permanente de UX: a criação, edição, personalização e visualização de perfis devem usar padrões familiares de redes sociais e plataformas de jogos, com identidade medieval sombria original; referências de UX não autorizam funcionalidades sociais.
 
 - Permanent F01-R4 rule: keep implementation grounded in the existing stack (Angular, TypeScript, HTML, CSS, SVG, and static image assets). Do not introduce WebGL, engines, unjustified UI/animation libraries, runtime AI, or hundreds of nodes to imitate complex art.
+
+- Visual redesign work must preserve all existing profile, creator identity, privacy, rules, dice, and persistence behavior. Generated imagery is static project art only; do not add runtime image generation.
+- Do not represent missing zodiac or tarot illustrations with Unicode glyphs or generic geometric artwork. Keep selections available and document missing deliverables with target dimensions and use.
+- Do not claim visual comparison with an approved reference unless the actual reference asset is available. Keep visual redesign pending until the Creator approves real browser captures.
+
+- F01-R5 MesaQuest-inspired visual pass: use the publicly visible MesaQuest layout only as a usability reference; do not copy its brand, writing, code, or art. The target site was visually inspected in Edge at desktop width on 2026-12-02. Keep the actual approved Amandoka mockups available before claiming comparison with them, and wait for the Creator's review of new application captures before starting another feature.
+- The home must present only implemented destinations and must not imply campaigns are playable. Keep profile, creator protection, privacy, persistence, rules, dice, and account settings behavior intact during visual work.

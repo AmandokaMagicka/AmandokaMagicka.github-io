@@ -15,7 +15,7 @@ export interface DiceRollResult {
   sides: DieSides;
   modifier: number;
   mode: RollMode;
-  /** Every die generated, including the discarded d20 in advantage/disadvantage. */
+  /** Every die generated, grouped as consecutive sets when mode is not normal. */
   rolls: number[];
   /** Die faces that contribute to the total. */
   kept: number[];
@@ -66,15 +66,17 @@ export function rollDiceExpression(
   if (!['normal', 'advantage', 'disadvantage'].includes(mode)) {
     throw new DiceRollError('Modo de rolagem inválido.', 'invalid-mode');
   }
-  if (mode !== 'normal' && (parsed.count !== 1 || parsed.sides !== 20)) {
-    throw new DiceRollError('Vantagem e desvantagem estão disponíveis apenas para um teste com 1d20.', 'invalid-mode');
-  }
-
-  const numberOfDice = mode === 'normal' ? parsed.count : 2;
+  const numberOfDice = parsed.count * (mode === 'normal' ? 1 : 2);
   const rolls = Array.from({ length: numberOfDice }, () => rollDie(parsed.sides, random));
   let kept = rolls;
-  if (mode === 'advantage') kept = [Math.max(...rolls)];
-  if (mode === 'disadvantage') kept = [Math.min(...rolls)];
+  if (mode !== 'normal') {
+    const firstSet = rolls.slice(0, parsed.count);
+    const secondSet = rolls.slice(parsed.count);
+    const firstTotal = firstSet.reduce((sum, face) => sum + face, 0);
+    const secondTotal = secondSet.reduce((sum, face) => sum + face, 0);
+    const chooseFirst = mode === 'advantage' ? firstTotal >= secondTotal : firstTotal <= secondTotal;
+    kept = chooseFirst ? firstSet : secondSet;
+  }
 
   const selectedNatural = parsed.sides === 20 && parsed.count === 1 ? kept[0] : null;
   const naturalResult = selectedNatural === 1 || selectedNatural === 20 ? selectedNatural : null;

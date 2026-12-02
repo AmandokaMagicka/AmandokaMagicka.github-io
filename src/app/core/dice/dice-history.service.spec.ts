@@ -18,6 +18,12 @@ describe('DiceHistoryService', () => {
     expect(new DiceHistoryService(storage).history[0]?.result).toEqual(result);
   });
 
+  it('preserves valid free-roll set selections in history', () => {
+    const result = rollDiceExpression('2d6-2', 'disadvantage', () => 0.5);
+    service.add(result);
+    expect(service.history[0]?.result).toEqual(result);
+  });
+
   it('keeps no more than 100 recent rolls and clears the history', () => {
     for (let index = 0; index < 105; index += 1) {
       service.add(rollDiceExpression('1d4', 'normal', () => index / 105));
