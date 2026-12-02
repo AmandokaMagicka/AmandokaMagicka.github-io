@@ -58,4 +58,12 @@ describe('LocalProfileService', () => {
     });
     expect(service.profile?.creatorIdentity).toBeNull();
   });
+
+  it('migrates a recognized symbolic avatar into its optional identity field without replacing the avatar', () => {
+    storage.set('amandoka-magicka.local-profile', {
+      username: 'Morgana', avatar: 'zodiac-leo', createdAt: '2025-04-03T12:00:00.000Z',
+      profileVersion: 2, avatarSource: 'preset', creatorIdentity: null,
+    });
+    expect(service.profile).toMatchObject({ avatar: 'zodiac-leo', zodiacId: 'zodiac-leo' });
+  });
 });

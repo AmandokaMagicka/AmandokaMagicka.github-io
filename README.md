@@ -50,4 +50,6 @@ Dados individuais são serializados no LocalStorage como envelopes versionados. 
 - [Identidade visual](docs/DESIGN.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Memória de desenvolvimento](MEMORY.md)
+- [Perfil local](docs/PROFILE.md)
+- [Legado e conquistas](docs/ACHIEVEMENTS.md)
 - [Instruções para agentes](AGENTS.md)

@@ -129,4 +129,20 @@ describe('ProfilePage', () => {
     restoredFixture.destroy();
     vi.unstubAllGlobals();
   });
+
+  it('stores a custom cover in IndexedDB and persists only its reference on the profile', async () => {
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.detectChanges();
+    fixture.componentInstance.username = 'Morgana';
+    await fixture.componentInstance.save();
+    const png = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])], 'cover.png', { type: 'image/png' });
+    await fixture.componentInstance.selectCover({ target: { files: [png] } } as unknown as Event);
+    await fixture.componentInstance.save();
+    fixture.detectChanges();
+    const profile = TestBed.inject(LocalProfileService).profile;
+    expect(profile?.coverImageRef).toBeTruthy();
+    expect(imageRepository.values.get(profile!.coverImageRef!)).toBe(png);
+    expect(localStorage.getItem('amandoka-magicka.local-profile')).not.toContain('137,80,78,71');
+    expect(fixture.nativeElement.querySelector('.cover-photo')).not.toBeNull();
+  });
 });

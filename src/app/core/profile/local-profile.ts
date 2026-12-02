@@ -9,6 +9,9 @@ export interface LocalProfile {
   avatarSource?: 'preset' | 'custom';
   customImageRef?: string;
   creatorIdentity?: 'creator' | null;
+  zodiacId?: string | null;
+  arcanaId?: string | null;
+  coverImageRef?: string | null;
 }
 
 export type ProfileImageSelection =

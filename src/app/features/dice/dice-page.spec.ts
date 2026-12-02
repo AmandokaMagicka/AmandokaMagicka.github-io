@@ -8,35 +8,73 @@ describe('DicePage', () => {
     await TestBed.configureTestingModule({ imports: [DicePage] }).compileComponents();
   });
 
-  it('rolls selected dice and stores the result in local history', () => {
-    const fixture = TestBed.createComponent(DicePage);
-    const page = fixture.componentInstance;
-    page.sides = 6;
-    page.count = 2;
-    page.modifier = 3;
+  it('synchronizes visual controls and expression without rolling on selection', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.selectSides(6);
+    expect(page.expression).toBe('1d6');
+    expect(page.lastRoll).toBeNull();
+    page.adjustCount(1);
+    expect(page.expression).toBe('2d6');
+    page.adjustModifier(3);
+    expect(page.expression).toBe('2d6+3');
+  });
+
+  it('keeps exactly one effective modifier when adjusting a parsed expression', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.expressionChanged('2d6+3');
+    page.adjustModifier(-5);
+    expect(page.expression).toBe('2d6-2');
+    expect(page.modifier).toBe(-2);
+    page.adjustModifier(2);
+    expect(page.expression).toBe('2d6');
+  });
+
+  it('updates controls from a valid expression and preserves incomplete text', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.expressionChanged('4d8-2');
+    expect([page.sides, page.count, page.modifier]).toEqual([8, 4, -2]);
+    page.expressionChanged('1d20+5');
+    expect(page.isSingleD20).toBe(true);
+    expect(page.modifier).toBe(5);
+    page.expressionChanged('1d20+');
+    expect(page.expression).toBe('1d20+');
+    expect(page.canRoll).toBe(false);
+  });
+
+  it('rolls through the single action and stores exact calculation in history', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.expressionChanged('2d6+3');
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
-    page.rollSelected();
+    page.roll();
     expect(page.lastRoll?.expression).toBe('2d6+3');
+    expect(page.lastRoll?.rolls).toEqual([4, 4]);
     expect(page.lastRoll?.total).toBe(11);
     expect(TestBed.inject(DiceHistoryService).history).toHaveLength(1);
     vi.restoreAllMocks();
   });
 
-  it('shows invalid expression feedback without recording a result', () => {
-    const fixture = TestBed.createComponent(DicePage);
-    const page = fixture.componentInstance;
-    page.expression = '1d7';
-    page.rollExpression();
-    expect(page.errorMessage).toContain('Expressão inválida');
+  it('blocks invalid expressions without adding history and normalizes hidden modes', () => {
+    const page = TestBed.createComponent(DicePage).componentInstance;
+    page.expressionChanged('1d7');
+    page.roll();
     expect(page.lastRoll).toBeNull();
     expect(page.history).toHaveLength(0);
+    page.expressionChanged('1d20');
+    page.setMode('advantage');
+    page.expressionChanged('2d20');
+    expect(page.mode).toBe('normal');
   });
 
-  it('returns to normal mode when the selected dice no longer form a single d20 test', () => {
+  it('uses advantage independently of a positive modifier', () => {
     const page = TestBed.createComponent(DicePage).componentInstance;
-    page.mode = 'advantage';
-    page.sides = 8;
-    page.normalizeMode();
-    expect(page.mode).toBe('normal');
+    page.expressionChanged('1d20+3');
+    page.setMode('advantage');
+    const samples = [0.3, 0.75];
+    vi.spyOn(Math, 'random').mockImplementation(() => samples.shift() ?? 0);
+    page.roll();
+    expect(page.lastRoll?.rolls).toEqual([7, 16]);
+    expect(page.lastRoll?.kept).toEqual([16]);
+    expect(page.lastRoll?.total).toBe(19);
+    vi.restoreAllMocks();
   });
 });

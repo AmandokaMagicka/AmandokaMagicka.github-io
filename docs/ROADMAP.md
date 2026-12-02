@@ -1,44 +1,48 @@
 # Roadmap
 
-Estados possíveis: **planejada**, **em andamento**, **concluída**. Só marque uma etapa como concluída após validar sua evidência.
+Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ marque uma etapa como concluÃ­da apÃ³s validar sua evidÃªncia.
 
 | ID | Funcionalidade | Estado |
 |---|---|---|
-| F00 | Fundação do projeto | Concluída — 8 testes aprovados, build de produção e smoke test HTTP local aprovados |
-| F01 | Perfil local | Concluída — 13 testes aprovados; build de produção aprovado |
-| F01-R1 | Expansão do perfil | Concluída — 186 testes aprovados; build de produção e `git diff --check` aprovados; migração, 39 avatares, fotos IndexedDB, identidade local da Criadora e política de nicknames |
-| F01-R2 | Política definitiva de nicknames reservados | Concluída — 190 testes em 15 arquivos e build de produção aprovados; algoritmo dinâmico, proteção local da identidade e título documentados |
-| F02 | Motor de dados e rolagens | Concluída — 41 testes aprovados; build de produção sem avisos |
-| F03 | Motor de regras D&D 2024 | Em andamento — dividida nas subetapas F03-A a F03-H |
-| F04 | Criação de personagens | Planejada |
-| F05 | Personalização visual de miniaturas | Planejada |
+| F00 | FundaÃ§Ã£o do projeto | ConcluÃ­da â€” 8 testes aprovados, build de produÃ§Ã£o e smoke test HTTP local aprovados |
+| F01 | Perfil local | ConcluÃ­da â€” 13 testes aprovados; build de produÃ§Ã£o aprovado |
+| F01-R1 | ExpansÃ£o do perfil | ConcluÃ­da â€” 186 testes aprovados; build de produÃ§Ã£o e `git diff --check` aprovados; migraÃ§Ã£o, 39 avatares, fotos IndexedDB, identidade local da Criadora e polÃ­tica de nicknames |
+| F01-R2 | PolÃ­tica definitiva de nicknames reservados | ConcluÃ­da â€” 190 testes em 15 arquivos e build de produÃ§Ã£o aprovados; algoritmo dinÃ¢mico, proteÃ§Ã£o local da identidade e tÃ­tulo documentados |
+| F01-R3 | Identidade, personalização e Legado do Aventureiro | Em andamento — perfil, abas, capa, símbolos, conquistas temporais, notificações/áudio e tempo visível; itens restantes descritos em `PROFILE.md` |
+| F02 | Motor de dados e rolagens | ConcluÃ­da â€” motor, histÃ³rico e interface F02-R1; validaÃ§Ã£o F02-R1 registrada em `DICE_ENGINE.md` |
+| F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
+| F03 | Motor de regras D&D 2024 | Em andamento â€” dividida nas subetapas F03-A a F03-H |
+| F04 | CriaÃ§Ã£o de personagens | Planejada |
+| F05 | PersonalizaÃ§Ã£o visual de miniaturas | Planejada |
 | F06 | Ficha de personagem | Planejada |
-| F07 | Inventário e equipamentos | Planejada |
+| F07 | InventÃ¡rio e equipamentos | Planejada |
 | F08 | Tabuleiro 2D | Planejada |
-| F09 | Movimentação e colisões | Planejada |
-| F10 | Interação com objetos | Planejada |
+| F09 | MovimentaÃ§Ã£o e colisÃµes | Planejada |
+| F10 | InteraÃ§Ã£o com objetos | Planejada |
 | F11 | Sistema de combate | Planejada |
 | F12 | Magias e habilidades | Planejada |
 | F13 | Comportamento dos inimigos | Planejada |
-| F14 | Diálogos ramificados | Planejada |
-| F15 | Eventos e condições | Planejada |
-| F16 | Missões e recompensas | Planejada |
-| F17 | Progressão de personagens | Planejada |
+| F14 | DiÃ¡logos ramificados | Planejada |
+| F15 | Eventos e condiÃ§Ãµes | Planejada |
+| F16 | MissÃµes e recompensas | Planejada |
+| F17 | ProgressÃ£o de personagens | Planejada |
 | F18 | Salvamento de campanhas | Planejada |
 | F19 | Editor de mapas | Planejada |
 | F20 | Editor de campanhas | Planejada |
-| F21 | Importação e exportação | Planejada |
-| F22 | Comunidade online e publicação | Planejada |
+| F21 | ImportaÃ§Ã£o e exportaÃ§Ã£o | Planejada |
+| F22 | Comunidade online e publicaÃ§Ã£o | Planejada |
 
-F00 limita-se ao shell, navegação, tema, serviços de infraestrutura, testes e documentação. Nenhuma mecânica de jogo foi implementada.
+F00 limita-se ao shell, navegaÃ§Ã£o, tema, serviÃ§os de infraestrutura, testes e documentaÃ§Ã£o. Nenhuma mecÃ¢nica de jogo foi implementada.
 
 | Subetapa | Escopo | Estado |
 |---|---|---|
-| F03-A | Atributos e modificadores | Concluída — correções do domínio 1–30 e limites contextuais validadas por testes de regressão |
-| F03-B | Perícias, proficiência e especialização | Concluída — revalidada; 186 testes, build de produção e `git diff --check` aprovados |
-| F03-C | Testes de atributo e salvaguardas | Concluída — revalidada; 187 testes, build de produção sem avisos e `git diff --check` aprovados |
-| F03-D | Pontos de vida e classe de armadura | Concluída — 206 testes em 16 arquivos, build de produção sem avisos e `git diff --check` aprovados |
+| F03-A | Atributos e modificadores | ConcluÃ­da â€” correÃ§Ãµes do domÃ­nio 1â€“30 e limites contextuais validadas por testes de regressÃ£o |
+| F03-B | PerÃ­cias, proficiÃªncia e especializaÃ§Ã£o | ConcluÃ­da â€” revalidada; 186 testes, build de produÃ§Ã£o e `git diff --check` aprovados |
+| F03-C | Testes de atributo e salvaguardas | ConcluÃ­da â€” revalidada; 187 testes, build de produÃ§Ã£o sem avisos e `git diff --check` aprovados |
+| F03-D | Pontos de vida e classe de armadura | ConcluÃ­da â€” 206 testes em 16 arquivos, build de produÃ§Ã£o sem avisos e `git diff --check` aprovados |
 | F03-E | Condições e estados | Concluída — 246 testes em 19 arquivos; build de produção e `git diff --check` aprovados |
-| F03-F | Descansos e recuperação | Planejada |
-| F03-G | Catálogos e modelos de dados do SRD | Planejada |
-| F03-H | Validação integrada | Planejada |
+| F03-F | Descansos e recuperaÃ§Ã£o | Planejada |
+| F03-G | CatÃ¡logos e modelos de dados do SRD | Planejada |
+| F03-H | ValidaÃ§Ã£o integrada | Planejada |
+
+AtualizaÃ§Ã£o F03-E (2026-12-01): concluÃ­da â€” 246 testes em 19 arquivos, build de produÃ§Ã£o aprovado e `git diff --check` aprovado. Escopo, efeitos que aguardam sistemas futuros e referÃªncias estÃ£o em `CONDITIONS.md`.

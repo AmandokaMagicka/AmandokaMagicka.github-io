@@ -1,5 +1,15 @@
 # Perfil local e expansão F01-R1 / F01-R2
 
+## F01-R3 — estado parcial desta entrega
+
+O modelo aceita campos opcionais `zodiacId`, `arcanaId` e `coverImageRef` sem descartar dados legados. Avatares que correspondem inequivocamente a signo/arcano migram para o campo simbólico correspondente, mantendo o avatar anterior. A identidade simbólica fica separada dos campos existentes; seleção no modal pode ser cancelada e só é persistida ao salvar o formulário. A seleção é estética, sem efeito mecânico. A navegação do perfil tem Visão geral, Conquistas, Coleção e Histórico de aventuras, com estados vazios sem conteúdo inventado. O modal oferece os catálogos de 12 signos e 22 arcanos e apresenta o texto como interpretação cultural, não científica. A capa tem padrão temático e pode ser enviada, pré-visualizada, substituída ou removida; bytes são guardados no IndexedDB e a referência no perfil local.
+
+O monitor de utilização acumula tempo somente enquanto a aplicação está visível, persiste checkpoints locais, coordena uma aba contadora por lease e atualiza estatísticas. Mostra tempo da plataforma, sessão visível, último acesso e estatísticas de campanha/personagem provenientes de eventos integrados. Os contadores de campanha continuam zero até a integração futura; nenhuma atividade anterior ao início do monitor é inventada. Conquistas de tempo são avaliadas no catálogo e notificadas com fila/toast global e áudio sintetizado.
+
+Ainda não implementados do escopo original: recorte com zoom/posicionamento e otimização de foto/capa, edição organizada em categorias, proteção contra saída com alterações não salvas, skeletons, notificações de miniatura e integrações reais de jogo. Monitoramento por campanha/personagem, cartões, progresso narrativo e histórico de sessões permanecem futuros. Consulte [ACHIEVEMENTS.md](ACHIEVEMENTS.md) para o estado do legado.
+
+Quando cartões de campanha forem integrados, o percentual será derivado apenas de marcos narrativos definidos pelo criador. Sem marcos suficientes, a interface mostrará capítulo/objetivo atual. Concluir uma campanha não significa desbloquear todos os finais possíveis.
+
 Amandoka é a Criadora e autoridade final do projeto. Sua identidade e a identidade oficial do Amandoka Magicka são permanentemente reservadas. A política abaixo deve permanecer em todas as funcionalidades futuras e não pode ser alterada sem autorização explícita da Criadora.
 
 ## Personalização
