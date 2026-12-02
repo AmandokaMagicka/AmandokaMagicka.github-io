@@ -10,6 +10,9 @@ import { normalizeNickname, validateNickname } from '../../core/profile/reserved
 import { ALL_ACHIEVEMENTS, AchievementRarity, AchievementService } from '../../core/profile/achievement.service';
 import { LegacyAudioService } from '../../core/profile/legacy-audio.service';
 import { TimeTrackingService } from '../../core/profile/time-tracking.service';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { filter, Subscription } from 'rxjs';
 
 type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
 
@@ -25,9 +28,18 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
         <p>Uma identidade para acompanhar sua jornada neste dispositivo.</p>
       </header>
 
-      @if (profile) {
+      @if (mode === 'login') {
+        <section class="editor"><p class="eyebrow">ACESSO LOCAL</p><h2>Entrar</h2><p>Retome o perfil salvo neste navegador. Nenhuma senha é solicitada.</p>
+          @if (storedProfile) { <p>{{ storedProfile.username }}</p><div class="actions"><button class="primary-button" type="button" (click)="resumeProfile()">Retomar perfil</button><button type="button" (click)="cancelFlow()">Cancelar</button></div> }
+          @else { <p>Nenhum perfil salvo neste navegador.</p><div class="actions"><button class="primary-button" type="button" (click)="startCreation()">Criar perfil</button><button type="button" (click)="cancelFlow()">Cancelar</button></div> }
+        </section>
+      }
+      @if (mode === 'create' && storedProfile) {
+        <section class="editor"><p>Já existe um perfil salvo neste navegador. Entre para retomá-lo e preserve os dados existentes.</p><button class="primary-button" type="button" (click)="startLogin()">Entrar</button><button type="button" (click)="cancelFlow()">Cancelar</button></section>
+      }
+      @if (profile && mode === 'view') {
         <nav class="profile-tabs" aria-label="Seções do perfil" role="tablist">
-          @for (tab of tabs; track tab.id) { <button type="button" role="tab" [attr.aria-selected]="activeTab === tab.id" [class.active]="activeTab === tab.id" (click)="activeTab = tab.id">{{ tab.label }}</button> }
+          @for (tab of tabs; track tab.id) { <button type="button" role="tab" [attr.aria-selected]="activeTab === tab.id" [class.active]="activeTab === tab.id" (click)="activeTab = tab.id"><span class="tab-icon" aria-hidden="true">{{ tab.icon }}</span><span class="tab-label">{{ tab.label }}</span></button> }
         </nav>
         @if (activeTab === 'overview') {
         <section class="profile-card" aria-label="Perfil atual">
@@ -35,7 +47,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           @if (imageSource === 'custom' && imagePreviewUrl) {
             <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Foto de perfil" />
           } @else {
-            <span class="avatar avatar-large" [attr.data-avatar]="profile.avatar" aria-hidden="true">{{ avatarSymbol(profile.avatar) }}</span>
+            <span class="avatar avatar-large" data-avatar="neutral" aria-hidden="true">◉</span>
           }
           <div class="profile-summary">
             <p class="eyebrow">AVENTUREIRO LOCAL</p>
@@ -45,16 +57,21 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
                 <span class="creator-badge" aria-label="Título exclusivo: Criadora"><span aria-hidden="true">♛</span> Criadora</span>
               }
             </h2>
-            <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Avatar: ' + avatarLabel(profile.avatar) }}</p>
+            <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p>
+            <div class="identity-badges" aria-label="Identidade mística escolhida">
+              @if (profile.zodiacId) { @if (sampleArt(profile.zodiacId); as art) { <img [src]="art.src" [alt]="art.alt" /> } @else { <span>{{ avatarSymbol(profile.zodiacId) }}</span> }<strong>{{ symbolName(profile.zodiacId) }}</strong> }
+              @if (profile.arcanaId) { <span aria-hidden="true">✧</span><strong>{{ symbolName(profile.arcanaId) }}</strong> }
+            </div>
             <small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small>
           </div>
         </section>
         <section class="legacy-panel">
-          <p class="eyebrow">IDENTIDADE SIMBÓLICA</p>
-          <p class="subtle">Escolhas pessoais e opcionais. Não alteram regras ou atributos.</p>
+          <p class="eyebrow">IDENTIDADE MÍSTICA</p>
+          <p class="subtle">O signo é obrigatório; o arcano é opcional. As escolhas são estéticas e não alteram regras ou atributos.</p>
+          @if (!profile.zodiacId) { <p class="error" role="status">Perfil incompleto: escolha um signo do zodíaco para finalizar sua identidade mística.</p> }
           <div class="symbol-actions">
-            <button type="button" (click)="openSymbol('zodiac')">{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</button>
-            <button type="button" (click)="openSymbol('arcana')">{{ symbolName(profile.arcanaId) || 'Escolher arcano' }}</button>
+            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico · Obrigatório</span><strong>{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button>
+            <button type="button" class="identity-choice" (click)="openSymbol('arcana')"><span>Arcano maior · Opcional</span><strong>{{ symbolName(profile.arcanaId) || 'Escolher carta' }}</strong></button>
           </div>
         </section>
         <section class="legacy-panel" aria-labelledby="profile-statistics-title">
@@ -76,24 +93,32 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
         @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda não estão integrados; marcos de tempo consideram somente uso visível.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><span class="achievement-mark" aria-hidden="true">{{ rarityIcon(achievement.rarity) }}</span><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} · Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} · Bloqueada</small> }</div></article> }</div></section> }
         @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Coleção</h2><p class="subtle">Suas miniaturas e recompensas cosméticas aparecerão aqui quando forem conquistadas.</p></section> }
         @if (activeTab === 'history') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Histórico de aventuras</h2><p class="subtle">Suas campanhas aparecerão aqui quando o sistema de aventuras estiver disponível.</p></section> }
-      } @else {
-        <p class="empty-note">Ainda não há um perfil neste dispositivo. Crie um para começar sua jornada.</p>
+        @if (activeTab === 'settings') { <section class="legacy-panel"><p class="eyebrow">PREFERÊNCIAS LOCAIS</p><h2>Configurações</h2><label class="audio-toggle"><input type="checkbox" [checked]="audioPreferences.enabled" (change)="updateAudio({ enabled: $any($event.target).checked })" /> Sons de conquistas</label><label class="audio-toggle" for="profile-volume">Volume: {{ (audioPreferences.volume * 100) | number:'1.0-0' }}%</label><input id="profile-volume" type="range" min="0" max="100" step="1" [value]="audioPreferences.volume * 100" (input)="updateAudio({ volume: +$any($event.target).value / 100 })" /></section> }
       }
 
+      @if ((mode === 'create' && !storedProfile) || (mode === 'edit' && profile)) {
       <section class="editor" aria-labelledby="editor-title">
         <p class="eyebrow">{{ profile ? 'PERSONALIZAÇÃO' : 'PRIMEIROS PASSOS' }}</p>
         <h2 id="editor-title">{{ profile ? 'Editar perfil' : 'Criar perfil' }}</h2>
+        <nav class="creation-progress" aria-label="Etapas do perfil">
+          @for (step of creationSteps; track step.id) { <button type="button" [class.current]="creationStep === step.id" [attr.aria-current]="creationStep === step.id ? 'step' : null" (click)="goToStep(step.id)"><span>{{ step.id }}</span>{{ step.label }}</button> }
+        </nav>
         <form (ngSubmit)="save()" #profileForm="ngForm" novalidate>
+          @if (creationStep === 1) {
           <label for="username">Nome de usuário</label>
           <input id="username" name="username" [(ngModel)]="username" (ngModelChange)="clearErrors()" required minlength="2" maxlength="24" autocomplete="nickname" aria-describedby="username-hint username-error reserved-explanation" />
           <small id="username-hint" class="hint">De 2 a 24 caracteres. Nicknames que imitem a Criadora são reservados.</small>
           @if (errors.username) { <small id="username-error" class="error" role="alert">{{ reservedMessage || errors.username }}</small> }
           @if (reservedExplanation) { <small id="reserved-explanation" class="reserved-explanation" role="status">{{ reservedExplanation }}</small> }
+          <div class="step-actions"><button type="button" class="primary-button" (click)="nextStep()">Continuar para a foto</button></div>
+          }
 
+          @if (creationStep === 2) {
+          <p class="step-intro">A foto é independente da identidade mística. Envie uma imagem ou mantenha o retrato neutro.</p>
           <fieldset class="image-source-fieldset">
             <legend>Imagem de perfil</legend>
             <div class="image-source-options">
-              <label><input type="radio" name="imageSource" value="preset" [(ngModel)]="imageSource" (ngModelChange)="clearErrors()" /> Avatar predefinido</label>
+              <label><input type="radio" name="imageSource" value="preset" [(ngModel)]="imageSource" (ngModelChange)="clearErrors()" /> Retrato neutro</label>
               <label><input type="radio" name="imageSource" value="custom" [(ngModel)]="imageSource" (ngModelChange)="clearErrors()" /> Foto personalizada</label>
             </div>
             @if (imageSource === 'custom') {
@@ -122,22 +147,23 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             </fieldset>
           }
 
-          @if (imageSource === 'preset') {
-            @for (group of avatarGroups; track group.id) {
-              <fieldset class="avatar-group">
-                <legend>{{ group.name }}</legend>
-                <div class="avatar-options" [attr.data-group]="group.id">
-                  @for (avatar of group.avatars; track avatar.id) {
-                    <button type="button" class="avatar-choice" [class.selected]="selectedAvatar === avatar.id" [attr.aria-pressed]="selectedAvatar === avatar.id" [attr.aria-label]="avatar.name" (click)="selectAvatar(avatar.id)">
-                      <span class="avatar" [attr.data-avatar]="avatar.id" aria-hidden="true"><span>{{ avatar.symbol }}</span><i></i></span>
-                      <span>{{ avatar.name }}</span>
-                    </button>
-                  }
-                </div>
-              </fieldset>
-            }
-            @if (errors.avatar) { <small class="error" role="alert">{{ errors.avatar }}</small> }
+          <div class="actions"><button type="button" class="secondary-button" (click)="previousStep()">Voltar</button><button type="button" class="primary-button" (click)="nextStep()">Continuar para a identidade</button></div>
           }
+
+          @if (creationStep === 3) {
+          <section class="mystic-identity" aria-labelledby="mystic-identity-title">
+            <p class="eyebrow">IDENTIDADE MÍSTICA</p><h3 id="mystic-identity-title">Símbolos que acompanham sua jornada</h3>
+            <p class="subtle">A escolha é pessoal e não precisa corresponder à sua data de nascimento.</p>
+            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico — Obrigatório</span><strong>{{ symbolName(chosenZodiacId) || 'Escolha um signo' }}</strong></button>
+            <p class="hint">Escolha um signo para representar sua identidade mística.</p>
+            <button type="button" class="identity-choice" (click)="openSymbol('arcana')"><span>Arcano maior — Opcional</span><strong>{{ symbolName(chosenArcanaId) || 'Escolha uma carta' }}</strong></button>
+            <p class="hint">Escolha uma carta de tarô que represente sua personalidade ou jornada.</p>
+            @if (errors.zodiac || !chosenZodiacId) { <small class="error" role="alert">{{ errors.zodiac || 'Escolha seu signo do zodíaco para finalizar o perfil.' }}</small> }
+          </section>
+          <div class="actions"><button type="button" class="secondary-button" (click)="previousStep()">Voltar</button><button type="button" class="primary-button" [disabled]="!chosenZodiacId" (click)="nextStep()">Continuar para concluir</button></div>
+          }
+
+          @if (creationStep === 4) {
 
           <fieldset class="audio-settings">
             <legend>Notificações e áudio</legend>
@@ -148,116 +174,53 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           </fieldset>
 
           <div class="actions">
-            <button class="primary-button" type="submit">{{ profile ? 'Salvar alterações' : 'Criar perfil' }}</button>
+            <button type="button" class="secondary-button" (click)="previousStep()">Voltar</button>
+            <button class="primary-button" type="submit" [disabled]="!chosenZodiacId">{{ profile ? 'Salvar alterações' : 'Criar perfil' }}</button>
             @if (profile) { <button class="delete-button" type="button" (click)="deleteProfile()">Excluir perfil</button> }
           </div>
+          }
         </form>
       </section>
+      }
       @if (symbolModal) {
         <div class="modal-backdrop" (click)="closeSymbol()" (keydown.escape)="closeSymbol()">
           <section class="symbol-modal" role="dialog" aria-modal="true" aria-labelledby="symbol-title" (click)="$event.stopPropagation()">
             <button class="modal-close" type="button" aria-label="Fechar" (click)="closeSymbol()">×</button>
-            <p class="eyebrow">{{ symbolModal.kind === 'zodiac' ? 'ZODÍACO' : 'ARCANOS MAIORES' }}</p><h2 id="symbol-title">{{ symbolModal.item.name }}</h2>
-            <p class="subtle">{{ symbolDescription(symbolModal.item.id) }}</p>
+            <p class="eyebrow">{{ symbolModal.kind === 'zodiac' ? 'ZODÍACO' : 'ARCANOS MAIORES' }}</p><h2 id="symbol-title">{{ symbolModal.item?.name || 'Escolha seu símbolo' }}</h2>
+            <p class="subtle">{{ symbolModal.item ? symbolDescription(symbolModal.item.id) : 'Escolha uma opção disponível.' }}</p>
+            @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { <figure class="sample-art"><img [src]="art.src" [alt]="art.alt" /><figcaption>{{ art.caption }}</figcaption></figure> }
+            @else if (symbolModal.item) { <div class="art-pending" aria-live="polite"><span aria-hidden="true">✧</span><p>{{ artPendingMessage(symbolModal.item.id) }}</p></div> }
             <div class="symbol-grid" aria-label="Opções disponíveis">
-              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item.id" (click)="selectSymbolOption(item.id)">{{ item.name }}</button> }
+              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (click)="selectSymbolOption(item.id)">{{ item.name }}</button> }
             </div>
-            <button type="button" class="remove-symbol" (click)="removeSymbol()">Remover escolha</button>
-            <div class="actions"><button class="primary-button" type="button" (click)="applySymbol()">Aplicar</button><button type="button" (click)="closeSymbol()">Voltar</button></div>
+            @if (symbolModal.kind === 'arcana' && symbolModal.item) { <button type="button" class="remove-symbol" (click)="removeSymbol()">Remover escolha</button> }
+            <div class="actions"><button class="primary-button" type="button" [disabled]="!symbolModal.item" (click)="applySymbol()">Aplicar</button><button type="button" (click)="closeSymbol()">Voltar</button></div>
           </section>
         </div>
       }
       @if (demoNotification) { <aside class="demo-toast" role="status" aria-live="polite"><span aria-hidden="true">✧</span><div><strong>Conquista desbloqueada</strong><p>Prévia da notificação; seu legado não foi alterado.</p></div><button type="button" aria-label="Fechar notificação" (click)="closeDemoNotification()">×</button></aside> }
     </section>
   `,
-  styles: `
-    :host { display: block; }
-    .profile-page { max-width: 900px; display: grid; gap: 1.4rem; }
-    .profile-tabs { display: flex; gap: .35rem; overflow-x: auto; border-bottom: 1px solid var(--line); }
-    .profile-tabs button, .symbol-actions button { flex: 0 0 auto; color: var(--text-muted); background: transparent; border: 1px solid var(--line); padding: .7rem .9rem; cursor: pointer; }
-    .profile-tabs button.active { color: var(--ivory); border-color: var(--bronze); }
-    .legacy-panel { border: 1px solid var(--line); background: #1b1a18; padding: 1.3rem; }
-    .legacy-panel h2 { color: var(--ivory); font: 500 1.4rem var(--font-display); margin: .2rem 0 .5rem; }
-    .subtle { color: var(--text-muted); line-height: 1.6; }
-    .symbol-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
-    .modal-backdrop { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:1rem; background:#000b; }
-    .symbol-modal { position:relative; width:min(100%, 440px); padding:1.6rem; background:#201f1c; border:1px solid var(--bronze); box-shadow:0 1rem 4rem #000a; }
-    .modal-close { position:absolute; right:.6rem; top:.5rem; background:transparent; color:var(--ivory); border:0; font-size:1.5rem; cursor:pointer; }
-    .symbol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:.4rem; max-height:35vh; overflow:auto; margin:1rem 0; }
-    .symbol-grid button, .remove-symbol { color:var(--text-muted); background:transparent; border:1px solid var(--line); padding:.55rem; cursor:pointer; }
-    .symbol-grid button.selected { color:var(--ivory); border-color:var(--bronze); }
-    .achievement-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.65rem; margin-top:1rem; }
-    .statistics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; }.statistics-grid div { display:grid; gap:.35rem; padding:.8rem; background:#171615; border:1px solid var(--line); }.statistics-grid small { color:var(--text-muted); font-size:.67rem; }.statistics-grid strong { color:var(--ivory); font:500 1.05rem var(--font-display); }
-    .achievement-card { display:flex; gap:.75rem; padding:.8rem; background:#171615; border:1px solid var(--line); border-left:3px solid var(--rarity-color); }
-    .achievement-card[data-rarity="common"] { --rarity-color:#93999E; }.achievement-card[data-rarity="uncommon"] { --rarity-color:#57966D; }.achievement-card[data-rarity="rare"] { --rarity-color:#578FC8; }.achievement-card[data-rarity="epic"] { --rarity-color:#A477CE; }.achievement-card[data-rarity="legendary"] { --rarity-color:#C6A052; }.achievement-card[data-rarity="mythic"] { --rarity-color:#B84C58; }
-    .achievement-mark { color:var(--rarity-color); font-size:1.35rem; }.achievement-card strong { color:var(--ivory); }.achievement-card p { color:var(--text-muted); font-size:.75rem; line-height:1.45; margin:.3rem 0; }.achievement-card small { color:var(--rarity-color); font-size:.65rem; }
-    .audio-settings { border:0; border-top:1px solid var(--line); padding:1rem 0 0; margin:1rem 0; }.audio-settings legend { padding-top:1rem; }.audio-toggle { display:flex; align-items:center; gap:.5rem; margin:.55rem 0; color:var(--text-muted); }.audio-toggle input { accent-color:var(--bronze); }.secondary-button { color:var(--ivory); background:transparent; border:1px solid var(--line); padding:.65rem .9rem; cursor:pointer; }
-    .demo-toast { position:fixed; z-index:1100; right:1.2rem; top:1.2rem; width:min(360px,calc(100vw - 2rem)); display:flex; align-items:center; gap:.8rem; padding:1rem; background:#201f1c; border:1px solid var(--bronze); box-shadow:0 1rem 3rem #000a; color:var(--ivory); animation:toast-in .22s ease-out; }.demo-toast>span { color:var(--bronze); font-size:1.6rem; }.demo-toast p { color:var(--text-muted); margin:.25rem 0 0; font-size:.75rem; }.demo-toast button { margin-left:auto; color:var(--ivory); background:transparent; border:0; font-size:1.3rem; cursor:pointer; }
-    @keyframes toast-in { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .demo-toast { animation:none; } } @media (max-width:600px) { .demo-toast { right:1rem; top:1rem; } }
-    .page-heading { padding: .3rem 0 .5rem; }
-    .eyebrow { color: var(--bronze); font-size: .65rem; letter-spacing: .17em; margin: 0 0 .65rem; }
-    h1 { color: var(--ivory); font: 500 clamp(2.2rem, 5vw, 3.5rem)/1.1 var(--font-display); margin: 0; }
-    .page-heading > p:last-child, .profile-summary > p:not(.eyebrow), .profile-summary small, .empty-note { color: var(--text-muted); line-height: 1.65; }
-    .profile-card, .editor { border: 1px solid var(--line); background: linear-gradient(120deg, #201f1c, #191817); padding: 1.5rem; }
-    .profile-card { display: flex; align-items: center; gap: 1.25rem; }
-    .cover-photo, .cover-placeholder { position:absolute; width:min(100%, 900px); height:160px; object-fit:cover; opacity:.38; }
-    .cover-placeholder { display:grid; place-items:center; color:var(--bronze); font-size:2rem; background:radial-gradient(ellipse at 50% 100%, #49412e, #171614 75%); }
-    .profile-card { position:relative; min-height:190px; padding-top:115px; isolation:isolate; }
-    .profile-card > :not(.cover-photo):not(.cover-placeholder) { position:relative; z-index:1; }
-    .cover-photo, .cover-placeholder { z-index:-1; top:0; left:0; }
-    .cover-preview { width:min(100%, 400px); height:120px; object-fit:cover; }
-    .profile-summary h2, .editor h2 { color: var(--ivory); font: 500 1.45rem var(--font-display); margin: 0 0 .4rem; }
-    .profile-summary h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
-    .profile-summary p { margin: 0 0 .25rem; }
-    .avatar { position: relative; width: 42px; height: 42px; flex: 0 0 auto; overflow: hidden; border: 1px solid rgba(180,154,96,.55); color: var(--bronze); background: radial-gradient(circle at 50% 44%, rgba(180,154,96,.2), rgba(130,61,66,.12) 58%, #161514); display: grid; place-items: center; font: 1.35rem var(--font-display); }
-    .avatar::before { position: absolute; content: ''; inset: 4px; border: 1px solid rgba(216,206,183,.22); border-radius: 50%; }
-    .avatar > span { position: relative; z-index: 1; text-shadow: 0 0 8px currentColor; }
-    .avatar-large { width: 76px; height: 76px; font-size: 2.35rem; }
-    .empty-note { border-left: 2px solid var(--bronze); padding: .75rem 1rem; margin: 0; background: rgba(180,154,96,.05); }
-    form { display: grid; gap: .45rem; margin-top: 1.2rem; }
-    label, legend { color: var(--ivory); font-size: .83rem; }
-    input:not([type='radio']):not([type='file']) { width: 100%; max-width: 440px; color: var(--ivory); background: #151515; border: 1px solid var(--line); padding: .8rem .9rem; font: inherit; }
-    input:focus-visible, button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
-    .hint, .error, .reserved-explanation { display: block; font-size: .72rem; line-height: 1.5; }
-    .hint { color: var(--text-faint); }
-    .error { color: #e2a0a0; margin-top: .3rem; }
-    .reserved-explanation { color: #d6bd81; }
-    fieldset { border: 0; padding: 0; margin: 1rem 0 .5rem; }
-    legend { margin-bottom: .7rem; }
-    .image-source-options { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
-    .image-source-options label { display: inline-flex; align-items: center; gap: .45rem; color: var(--text-muted); }
-    .image-source-options input { accent-color: var(--bronze); }
-    .upload-label { display: block; margin: 1rem 0 .4rem; }
-    .file-input { display: block; color: var(--text-muted); font: inherit; font-size: .75rem; }
-    .image-preview { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; margin-top: .9rem; }
-    .avatar-group { border-top: 1px solid var(--line); padding-top: .85rem; }
-    .avatar-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: .55rem; }
-    .avatar-choice { display: grid; justify-items: center; align-content: start; gap: .4rem; padding: .55rem .35rem; color: var(--text-muted); background: transparent; border: 1px solid var(--line); cursor: pointer; min-height: 82px; }
-    .avatar-choice.selected { border-color: var(--bronze); color: var(--ivory); background: rgba(180,154,96,.08); }
-    .avatar-choice .avatar { width: 42px; height: 42px; }
-    .avatar-choice > span:last-child { font-size: .68rem; text-align: center; }
-    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; }
-    .actions button { padding: .72rem 1rem; cursor: pointer; border: 1px solid var(--bronze); }
-    .primary-button { color: #151515; background: var(--bronze); }
-    .delete-button { color: #e2a0a0; background: transparent; border-color: rgba(130,61,66,.8) !important; }
-    @media (max-width: 520px) { .profile-card, .editor { padding: 1rem; } }
-  `,
+
 })
 export class ProfilePage implements OnInit, OnDestroy {
   readonly avatarGroups = PROFILE_AVATAR_GROUPS;
   readonly achievements = ALL_ACHIEVEMENTS;
-  readonly tabs = [{ id: 'overview', label: 'Visão geral' }, { id: 'achievements', label: 'Conquistas' }, { id: 'collection', label: 'Coleção' }, { id: 'history', label: 'Histórico de aventuras' }] as const;
+  readonly tabs = [{ id: 'overview', label: 'Visão geral', icon: '⌂' }, { id: 'achievements', label: 'Conquistas', icon: '✧' }, { id: 'collection', label: 'Coleção', icon: '◇' }, { id: 'history', label: 'Histórico de aventuras', icon: '◷' }, { id: 'settings', label: 'Configurações', icon: '⚙' }] as const;
   activeTab: string = 'overview';
   demoNotification = false;
   audioPreferences = { enabled: true, volume: 0.65 };
-  constructor(private readonly profiles: LocalProfileService, private readonly images: ProfileImageService, private readonly audio: LegacyAudioService, private readonly achievementService: AchievementService, readonly usage: TimeTrackingService) { this.audioPreferences = { ...audio.preferences }; }
+  constructor(private readonly profiles: LocalProfileService, private readonly images: ProfileImageService, private readonly audio: LegacyAudioService, private readonly achievementService: AchievementService, readonly usage: TimeTrackingService, private readonly route: ActivatedRoute, private readonly router: Router, private readonly location: Location) { this.audioPreferences = { ...audio.preferences }; }
   private demoTimer: ReturnType<typeof setTimeout> | null = null;
-  symbolModal: { kind: 'zodiac' | 'arcana'; item: SymbolOption } | null = null;
+  symbolModal: { kind: 'zodiac' | 'arcana'; item: SymbolOption | null } | null = null;
   pendingSymbols: { zodiacId?: string | null; arcanaId?: string | null } = {};
   profile: LocalProfile | null = null;
+  mode: 'view' | 'create' | 'edit' | 'login' = 'view';
+  get storedProfile(): LocalProfile | null { return this.profiles.profile; }
   username = '';
-  selectedAvatar: ProfileAvatar = PROFILE_AVATARS[0];
+  selectedAvatar: ProfileAvatar = 'neutral';
+  readonly creationSteps = [{ id: 1, label: 'Identidade' }, { id: 2, label: 'Foto' }, { id: 3, label: 'Símbolos' }, { id: 4, label: 'Conclusão' }] as const;
+  creationStep: 1 | 2 | 3 | 4 = 1;
   imageSource: 'preset' | 'custom' = 'preset';
   imagePreviewUrl: string | null = null;
   coverPreviewUrl: string | null = null;
@@ -272,9 +235,35 @@ export class ProfilePage implements OnInit, OnDestroy {
   private selectedCover: Blob | null = null;
   private coverRemovalPending = false;
   private readonly reservedMessagePicker = createReservedNicknameMessagePicker();
+  private navigationSubscription: Subscription | null = null;
 
-  ngOnInit(): void { this.loadProfile(); }
-  ngOnDestroy(): void { this.revokePreviewUrl(); this.revokeCoverPreviewUrl(); if (this.demoTimer) clearTimeout(this.demoTimer); }
+  get chosenZodiacId(): string | null { return this.pendingSymbols.zodiacId === undefined ? this.profile?.zodiacId ?? null : this.pendingSymbols.zodiacId; }
+  get chosenArcanaId(): string | null { return this.pendingSymbols.arcanaId === undefined ? this.profile?.arcanaId ?? null : this.pendingSymbols.arcanaId; }
+
+  ngOnInit(): void {
+    this.loadProfile();
+    this.navigationSubscription = this.router.events?.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.applyRouteState()) ?? null;
+    this.route.queryParamMap.subscribe((params) => {
+      const requested = params.get('mode');
+      this.mode = requested === 'create' || requested === 'edit' || requested === 'login' ? requested : 'view';
+      const tab = params.get('tab');
+      if (tab === 'achievements' || tab === 'collection' || tab === 'history' || tab === 'overview' || tab === 'settings') this.activeTab = tab;
+      if (this.mode === 'edit' && this.profiles.activeProfile) this.loadProfile();
+    });
+  }
+  resumeProfile(): void { this.profiles.activate(); void this.router.navigate(['/perfil']); }
+  startCreation(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'create' } }); }
+  startLogin(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'login' } }); }
+  cancelFlow(): void { this.location.back(); }
+  ngOnDestroy(): void { this.revokePreviewUrl(); this.revokeCoverPreviewUrl(); this.navigationSubscription?.unsubscribe(); if (this.demoTimer) clearTimeout(this.demoTimer); }
+
+  private applyRouteState(): void {
+    const params = this.router.parseUrl(this.router.url).queryParams;
+    const requested = params['mode'];
+    this.mode = requested === 'create' || requested === 'edit' || requested === 'login' ? requested : 'view';
+    const tab = params['tab'];
+    if (tab === 'achievements' || tab === 'collection' || tab === 'history' || tab === 'overview' || tab === 'settings') this.activeTab = tab;
+  }
 
   async save(): Promise<void> {
     this.clearErrors();
@@ -286,6 +275,9 @@ export class ProfilePage implements OnInit, OnDestroy {
       : { source: 'preset' };
     this.errors = validateProfile(this.username, this.selectedAvatar, {
       allowReservedNickname,
+      zodiacId: this.chosenZodiacId,
+      requireZodiac: true,
+      allowLegacyAvatar: true,
       imageSelection: this.imageSource === 'custom' && this.selectedImage
         ? { source: 'custom', imageRef: 'pending-image' }
         : imageSelection,
@@ -314,7 +306,7 @@ export class ProfilePage implements OnInit, OnDestroy {
         ? { source: 'custom', imageRef: newImageRef! }
         : { source: 'preset' };
       const oldImageRef = this.profile?.customImageRef ?? null;
-      let savedProfile = this.profiles.save(this.username, this.selectedAvatar, selection);
+      let savedProfile = this.profiles.save(this.username, 'neutral', selection, { zodiacId: this.chosenZodiacId, arcanaId: this.chosenArcanaId });
       if ((newlyStoredCover || this.coverRemovalPending) && (newCoverRef || this.coverRemovalPending)) savedProfile = this.profiles.updatePersonalization({ zodiacId: savedProfile.zodiacId ?? null, arcanaId: savedProfile.arcanaId ?? null, coverImageRef: newCoverRef }) ?? savedProfile;
       if (Object.keys(this.pendingSymbols).length) this.profile = this.profiles.updatePersonalization({
         zodiacId: 'zodiacId' in this.pendingSymbols ? this.pendingSymbols.zodiacId! : savedProfile.zodiacId ?? null,
@@ -334,11 +326,14 @@ export class ProfilePage implements OnInit, OnDestroy {
       if (oldImageRef && oldImageRef !== this.savedImageRef) await this.images.remove(oldImageRef).catch(() => undefined);
       this.errors = {};
       this.imageError = '';
+      if (this.mode === 'create') void this.router.navigate(['/perfil']);
     } catch (error) {
       if (newlyStoredCover && newCoverRef) await this.images.remove(newCoverRef).catch(() => undefined);
       if (newlyStoredImage && newImageRef) await this.images.remove(newImageRef).catch(() => undefined);
       this.errors = validateProfile(this.username, this.selectedAvatar, {
         allowReservedNickname,
+        zodiacId: this.chosenZodiacId,
+        allowLegacyAvatar: true,
         imageSelection: this.imageSource === 'custom' ? { source: 'custom', imageRef: this.savedImageRef ?? '' } : { source: 'preset' },
       });
       if (this.imageSource === 'custom' && !this.savedImageRef && !this.selectedImage) this.errors.customImage = this.errorMessage(error);
@@ -382,7 +377,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     const imageRef = this.savedImageRef;
     if (this.profile && imageRef) {
       try {
-        this.profile = this.profiles.save(this.profile.username, this.profile.avatar, { source: 'preset' });
+        this.profile = this.profiles.updateImage('neutral', { source: 'preset' }) ?? this.profile;
         await this.images.remove(imageRef).catch(() => undefined);
       } catch (error) {
         this.imageError = this.errorMessage(error);
@@ -427,9 +422,8 @@ export class ProfilePage implements OnInit, OnDestroy {
   symbolName(id: string | null | undefined): string { return id ? this.avatarLabel(id) : ''; }
   openSymbol(kind: 'zodiac' | 'arcana'): void {
     const group = PROFILE_AVATAR_GROUPS.find((entry) => entry.id === (kind === 'zodiac' ? 'zodiac' : 'arcana'))!;
-    const existingId = kind === 'zodiac' ? this.profile?.zodiacId : this.profile?.arcanaId;
-    const selectedId = group.avatars.some((entry) => entry.id === existingId) ? existingId! : group.avatars[0].id;
-    const item = findProfileAvatar(selectedId)!;
+    const existingId = kind === 'zodiac' ? this.chosenZodiacId : this.chosenArcanaId;
+    const item = group.avatars.find((entry) => entry.id === existingId) ?? null;
     this.symbolModal = { kind, item };
   }
   symbolOptions(kind: 'zodiac' | 'arcana'): readonly SymbolOption[] {
@@ -437,19 +431,28 @@ export class ProfilePage implements OnInit, OnDestroy {
     return group.avatars as unknown as readonly SymbolOption[];
   }
   selectSymbolOption(id: ProfileAvatar): void {
-    if (this.symbolModal) this.symbolModal = { kind: this.symbolModal.kind, item: findProfileAvatar(id)! };
+    if (this.symbolModal) this.symbolModal = { kind: this.symbolModal.kind, item: findProfileAvatar(id) ?? null };
   }
   removeSymbol(): void {
     if (!this.symbolModal) return;
     this.pendingSymbols[this.symbolModal.kind === 'zodiac' ? 'zodiacId' : 'arcanaId'] = null;
+    if (this.profile && this.mode === 'view' && this.symbolModal.kind === 'arcana') {
+      const changes = { zodiacId: this.chosenZodiacId, arcanaId: null, coverImageRef: this.profile.coverImageRef ?? null };
+      this.profile = this.profiles.updatePersonalization(changes) ?? { ...this.profile, ...changes };
+      this.pendingSymbols = {};
+    }
     this.closeSymbol();
   }
   closeSymbol(): void { this.symbolModal = null; }
   applySymbol(): void {
-    if (!this.symbolModal) return;
+    if (!this.symbolModal?.item) return;
     const field = this.symbolModal.kind === 'zodiac' ? 'zodiacId' : 'arcanaId';
     this.pendingSymbols[field] = this.symbolModal.item.id;
-    if (this.profile) this.profile = { ...this.profile, ...this.pendingSymbols };
+    if (this.profile && this.mode === 'view') {
+      const changes = { zodiacId: this.chosenZodiacId, arcanaId: this.chosenArcanaId, coverImageRef: this.profile.coverImageRef ?? null };
+      this.profile = this.profiles.updatePersonalization(changes) ?? { ...this.profile, ...changes };
+      this.pendingSymbols = {};
+    } else if (this.profile) this.profile = { ...this.profile, ...this.pendingSymbols };
     this.symbolModal = null;
   }
   symbolDescription(id: string): string { return `Interpretação simbólica tradicional associada a ${this.avatarLabel(id)}. É uma referência cultural e estética, não uma afirmação científica sobre personalidade.`; }
@@ -460,6 +463,34 @@ export class ProfilePage implements OnInit, OnDestroy {
   testNotification(): void { this.demoNotification = true; this.audio.playTest(); if (this.demoTimer) clearTimeout(this.demoTimer); this.demoTimer = setTimeout(() => { this.demoNotification = false; this.demoTimer = null; }, 5000); }
   closeDemoNotification(): void { this.demoNotification = false; if (this.demoTimer) clearTimeout(this.demoTimer); this.demoTimer = null; }
   formatDuration(milliseconds: number): string { const minutes = Math.floor(milliseconds / 60_000); const hours = Math.floor(minutes / 60); const rest = minutes % 60; return `${hours}h ${rest.toString().padStart(2, '0')}min`; }
+
+  nextStep(): void {
+    if (this.creationStep === 1) {
+      const nickname = validateNickname(this.username, { allowReservedCreator: this.profile?.creatorIdentity === 'creator' && this.normalizeName(this.username) === this.normalizeName(this.profile.username) });
+      if (!nickname.valid) { this.errors = { ...this.errors, username: nickname.error === 'reserved' ? 'Esse nickname é reservado e não pode ser usado.' : 'Use um nome entre 2 e 24 caracteres.' }; return; }
+    }
+    if (this.creationStep === 2 && this.imageSource === 'custom' && !this.selectedImage && !this.savedImageRef) { this.errors.customImage = 'Envie uma foto ou escolha o retrato neutro para continuar.'; return; }
+    if (this.creationStep === 3 && !this.chosenZodiacId) { this.errors.zodiac = 'Escolha seu signo do zodíaco para finalizar o perfil.'; return; }
+    if (this.creationStep < 4) this.creationStep = (this.creationStep + 1) as 1 | 2 | 3 | 4;
+    this.errors = { ...this.errors, zodiac: undefined };
+  }
+
+  previousStep(): void { if (this.creationStep > 1) this.creationStep = (this.creationStep - 1) as 1 | 2 | 3 | 4; }
+  goToStep(step: 1 | 2 | 3 | 4): void { if (step <= this.creationStep) this.creationStep = step; else if (step === this.creationStep + 1) this.nextStep(); }
+
+  sampleArt(id: string): { src: string; alt: string; caption: string } | null {
+    const samples: Record<string, { src: string; alt: string; caption: string }> = {
+      'zodiac-aries': { src: 'assets/mystic/zodiac-aries-sample.png', alt: 'Ilustração em gravura astral de Áries', caption: 'Amostra artística · Áries' },
+      'zodiac-libra': { src: 'assets/mystic/zodiac-libra-sample.png', alt: 'Ilustração em gravura astral de Libra', caption: 'Amostra artística · Libra' },
+      'zodiac-scorpio': { src: 'assets/mystic/zodiac-scorpio-sample.png', alt: 'Ilustração em gravura astral de Escorpião', caption: 'Amostra artística · Escorpião' },
+      'zodiac-pisces': { src: 'assets/mystic/zodiac-pisces-sample.png', alt: 'Ilustração em gravura astral de Peixes', caption: 'Amostra artística · Peixes' },
+    };
+    return samples[id] ?? null;
+  }
+  artPendingMessage(id: string): string {
+    if (id.startsWith('arcana-')) return 'A amostra ilustrada desta carta está pendente de validação artística. Esta opção permanece selecionável.';
+    return 'A ilustração deste signo aguarda a aprovação das amostras antes da expansão do catálogo.';
+  }
 
   private loadProfile(): void {
     this.profile = this.profiles.profile;

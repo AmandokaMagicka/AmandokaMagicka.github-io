@@ -8,7 +8,12 @@ const PROFILE_STORAGE_KEY = 'amandoka-magicka.local-profile';
 
 @Injectable({ providedIn: 'root' })
 export class LocalProfileService {
+  private active = false;
   constructor(private readonly storage: LocalStorageService) {}
+
+  get activeProfile(): LocalProfile | null { return this.active ? this.profile : null; }
+  activate(): LocalProfile | null { this.active = this.profile !== null; return this.activeProfile; }
+  deactivate(): void { this.active = false; }
 
   get profile(): LocalProfile | null {
     const stored = this.storage.get<unknown>(PROFILE_STORAGE_KEY);
@@ -29,12 +34,15 @@ export class LocalProfileService {
     return withSymbols;
   }
 
-  save(username: string, avatar: string, image: ProfileImageSelection = { source: 'preset' }): LocalProfile {
+  save(username: string, avatar: string, image: ProfileImageSelection = { source: 'preset' }, identity: { zodiacId: string | null; arcanaId?: string | null } = { zodiacId: this.profile?.zodiacId ?? null, arcanaId: this.profile?.arcanaId ?? null }): LocalProfile {
     const current = this.profile;
     const errors = validateProfile(username, avatar, {
       allowReservedNickname: current?.creatorIdentity === 'creator'
         && normalizeNickname(username) === normalizeNickname(current.username),
       imageSelection: image,
+      zodiacId: identity.zodiacId,
+      requireZodiac: true,
+      allowLegacyAvatar: avatar === current?.avatar || avatar === 'neutral',
     });
     if (Object.keys(errors).length > 0) throw new Error('Perfil inválido.');
 
@@ -46,21 +54,39 @@ export class LocalProfileService {
       avatarSource: image.source,
       ...(image.source === 'custom' ? { customImageRef: image.imageRef } : {}),
       creatorIdentity: current?.creatorIdentity ?? null,
-      zodiacId: current?.zodiacId ?? null,
-      arcanaId: current?.arcanaId ?? null,
+      zodiacId: identity.zodiacId,
+      arcanaId: identity.arcanaId ?? null,
       coverImageRef: current?.coverImageRef ?? null,
     };
     this.storage.set(PROFILE_STORAGE_KEY, profile);
+    this.active = true;
     return profile;
   }
 
   delete(): void {
+    this.active = false;
     this.storage.remove(PROFILE_STORAGE_KEY);
+  }
+
+  updateImage(avatar: string, image: ProfileImageSelection): LocalProfile | null {
+    const current = this.profile;
+    if (!current || Object.keys(validateProfile(current.username, avatar, { allowReservedNickname: true, imageSelection: image, allowLegacyAvatar: false })).length) return null;
+    const updated: LocalProfile = {
+      ...current,
+      avatar,
+      avatarSource: image.source,
+      ...(image.source === 'custom' ? { customImageRef: image.imageRef } : { customImageRef: undefined }),
+    };
+    if (image.source === 'preset') delete updated.customImageRef;
+    this.storage.set(PROFILE_STORAGE_KEY, updated);
+    return updated;
   }
 
   updatePersonalization(changes: Pick<LocalProfile, 'zodiacId' | 'arcanaId' | 'coverImageRef'>): LocalProfile | null {
     const current = this.profile;
     if (!current) return null;
+    if (changes.zodiacId !== undefined && changes.zodiacId !== current.zodiacId
+      && !/^zodiac-(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/.test(changes.zodiacId ?? '')) return null;
     const updated: LocalProfile = { ...current, ...changes, profileVersion: 2 };
     this.storage.set(PROFILE_STORAGE_KEY, updated);
     return updated;
@@ -98,7 +124,7 @@ export class LocalProfileService {
     return typeof value['username'] === 'string'
       && typeof value['avatar'] === 'string'
       && typeof value['createdAt'] === 'string'
-      && Object.keys(validateProfile(value['username'], value['avatar'], { allowReservedNickname: true })).length === 0
+      && Object.keys(validateProfile(value['username'], value['avatar'], { allowReservedNickname: true, allowLegacyAvatar: true })).length === 0
       && !Number.isNaN(Date.parse(value['createdAt']));
   }
 

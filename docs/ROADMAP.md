@@ -9,6 +9,7 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F01-R1 | ExpansÃ£o do perfil | ConcluÃ­da â€” 186 testes aprovados; build de produÃ§Ã£o e `git diff --check` aprovados; migraÃ§Ã£o, 39 avatares, fotos IndexedDB, identidade local da Criadora e polÃ­tica de nicknames |
 | F01-R2 | PolÃ­tica definitiva de nicknames reservados | ConcluÃ­da â€” 190 testes em 15 arquivos e build de produÃ§Ã£o aprovados; algoritmo dinÃ¢mico, proteÃ§Ã£o local da identidade e tÃ­tulo documentados |
 | F01-R3 | Identidade, personalização e Legado do Aventureiro | Em andamento — perfil, abas, capa, símbolos, conquistas temporais, notificações/áudio e tempo visível; itens restantes descritos em `PROFILE.md` |
+| F01-R4 | Correção do fluxo de acesso e criação de perfil | Concluída — 271 testes em 22 arquivos aprovados; cabeçalho contextual, retomada local sem credenciais e criação explícita com signo obrigatório |
 | F02 | Motor de dados e rolagens | ConcluÃ­da â€” motor, histÃ³rico e interface F02-R1; validaÃ§Ã£o F02-R1 registrada em `DICE_ENGINE.md` |
 | F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
 | F03 | Motor de regras D&D 2024 | Em andamento â€” dividida nas subetapas F03-A a F03-H |
@@ -46,3 +47,6 @@ F00 limita-se ao shell, navegaÃ§Ã£o, tema, serviÃ§os de infraestrutura, te
 | F03-H | ValidaÃ§Ã£o integrada | Planejada |
 
 AtualizaÃ§Ã£o F03-E (2026-12-01): concluÃ­da â€” 246 testes em 19 arquivos, build de produÃ§Ã£o aprovado e `git diff --check` aprovado. Escopo, efeitos que aguardam sistemas futuros e referÃªncias estÃ£o em `CONDITIONS.md`.
+
+
+F01-R4 ? mystical visual redesign and player identity: in progress. Palette, four-step profile flow, zodiac requirement, and four zodiac art samples are implemented in this sample stage. Tarot sample art is pending, and expansion of the remaining art awaits Creator approval.

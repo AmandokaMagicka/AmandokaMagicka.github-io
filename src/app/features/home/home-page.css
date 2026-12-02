@@ -1,5 +1,5 @@
 :host { display: block; }
-.hero { min-height: 330px; display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; position: relative; overflow: hidden; padding: 2.7rem 3rem; border: 1px solid var(--line); background: radial-gradient(ellipse at 83% 50%, rgba(130,61,66,.17), transparent 42%), linear-gradient(115deg, #1d1c1a 5%, #191817 72%, #211b1a); }
+.hero { min-height: 330px; display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; position: relative; overflow: hidden; padding: 2.7rem 3rem; border: 1px solid var(--line); background: radial-gradient(ellipse at 83% 50%, rgba(110,74,142,.23), transparent 42%), radial-gradient(ellipse at 15% 0, rgba(30,42,68,.25), transparent 50%), linear-gradient(115deg, var(--night-stone) 5%, var(--obsidian) 72%, #211d29); }
 .hero::after { content: ''; position: absolute; inset: 0; opacity: .12; pointer-events: none; background-image: linear-gradient(30deg, transparent 49.7%, var(--bronze) 50%, transparent 50.3%), linear-gradient(150deg, transparent 49.7%, var(--bronze) 50%, transparent 50.3%); background-size: 48px 84px; mask-image: linear-gradient(90deg, transparent 55%, #000); }
 .hero-copy { position: relative; z-index: 1; max-width: 560px; }
 .eyebrow { color: var(--bronze); font-size: .68rem; letter-spacing: .17em; margin: 0 0 1.2rem; }

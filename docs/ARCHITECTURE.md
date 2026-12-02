@@ -25,6 +25,7 @@ src/
 - Serviços em `core` não dependem de componentes.
 - `LocalStorageService` oferece `get`, `set` e `remove` com envelope de versão 1. Valores inválidos ou de outra versão são removidos e lidos como ausentes.
 - LocalProfileService mantém e migra o perfil local no LocalStorage, preserva `createdAt` e a identidade migrada da Criadora ao editar. Nickname reservado e disponibilidade conhecida ficam em módulo independente. Fotos pessoais ficam no IndexedDB por `ProfileImageService`; o perfil guarda somente a referência e nunca os bytes.
+- Em F01-R4, `LocalProfileService` mantém o estado ativo em memória separado do perfil persistido. `activate()` retoma o registro local e `deactivate()` encerra a sessão sem remover dados; o cabeçalho lê `activeProfile`. Criação exige signo, e o fluxo de entrada local não usa senhas nem representa autenticação.
 - `src/app/core/profile/profile-avatars.ts` define os cinco avatares antigos mais 12 signos e 22 arcanos maiores, organizados por grupo. `profile-image.service.ts` valida PNG/JPEG/WebP por MIME, assinatura e limite de 5 MB, e acessa o IndexedDB sem dependências externas.
 - `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20.
 - Limites do motor: 100 dados por rolagem e modificador absoluto de 1.000.000. Vantagem/desvantagem aceita somente um `1d20`, lança duas faces e seleciona o maior/menor.
@@ -60,3 +61,6 @@ F03-E adiciona `conditions.ts`, motor independente do Angular para as 15 condiç
 
 
 F03-F compõe `rests.ts` com os motores F02/F03-A/F03-D/F03-E. Restituições são determinísticas dado estado, relógio de jogo e fonte aleatória; `RestResult` registra snapshots, consumo, benefícios e fontes. Recursos recuperáveis declaram restauração parcial ou integral, sem catálogos de classe/magia. Detalhes em [Descansos e recuperação](RESTS.md).
+
+
+F01-R4 keeps symbolic identity in the profile model but separates it from portrait options. LocalProfileService.save validates the mandatory zodiac at the persistence boundary; migration/read paths continue to accept legacy profiles without a sign. The selector serves four static sample images from public/assets/mystic. No art generation runs in the application.

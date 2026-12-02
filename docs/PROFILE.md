@@ -1,5 +1,17 @@
 # Perfil local e expansão F01-R1 / F01-R2
 
+## F01-R4 — acesso, retomada e criação guiada
+
+Sem sessão ativa, o cabeçalho oferece **Entrar** e **Criar perfil**; a navegação principal não abre o editor. A rota do perfil mostra somente o conteúdo de uma sessão ativa. Criação e acesso são modos explícitos da rota, podem ser cancelados com retorno à página anterior e mantêm as etapas guiadas existentes. A criação exige um signo do zodíaco antes de concluir; arcano maior permanece opcional. Após salvar, a sessão é ativada e a aplicação abre o perfil.
+
+O botão **Entrar** retoma o único perfil existente neste navegador, sem senha ou alegação de autenticação. O estado ativo existe apenas em memória; após recarregar, o perfil local pode ser retomado pelo botão. **Sair do perfil** só encerra esse estado e mantém perfil, imagens, conquistas, preferências e demais dados. A criação não substitui dados existentes: se já houver perfil salvo, a interface orienta a retomada.
+
+Com sessão ativa, o cabeçalho mostra a foto/avatar, nickname, atalho de notificações e menu de usuário com perfil, edição, conquistas, configurações e saída. O título exclusivo **Criadora** continua associado somente ao registro legado canônico. Não há backend, credenciais ou autenticação real neste fluxo.
+
+O editor mantém quatro etapas: identidade, foto, símbolos e conclusão. O signo é obrigatório na etapa de símbolos; arcano é opcional. O catálogo tem retrato neutro, os cinco avatares clássicos anteriores, 12 signos e 22 arcanos.
+
+Validação F01-R4: `npm.cmd test -- --watch=false` — 271 testes em 22 arquivos aprovados. Build não executado nesta tarefa.
+
 ## F01-R3 — estado parcial desta entrega
 
 O modelo aceita campos opcionais `zodiacId`, `arcanaId` e `coverImageRef` sem descartar dados legados. Avatares que correspondem inequivocamente a signo/arcano migram para o campo simbólico correspondente, mantendo o avatar anterior. A identidade simbólica fica separada dos campos existentes; seleção no modal pode ser cancelada e só é persistida ao salvar o formulário. A seleção é estética, sem efeito mecânico. A navegação do perfil tem Visão geral, Conquistas, Coleção e Histórico de aventuras, com estados vazios sem conteúdo inventado. O modal oferece os catálogos de 12 signos e 22 arcanos e apresenta o texto como interpretação cultural, não científica. A capa tem padrão temático e pode ser enviada, pré-visualizada, substituída ou removida; bytes são guardados no IndexedDB e a referência no perfil local.
@@ -40,3 +52,12 @@ Somente o perfil legado preexistente com nickname exato `Amandoka` recebe `creat
 - A lista de homoglifos cobre confusáveis comuns, não todo sistema de escrita existente; o bloqueio de similaridade também é uma política local, não uma identidade criptográfica.
 - A validação de arquivo usa tipo, tamanho e assinatura inicial; não faz inspeção antimalware de conteúdo. IndexedDB indisponível ou bloqueado impede guardar fotos personalizadas, mas mantém o modo de avatar predefinido disponível.
 - Os emblemas do catálogo são glifos tratados visualmente com CSS, não retratos pintados em bitmap.
+
+
+## F01-R4 ? flow and art status
+
+The editor presents Identity, Photo, Symbols, and Completion in four steps and preserves state when navigating back. The persistence service requires exactly one of the 12 zodiac signs when saving; the Major Arcana is optional and may be added, replaced, or removed. Migration does not invent a sign: an old profile without one remains readable, is marked incomplete, and requires an explicit choice before it can be saved. New profile portraits use a neutral default or uploaded photo, never zodiac or tarot art.
+
+Four zodiac sample images are in public/assets/mystic and appear in the selector. Tarot sample illustrations are pending art review; all 22 cards remain selectable by name. Further art production stops here pending the Creator's approval.
+
+Validation F01-R4 sample stage (2026-12-02): 271 tests in 22 files passed; production build passed with existing shell and dice component CSS budget warnings (5.98 kB and 5.53 kB against 4 kB warning budgets); `git diff --check` passed. Browser-rendered desktop/mobile review remains unverified.

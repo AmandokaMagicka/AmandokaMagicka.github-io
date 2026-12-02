@@ -1,4 +1,5 @@
 export const LEGACY_AVATARS = [
+  { id: 'neutral', name: 'Retrato neutro', symbol: '◉' },
   { id: 'moon', name: 'Lua', symbol: '☾' },
   { id: 'sun', name: 'Sol', symbol: '☼' },
   { id: 'raven', name: 'Corvo', symbol: '♜' },

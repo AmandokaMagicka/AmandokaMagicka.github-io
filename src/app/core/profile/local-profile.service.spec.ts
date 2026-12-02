@@ -12,20 +12,27 @@ describe('LocalProfileService', () => {
   });
 
   it('creates and restores a profile while preserving its creation date on edits', () => {
-    const created = service.save('  Morgana  ', 'moon');
+    const created = service.save('  Morgana  ', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
     expect(created.username).toBe('Morgana');
     expect(created.createdAt).toMatch(/^\d{4}-/);
 
     const restored = new LocalProfileService(storage).profile;
     expect(restored).toEqual(created);
-    expect(service.save('Morgana Vale', 'wolf').createdAt).toBe(created.createdAt);
+    expect(service.save('Morgana Vale', 'neutral', undefined, { zodiacId: 'zodiac-leo' }).createdAt).toBe(created.createdAt);
   });
 
   it('rejects invalid values and removes the profile on deletion', () => {
     expect(() => service.save('A', 'moon')).toThrow('Perfil inválido.');
-    service.save('Morgana', 'moon');
+    service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
     service.delete();
     expect(service.profile).toBeNull();
+  });
+
+  it('requires a valid explicit zodiac before profile finalization', () => {
+    expect(() => service.save('Morgana', 'neutral')).toThrow('Perfil inválido.');
+    expect(() => service.save('Morgana', 'neutral', undefined, { zodiacId: 'arcana-sun' })).toThrow('Perfil inválido.');
+    expect(() => service.save('Morgana', 'zodiac-aries', undefined, { zodiacId: 'zodiac-aries' })).toThrow('Perfil inválido.');
+    expect(service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-aries' }).zodiacId).toBe('zodiac-aries');
   });
 
   it('migrates the existing canonical Amandoka profile without changing its data and protects its title on edits', () => {
@@ -41,16 +48,16 @@ describe('LocalProfileService', () => {
     });
     expect(storage.get('amandoka-magicka.local-profile')).toEqual(migrated);
 
-    const edited = service.save('Amandoka', 'zodiac-leo');
+    const edited = service.save('Amandoka', 'moon', undefined, { zodiacId: 'zodiac-leo' });
     expect(edited.createdAt).toBe(legacy.createdAt);
     expect(edited.creatorIdentity).toBe('creator');
-    expect(edited.avatar).toBe('zodiac-leo');
+    expect(edited.avatar).toBe('moon');
   });
 
   it('does not grant the creator identity to a new profile or a legacy nickname imitation', () => {
     expect(() => service.save('Amandoka', 'moon')).toThrow('Perfil inválido.');
 
-    expect(service.save('Morgana', 'moon').creatorIdentity).toBeNull();
+    expect(service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' }).creatorIdentity).toBeNull();
     service.delete();
 
     storage.set('amandoka-magicka.local-profile', {

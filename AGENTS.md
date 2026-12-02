@@ -10,3 +10,5 @@
 - Não marque critérios como concluídos sem evidências de validação.
 - Amandoka é a Criadora e autoridade final do projeto. A identidade dela e a identidade oficial do Amandoka Magicka são permanentemente reservadas; preserve a política de proteção em todas as funcionalidades futuras. Nenhuma alteração nessa política pode ocorrer sem autorização explícita da Criadora.
 - Diretriz permanente de UX: a criação, edição, personalização e visualização de perfis devem usar padrões familiares de redes sociais e plataformas de jogos, com identidade medieval sombria original; referências de UX não autorizam funcionalidades sociais.
+
+- Permanent F01-R4 rule: keep implementation grounded in the existing stack (Angular, TypeScript, HTML, CSS, SVG, and static image assets). Do not introduce WebGL, engines, unjustified UI/animation libraries, runtime AI, or hundreds of nodes to imitate complex art.

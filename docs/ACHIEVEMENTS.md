@@ -33,3 +33,6 @@ Implementados: configuração local de som ligado/volume, som breve sintetizado 
 ## Limitações
 
 Sem campanha/personagem, não há eventos legítimos para desbloqueio, coleção, histórico ou tempo jogado. Nenhum progresso retroativo é criado; a contagem começa ao instalar o monitor. Limpar os dados locais apaga o total. Relógio do sistema alterado pode afetar a duração; falha de LocalStorage impede sincronizar abas e persistir, mas não interrompe o app. Lease abandonado pode causar subcontagem de até seu prazo mais um checkpoint. Conquistas de campanha exigem catálogo futuro e namespace da campanha.
+
+
+F01-R4 changes presentation only. Platform-time achievement thresholds, rarity, local persistence, notification queue, and audio behavior remain unchanged; statistics and rewards do not affect D&D rules.

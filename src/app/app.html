@@ -21,9 +21,6 @@
       <a routerLink="/sobre" routerLinkActive="active">
         <span class="nav-icon" aria-hidden="true">✧</span> Sobre o projeto
       </a>
-      <a routerLink="/perfil" routerLinkActive="active">
-        <span class="nav-icon" aria-hidden="true">◉</span> Perfil local
-      </a>
       <a routerLink="/dados" routerLinkActive="active">
         <span class="nav-icon" aria-hidden="true">◇</span> Dados &amp; rolagens
       </a>
@@ -38,7 +35,17 @@
   <main class="main-area">
     <header class="topbar">
       <span class="breadcrumb">AMANDOKA MAGICKA <span aria-hidden="true">/</span> <strong>UM MUNDO A SER ESCRITO</strong></span>
-      <span class="local-badge"><span aria-hidden="true">◈</span> EXPERIÊNCIA LOCAL</span>
+      @if (profiles.activeProfile; as profile) {
+        <div class="user-header">
+          <button class="notification-button" type="button" aria-label="Notificações" title="Notificações">♧</button>
+          <details class="user-menu">
+            <summary aria-label="Menu do usuário">@if (headerPhotoUrl) { <img class="header-avatar" [src]="headerPhotoUrl" alt="Foto de perfil" /> } @else { <span class="header-avatar" [attr.data-avatar]="profile.avatar">{{ profile.avatar === 'moon' ? '☾' : '◉' }}</span> }<span class="header-nickname">{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <small class="creator-header-badge" title="Título exclusivo da Criadora">♛ Criadora</small> }</span><span aria-hidden="true">⌄</span></summary>
+            <nav aria-label="Menu do usuário"><a routerLink="/perfil">Meu perfil</a><a routerLink="/perfil" [queryParams]="{mode:'edit'}">Editar perfil</a><a routerLink="/perfil" [queryParams]="{tab:'achievements'}">Conquistas</a><a routerLink="/perfil" [queryParams]="{tab:'settings'}">Configurações</a><button type="button" (click)="logout()">Sair do perfil</button></nav>
+          </details>
+        </div>
+      } @else {
+        <div class="guest-actions"><button type="button" (click)="openProfileMode('login')">Entrar</button><button type="button" class="create-profile-button" (click)="openProfileMode('create')">Criar perfil</button></div>
+      }
     </header>
     <div class="page-content">
       <router-outlet />

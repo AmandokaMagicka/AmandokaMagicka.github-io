@@ -1,17 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
 @import './app/features/dice/dice-page.css';
+@import './app/features/profile/profile-page.css';
 
 :root {
   color-scheme: dark;
-  --charcoal: #151515;
-  --stone: #292724;
-  --surface-raised: #201f1c;
-  --ivory: #D8CEB7;
-  --bronze: #B49A60;
-  --crimson: #823D42;
-  --line: rgba(216, 206, 183, .12);
-  --text-muted: #aaa394;
-  --text-faint: #777367;
+  --obsidian: #121116;
+  --night-stone: #1C1B23;
+  --astral-blue: #1E2A44;
+  --arcane-wine: #5A2233;
+  --hidden-green: #29443A;
+  --aged-gold: #B08D57;
+  --old-ivory: #DDD3BE;
+  --lunar-silver: #9FA8BA;
+  --ritual-amethyst: #6E4A8E;
+  --charcoal: var(--obsidian);
+  --stone: var(--night-stone);
+  --surface-raised: #22202a;
+  --ivory: var(--old-ivory);
+  --bronze: var(--aged-gold);
+  --crimson: var(--arcane-wine);
+  --line: rgba(221, 211, 190, .14);
+  --text-muted: #b1adba;
+  --text-faint: #85818f;
+  --color-magic: var(--ritual-amethyst);
   --font-display: 'Libre Baskerville', Georgia, serif;
   --font-body: 'DM Sans', 'Segoe UI', sans-serif;
   font-family: var(--font-body);
@@ -22,18 +33,17 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--charcoal); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 85% 5%, rgba(110,74,142,.11), transparent 36%), var(--charcoal); }
 button, a { font: inherit; }
-::selection { background: rgba(130, 61, 66, .65); color: var(--ivory); }
-:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+::selection { background: rgba(110, 74, 142, .65); color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--aged-gold); outline-offset: 3px; }
 
 /* F01-R1 profile ornaments and image treatments. */
 .profile-page .creator-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .55rem; border: 1px solid #c8aa58; color: #e7cf82; background: linear-gradient(135deg, rgba(141,106,35,.24), rgba(56,43,20,.4)); box-shadow: inset 0 0 14px rgba(232,194,87,.08), 0 0 12px rgba(180,154,96,.12); font: 600 .65rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
 .profile-page .creator-badge span { font-size: .95rem; }
 .profile-page .avatar::after { position: absolute; content: ''; width: 5px; height: 5px; border: 1px solid currentColor; transform: rotate(45deg); bottom: 4px; }
 .profile-page .avatar > i { position: absolute; width: 1px; height: 75%; background: linear-gradient(transparent, currentColor, transparent); opacity: .28; transform: rotate(45deg); }
-.profile-page .avatar[data-avatar^='zodiac-'] { border-radius: 10px 50% 10px 50%; color: #d5c18b; background: radial-gradient(circle, rgba(154,133,80,.25), #181712 72%); }
-.profile-page .avatar[data-avatar^='arcana-'] { border-radius: 48% 48% 38% 38%; color: #c99b94; border-color: rgba(168,103,99,.65); background: radial-gradient(ellipse at 50% 42%, rgba(130,61,66,.28), #191515 72%); }
+.profile-page .avatar[data-avatar^='zodiac-'], .profile-page .avatar[data-avatar^='arcana-'] { border-radius: 50%; color: var(--lunar-silver); background: var(--night-stone); }
 .profile-page .custom-avatar { object-fit: cover; border-radius: 50%; }
 .profile-page .custom-avatar::before, .profile-page .custom-avatar::after { display: none; }
 .profile-page .image-preview img { width: 92px; height: 92px; object-fit: cover; border: 1px solid rgba(180,154,96,.55); border-radius: 50%; }
