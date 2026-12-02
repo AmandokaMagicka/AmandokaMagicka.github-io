@@ -35,7 +35,7 @@ describe('App', () => {
       .toContain('Um grimório em construção');
   });
 
-  it('offers explicit guest access actions without a profile form in navigation', async () => {
+  it('offers guest access actions and profile navigation without embedding a form', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -43,8 +43,8 @@ describe('App', () => {
 
     const rendered = fixture.nativeElement as HTMLElement;
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
-    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar perfil');
-    expect(rendered.querySelector('.primary-nav a[routerLink="/perfil"]')).toBeNull();
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
+    expect(rendered.querySelector('.primary-nav a[routerLink="/perfil"]')).not.toBeNull();
     expect(rendered.querySelector('form')).toBeNull();
 
   });
@@ -60,7 +60,7 @@ describe('App', () => {
 
     const rendered = fixture.nativeElement as HTMLElement;
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
-    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar perfil');
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
     expect(rendered.querySelector('.user-menu')).toBeNull();
   });
 
@@ -79,7 +79,7 @@ describe('App', () => {
     expect(profiles.activeProfile).toBeNull();
     expect(profiles.profile).toEqual(saved);
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
-    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar perfil');
+    expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
     expect(rendered.querySelector('.user-menu')).toBeNull();
   });
 

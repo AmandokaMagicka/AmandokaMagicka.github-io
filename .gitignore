@@ -7,6 +7,15 @@
 /out-tsc/
 /coverage/
 /bazel-out/
+/test-results/
+/playwright-report/
+
+# Browser captures and temporary browser profiles are local-only.
+# Keep them out of Git even when automation writes them below the repository.
+/artifacts/
+**/user-data-dir/
+**/browser-profile/
+**/playwright/.cache/
 
 # Temporary files and logs
 /tmp/

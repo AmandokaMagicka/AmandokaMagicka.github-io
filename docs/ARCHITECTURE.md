@@ -67,6 +67,12 @@ F01-R4 keeps symbolic identity in the profile model but separates it from portra
 
 Major Arcana art is a static catalog of 22 PNG assets under `public/assets/mystic`, resolved by `ProfilePage.sampleArt()` from the stable avatar IDs. Accessible names and Roman card numbers are interface text; art remains separate from portrait selection and has no gameplay effect.
 
+## Emergency stabilization audit (2026-12-02)
+
+The 6,383 local pending entries (about 503 MB) came from temporary Edge profiles and captures under `artifacts/`. `.gitignore` now excludes that directory, `test-results/`, `playwright-report/`, and common automation profile/cache paths. The local files were preserved, and all 49 real assets in `public/` remain in the build. History contains 17 tracked PNG captures but no browser profiles, databases, cookies, or credentials.
+
+Validation: 300 tests across 25 files passed; `npm run build:pages` passed with the existing home CSS warning (7.97 kB / 4 kB); `git diff --check` passed with line-ending notices. The Pages workflow uses `/amandoka-magicka/` and copies `index.html` to `404.html`. The homepage and two primary assets returned 200. `/perfil` and `/dados` return HTTP 404 although the fallback serves the Angular shell and current bundle. Browser interaction review, console logs, and a complete network trace remain outstanding.
+
 ## F01-R5 — Complete visual redesign
 
 The 2026-12-02 visual pass introduces an original SVG moon sigil, a generated static cinematic citadel scene, a home experience that links only to currently available profile and dice features, and shared visual treatments across the application shell, profile, and dice views. The two-column mobile navigation preserves visibility without horizontal scrolling. It changes presentation only and preserves the existing profile, creator-protection, persistence, notification, achievement, time-tracking, audio, and dice systems.
