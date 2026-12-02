@@ -98,7 +98,15 @@ export function calculateSkillModifier(
     : skillProficient || isToolProficient ? proficiencyBonus
       : skillHalf || otherHalf ? Math.floor(proficiencyBonus / 2) : 0;
   const abilityModifier = calculateAbilityModifier(effectiveAbilityScore(scores[ability]));
-  const contributors = [...skillGrants, ...toolGrants, ...grants.filter((g) => g.kind === 'ability-check' && g.rank === 'half' && proficiencyModifier > 0)];
+  const contributors = skillExpertise
+    ? [...skillGrants.filter((g) => g.rank !== 'half'), ...toolGrants]
+    : skillProficient
+      ? [...skillGrants.filter((g) => g.rank !== 'half'), ...toolGrants]
+      : isToolProficient
+        ? toolGrants
+        : skillHalf
+          ? skillGrants.filter((g) => g.rank === 'half')
+          : otherHalf ? grants.filter((g) => g.kind === 'ability-check' && g.rank === 'half') : [];
   return {
     ability, skill, abilityModifier, proficiencyModifier, total: abilityModifier + proficiencyModifier,
     advantage: skillProficient && isToolProficient, ...(options.tool ? { tool: options.tool } : {}),
@@ -120,6 +128,20 @@ export function calculatePassivePerception(
 export function hasSavingThrowProficiency(grants: readonly ProficiencyGrant[], ability: AbilityName): boolean {
   validateGrants(grants);
   return grants.some((g) => g.kind === 'saving-throw' && g.target === ability);
+}
+/** Validates externally supplied proficiency state before another rule engine consumes it. */
+export function validateProficiencyGrants(grants: readonly ProficiencyGrant[]): void {
+  validateGrants(grants);
+}
+/** Returns feature-granted half proficiency for an ability check with no other PB application. */
+export function calculateAbilityCheckHalfProficiency(
+  proficiencyBonus: number,
+  grants: readonly ProficiencyGrant[],
+): { modifier: number; sourceIds: string[] } {
+  validateBonus(proficiencyBonus);
+  validateGrants(grants);
+  const halfGrants = grants.filter((grant) => grant.kind === 'ability-check' && grant.rank === 'half');
+  return { modifier: halfGrants.length > 0 ? Math.floor(proficiencyBonus / 2) : 0, sourceIds: halfGrants.map((grant) => grant.source.id) };
 }
 export function hasWeaponProficiency(grants: readonly ProficiencyGrant[], weapon: string): boolean {
   return hasNamedGrant(grants, 'weapon', weapon);

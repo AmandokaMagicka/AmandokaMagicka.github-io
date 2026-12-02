@@ -23,7 +23,8 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 - F03 — Motor de regras D&D 2024: em andamento, dividido nas subetapas F03-A a F03-H conforme aprovação do usuário.
 - F03-A — Atributos e modificadores: concluída; domínio geral de score 1–30, cálculo `floor((score - 10) / 2)`, limites específicos por contexto de geração, aumentos de antecedente e progressão, modificações separadas do valor base. Regressões cobertas pela suíte atual.
 - F03-B — Perícias, proficiência e especialização: concluída nesta autorização; motor TypeScript puro em `src/engine/rules/proficiencies.ts`, com perícias oficiais, PB de personagens/monstros, concessões rastreadas por fonte, ferramenta/perícia, treinamento de armadura e Percepção passiva.
-- Validação F03-A/F03-B: `npm.cmd test -- --watch=false` — 10 arquivos e 127 testes aprovados; `npm.cmd run build` — build de produção aprovado. Próxima etapa: F03-C, aguardar aprovação explícita.
+- F03-C — Testes de atributo e salvaguardas: concluída nesta autorização; `src/engine/rules/checks.ts` compõe F02/F03-A/F03-B para testes de atributo, perícia, ferramenta e salvaguardas, CD categórica/customizada, circunstâncias, vantagem/desvantagem e rerrolagem de Inspiração Heroica.
+- Validação F03-A/F03-B/F03-C: `npm.cmd test -- --watch=false` — 11 arquivos e 150 testes aprovados; `npm.cmd run build` — build de produção aprovado; `git diff --check` — aprovado. Próxima etapa: F03-D, aguardar aprovação explícita.
 
 - F00 — Fundação: concluída. 3 arquivos de teste, 8 testes aprovados; build de produção sem erros; servidor local respondeu HTTP 200 em `/` e `/sobre`.
 
