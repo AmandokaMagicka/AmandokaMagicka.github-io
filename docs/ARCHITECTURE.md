@@ -24,7 +24,8 @@ src/
 - Componentes standalone cuidam de apresentação e navegação.
 - Serviços em `core` não dependem de componentes.
 - `LocalStorageService` oferece `get`, `set` e `remove` com envelope de versão 1. Valores inválidos ou de outra versão são removidos e lidos como ausentes.
-- LocalProfileService mantém o perfil local no LocalStorage, preserva createdAt ao editar e valida nome/avatar fora da apresentação. Os avatares são opções pré-definidas, sem imagens persistidas.
+- LocalProfileService mantém e migra o perfil local no LocalStorage, preserva `createdAt` e a identidade migrada da Criadora ao editar. Nickname reservado e disponibilidade conhecida ficam em módulo independente. Fotos pessoais ficam no IndexedDB por `ProfileImageService`; o perfil guarda somente a referência e nunca os bytes.
+- `src/app/core/profile/profile-avatars.ts` define os cinco avatares antigos mais 12 signos e 22 arcanos maiores, organizados por grupo. `profile-image.service.ts` valida PNG/JPEG/WebP por MIME, assinatura e limite de 5 MB, e acessa o IndexedDB sem dependências externas.
 - `src/engine/dice` não importa Angular. Analisa e executa um grupo de dados com modificador inteiro, recebe uma fonte aleatória substituível e retorna faces lançadas, faces usadas, total e eventual face natural selecionada do d20.
 - Limites do motor: 100 dados por rolagem e modificador absoluto de 1.000.000. Vantagem/desvantagem aceita somente um `1d20`, lança duas faces e seleciona o maior/menor.
 - `DiceHistoryService` usa `LocalStorageService`, filtra entradas inválidas ao ler e conserva no máximo 100 resultados.
@@ -40,5 +41,7 @@ O motor de regras futuro deve permanecer independente do Angular e será definid
 F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md); seu motor reutiliza os cálculos de F03-A. F03-C está documentada em [Resolução de testes](CHECK_RESOLUTION.md) e compõe os motores F02/F03-A/F03-B sem dependência Angular. As subetapas seguintes permanecem fora do escopo até autorização.
 
 `src/engine/rules/checks.ts` registra resolução d20, modificadores com fontes, CD e margem; reutiliza `rollDiceExpression`, `calculateAbilityModifier`/`effectiveAbilityScore` e regras de proficiência existentes. Inspiração Heroica substitui um dado por chamada e não gerencia o recurso persistente.
+
+F01-R1 está documentada em [Perfil local e expansão](PROFILE.md), incluindo migração do perfil legado, fotos no IndexedDB e limites de segurança do título local.
 
 Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).

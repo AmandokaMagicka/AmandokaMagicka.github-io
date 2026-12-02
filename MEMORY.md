@@ -19,6 +19,8 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 ## Estado atual
 
 - F01 — Perfil local: concluída; criação, edição e exclusão confirmada; nome e avatar validados; data de criação preservada; dados restaurados pelo LocalStorageService. 5 arquivos de teste, 13 testes aprovados; build de produção sem erros.
+- F01-R1 — Expansão do perfil: concluída nesta autorização. Migra o registro legado sem perder nickname/avatar/data; somente o registro legado com `Amandoka` exato recebe `creatorIdentity`; perfil suporta avatar predefinido ou referência de imagem no LocalStorage com bytes em IndexedDB. Inclui 34 avatares novos (12 signos e 22 arcanos), política local de nicknames reservados e mensagens variáveis.
+- Validação F01-R1: `npm.cmd test -- --watch=false` — 15 arquivos e 186 testes aprovados; `npm.cmd run build` — build de produção sem avisos; `git diff --check` — aprovado. Exclusividade global e identidade efetiva aguardam autenticação/validação remota futura.
 - F02 — Motor de dados e rolagens: concluída; d4 a d100, expressões com modificador, vantagem/desvantagem de d20, faces/totais, histórico persistente e página `/dados`. 8 arquivos de teste, 41 testes aprovados; build de produção sem erros nem avisos.
 - F03 — Motor de regras D&D 2024: em andamento, dividido nas subetapas F03-A a F03-H conforme aprovação do usuário.
 - F03-A — Atributos e modificadores: concluída; domínio geral de score 1–30, cálculo `floor((score - 10) / 2)`, limites específicos por contexto de geração, aumentos de antecedente e progressão, modificações separadas do valor base. Regressões cobertas pela suíte atual.

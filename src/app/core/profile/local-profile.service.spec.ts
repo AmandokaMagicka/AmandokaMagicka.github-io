@@ -27,4 +27,35 @@ describe('LocalProfileService', () => {
     service.delete();
     expect(service.profile).toBeNull();
   });
+
+  it('migrates the existing canonical Amandoka profile without changing its data and protects its title on edits', () => {
+    const legacy = { username: 'Amandoka', avatar: 'moon', createdAt: '2025-04-03T12:00:00.000Z' };
+    storage.set('amandoka-magicka.local-profile', legacy);
+
+    const migrated = service.profile;
+    expect(migrated).toMatchObject({
+      ...legacy,
+      profileVersion: 2,
+      avatarSource: 'preset',
+      creatorIdentity: 'creator',
+    });
+    expect(storage.get('amandoka-magicka.local-profile')).toEqual(migrated);
+
+    const edited = service.save('Amandoka', 'zodiac-leo');
+    expect(edited.createdAt).toBe(legacy.createdAt);
+    expect(edited.creatorIdentity).toBe('creator');
+    expect(edited.avatar).toBe('zodiac-leo');
+  });
+
+  it('does not grant the creator identity to a new profile or a legacy nickname imitation', () => {
+    expect(() => service.save('Amandoka', 'moon')).toThrow('Perfil inválido.');
+
+    expect(service.save('Morgana', 'moon').creatorIdentity).toBeNull();
+    service.delete();
+
+    storage.set('amandoka-magicka.local-profile', {
+      username: 'Amandoka Silva', avatar: 'moon', createdAt: '2025-04-03T12:00:00.000Z',
+    });
+    expect(service.profile?.creatorIdentity).toBeNull();
+  });
 });

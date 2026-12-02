@@ -6,6 +6,7 @@ Estados possíveis: **planejada**, **em andamento**, **concluída**. Só marque 
 |---|---|---|
 | F00 | Fundação do projeto | Concluída — 8 testes aprovados, build de produção e smoke test HTTP local aprovados |
 | F01 | Perfil local | Concluída — 13 testes aprovados; build de produção aprovado |
+| F01-R1 | Expansão do perfil | Concluída — 186 testes aprovados; build de produção e `git diff --check` aprovados; migração, 39 avatares, fotos IndexedDB, identidade local da Criadora e política de nicknames |
 | F02 | Motor de dados e rolagens | Concluída — 41 testes aprovados; build de produção sem avisos |
 | F03 | Motor de regras D&D 2024 | Em andamento — dividida nas subetapas F03-A a F03-H |
 | F04 | Criação de personagens | Planejada |
