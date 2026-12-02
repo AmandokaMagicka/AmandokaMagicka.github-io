@@ -45,3 +45,5 @@ As descrições abaixo resumem o SRD 5.2.1 (glossário, pp. 179–190). Contrato
 ## Validação observada
 
 Suíte completa: 246 testes em 19 arquivos aprovados. Build de produção aprovado; persistem avisos de orçamento CSS nos componentes de perfil e dados preexistentes. `git diff --check` aprovado, com avisos de conversão LF/CRLF do Git no ambiente Windows.
+
+F03-F reutiliza `reduceExhaustionLevels` para reduzir um nível sem apagar níveis/fontes restantes; a aplicação reduzida segue a ordem determinística das fontes armazenadas.

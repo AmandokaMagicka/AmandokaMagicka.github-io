@@ -82,6 +82,29 @@ export function removeConditionImmunity(state: ConditionState, immunityId: strin
   return { ...cloneState(state), immunities: state.immunities.filter((entry) => entry.id !== immunityId).map(cloneImmunity) };
 }
 
+/** Removes the requested number of Exhaustion levels, starting with the most recently stored source. */
+export function reduceExhaustionLevels(state: ConditionState, levels: number): { state: ConditionState; reduced: number; sources: ConditionSource[] } {
+  validateConditionState(state);
+  if (!Number.isSafeInteger(levels) || levels < 1) throw new ConditionError('A redução de Exaustão deve ser um inteiro positivo.');
+  let remaining = Math.min(levels, state.applications.filter((item) => item.condition === 'exhaustion')
+    .reduce((sum, item) => sum + (item.exhaustionLevels ?? 0), 0));
+  const reduced = remaining;
+  const applications = state.applications.map(cloneApplication);
+  const sources: ConditionSource[] = [];
+  for (let index = applications.length - 1; index >= 0 && remaining > 0; index--) {
+    const item = applications[index];
+    if (item.condition !== 'exhaustion') continue;
+    const amount = Math.min(item.exhaustionLevels!, remaining);
+    item.exhaustionLevels! -= amount;
+    remaining -= amount;
+    sources.push(cloneSource(item.source));
+  }
+  return {
+    state: { ...cloneState(state), applications: applications.filter((item) => item.condition !== 'exhaustion' || item.exhaustionLevels! > 0) },
+    reduced, sources: uniqueSources(sources),
+  };
+}
+
 export function expireConditions(state: ConditionState, event: { kind: 'turn'; actorId: string; turn: number } | { kind: 'time'; now: number } | { kind: 'event'; eventId: string }): ConditionState {
   validateConditionState(state);
   const expired = (duration: ConditionDuration) => duration.kind === 'turn' ? event.kind === 'turn' && duration.actorId === event.actorId && event.turn >= duration.endsAtTurn

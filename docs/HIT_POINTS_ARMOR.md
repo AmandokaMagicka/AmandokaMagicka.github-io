@@ -8,7 +8,7 @@
 
 `HitPointTrack` mantém PV máximos, atuais, temporários, estado de morte instantânea, modificador de Constituição e contribuições por nível. A criação usa o máximo do dado de vida do primeiro nível mais Constituição, com mínimo de 1 PV. A progressão registra, por classe e nível, o valor fixo ou a face rolada; rolagens usam `rollDiceExpression` do F02 com fonte substituível. O valor fixo é `floor(dado / 2) + 1`, e cada nível contribui no mínimo 1 PV após Constituição.
 
-Os doze dados de vida das classes SRD são: Bárbaro d12; Guerreiro, Paladino e Patrulheiro d10; Bardo, Clérigo, Druida, Monge, Ladino e Bruxo d8; Feiticeiro e Mago d6. `HitDicePoolEntry` agrega classes que compartilham o mesmo dado e informa total, usados e disponíveis; os níveis por classe permanecem rastreáveis para multiclasse. O consumo de dados durante descansos está reservado à F03-F.
+Os doze dados de vida das classes SRD são: Bárbaro d12; Guerreiro, Paladino e Patrulheiro d10; Bardo, Clérigo, Druida, Monge, Ladino e Bruxo d8; Feiticeiro e Mago d6. `HitDicePoolEntry` agrega classes que compartilham o mesmo dado e informa total, usados e disponíveis; os níveis por classe permanecem rastreáveis para multiclasse. O consumo e a recuperação de dados durante descansos são realizados pelo motor F03-F, com auxiliares neste módulo para manter as alocações multiclasse.
 
 Ao mudar o modificador de Constituição, cada contribuição registrada é recalculada com o novo valor e o mínimo de 1 PV por nível. Aumentar o máximo não cura PV atuais; quando o máximo diminui, os PV atuais são limitados ao novo máximo. O resultado informa máximo anterior e variação.
 
@@ -38,3 +38,5 @@ Regras consultadas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium
 Não há interface, catálogo completo de itens, resistências, redução de dano, descansos, salvaguardas contra a morte ou outras condições. Morte por dano massivo é o único estado de morte resolvido aqui. O chamador deve fornecer perfis e modificadores válidos; `stackingKey` é a referência explícita para equivalência de efeitos ainda sem catálogo.
 
 Validação F03-D: 206 testes aprovados em 16 arquivos; build de produção sem avisos; `git diff --check` aprovado.
+
+F03-F acrescenta `spendHitDie` e `restoreAllHitDice` para consumo/restauração por alocação de classe, preservando a estrutura multiclasse do pool de F03-D.

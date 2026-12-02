@@ -161,6 +161,29 @@ export function getHitDicePool(track: HitPointTrack): HitDicePoolEntry[] {
   return createHitDicePool(track.hitDiceAllocations);
 }
 
+/** Spends one available Hit Die for the rest engine while preserving the existing class allocation. */
+export function spendHitDie(track: HitPointTrack, classId: SrdClassId): HitPointTrack {
+  validateHitPointTrack(track);
+  hitDieForClass(classId);
+  const allocation = track.hitDiceAllocations.find((entry) => entry.classId === classId);
+  if (!allocation || allocation.used >= allocation.levels) throw new HitPointArmorRuleError('Não há dado de vida disponível para esta classe.');
+  return {
+    ...track,
+    levels: track.levels.map((level) => ({ ...level })),
+    hitDiceAllocations: track.hitDiceAllocations.map((entry) => ({ ...entry, used: entry.classId === classId ? entry.used + 1 : entry.used })),
+  };
+}
+
+/** A Long Rest restores all expended Hit Dice, including across multiclass allocations. */
+export function restoreAllHitDice(track: HitPointTrack): HitPointTrack {
+  validateHitPointTrack(track);
+  return {
+    ...track,
+    levels: track.levels.map((level) => ({ ...level })),
+    hitDiceAllocations: track.hitDiceAllocations.map((entry) => ({ ...entry, used: 0 })),
+  };
+}
+
 export interface DamageApplication {
   track: HitPointTrack;
   damageReceived: number;

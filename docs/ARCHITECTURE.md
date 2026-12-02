@@ -42,7 +42,7 @@ O motor de regras futuro deve permanecer independente do Angular e será definid
 
 F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md); seu motor reutiliza os cálculos de F03-A. F03-C está documentada em [Resolução de testes](CHECK_RESOLUTION.md) e compõe os motores F02/F03-A/F03-B sem dependência Angular. As subetapas seguintes permanecem fora do escopo até autorização.
 
-F03-D está documentada em [Pontos de vida e classe de armadura](HIT_POINTS_ARMOR.md); seu motor reutiliza F02/F03-A/F03-B e mantém separado o consumo de dados de vida em descansos, reservado à F03-F.
+F03-D está documentada em [Pontos de vida e classe de armadura](HIT_POINTS_ARMOR.md); seu motor reutiliza F02/F03-A/F03-B; o consumo e a recuperação de dados de vida foram integrados na F03-F.
 
 `src/engine/rules/checks.ts` registra resolução d20, modificadores com fontes, CD e margem; reutiliza `rollDiceExpression`, `calculateAbilityModifier`/`effectiveAbilityScore` e regras de proficiência existentes. Inspiração Heroica substitui um dado por chamada e não gerencia o recurso persistente. Entradas inválidas de listas e índices de rerrolagem são rejeitados antes da rolagem.
 
@@ -57,3 +57,6 @@ F01-R2 centraliza a reserva de `Amandoka`, `Amandoka Magicka` e `Amandoka Mágic
 Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).
 
 F03-E adiciona `conditions.ts`, motor independente do Angular para as 15 condições 2024, múltiplas fontes, imunidades, durações, condições implicadas e contratos de efeito. `checks.ts` depende do motor de condições em uma direção e consome efeitos d20. Traduções pt-BR ficam isoladas em `condition-labels.pt.ts`; movimento, ataques, ações e dano são contratos pendentes. Detalhes, regras por condição, referências e validação estão em [Condições e estados](CONDITIONS.md).
+
+
+F03-F compõe `rests.ts` com os motores F02/F03-A/F03-D/F03-E. Restituições são determinísticas dado estado, relógio de jogo e fonte aleatória; `RestResult` registra snapshots, consumo, benefícios e fontes. Recursos recuperáveis declaram restauração parcial ou integral, sem catálogos de classe/magia. Detalhes em [Descansos e recuperação](RESTS.md).
