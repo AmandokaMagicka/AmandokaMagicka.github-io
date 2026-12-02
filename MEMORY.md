@@ -46,7 +46,7 @@ Node.js não estava disponível no PATH. Para validar a F00, foi baixada a distr
 
 ## Publicação
 
-- GitHub Pages: https://amandokamartins.github.io/amandoka-magicka/ (público; fonte em `main`).
+- GitHub Pages: https://amandokamagicka.github.io/ (público; domínio raiz do repositório `AmandokaMagicka.github.io`, fonte em `main`).
 - Workflow `.github/workflows/pages.yml`; primeiro deploy confirmado com sucesso na execução 46751214670. Cada push em `main` publica a versão compilada.
 
 ## Correção de UX — navegação do perfil mobile (2026-12-02)

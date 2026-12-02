@@ -34,9 +34,9 @@ npm run build
 
 ## Publicação no GitHub Pages
 
-O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) compila e publica o site a cada push em `main`; também pode ser iniciado manualmente pela aba **Actions**. O build aplica o caminho do repositório e gera `404.html` para manter as rotas Angular funcionando ao recarregar a página.
+O workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) compila e publica o site a cada push em `main`; também pode ser iniciado manualmente pela aba **Actions**. Como o repositório é o domínio raiz `AmandokaMagicka.github.io`, o build usa `/` como base e gera `404.html` para manter as rotas Angular funcionando ao recarregar a página.
 
-Endereço do site: <https://amandokamartins.github.io/amandoka-magicka/>.
+Endereço do site: <https://amandokamagicka.github.io/>.
 
 ## Dados públicos
 

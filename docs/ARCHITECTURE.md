@@ -37,7 +37,7 @@ src/
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
 - Rotas atuais: `/`, `/sobre`, `/legado`, `/perfil` e `/dados`; caminhos desconhecidos redirecionam para `/`. A apresentação pública `/legado` lê `LocalAccountService.signedIn` somente para escolher a chamada final e emite um evento de interface para abrir o modal de cadastro do shell; não inicializa tempo ou conquistas.
-- O workflow `.github/workflows/pages.yml` publica o build estático no GitHub Pages a cada push em `main`; o build de Pages usa `/amandoka-magicka/` como base e duplica o shell em `404.html` para fallback de rotas.
+- O workflow `.github/workflows/pages.yml` publica o build estático no domínio raiz `https://amandokamagicka.github.io/` a cada push em `main`; usa `/` como base e duplica o shell em `404.html` para fallback de rotas.
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
 

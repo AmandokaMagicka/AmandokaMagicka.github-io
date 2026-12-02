@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build for the repository path
+      - name: Build for the GitHub Pages root domain
         run: npm run build:pages
 
       - name: Add single-page application fallback
