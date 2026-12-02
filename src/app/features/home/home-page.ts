@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <section class="home-hero" aria-labelledby="home-title">
+      <img class="hero-background" src="assets/scenes/astral-citadel-hero.png" alt="" aria-hidden="true" />
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">✦</span> UM UNIVERSO DE RPG E MISTÉRIO</p>
         <h1 id="home-title">A sua jornada<br />começa <em>sob as estrelas.</em></h1>
