@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
-@import './app/features/dice/dice-page.css';
 @import './app/features/profile/profile-page.css';
+@import './app/app.css';
+@import './app/features/dice/dice-page.css';
 
 :root {
   color-scheme: dark;

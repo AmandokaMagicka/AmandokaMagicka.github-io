@@ -10,7 +10,6 @@ import { ProfileImageService } from './core/profile/profile-image.service';
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App implements OnInit, OnDestroy {
