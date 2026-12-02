@@ -28,13 +28,14 @@ describe('CatalogDataService', () => {
   afterEach(() => { http.verify(); TestBed.resetTestingModule(); });
 
   it('loads bundled local catalog files and validates their references and declared counts', async () => {
-    const promise = service.loadAll();
+    const promise = service.loadBundle();
     http.expectOne('http://localhost:3000/data/manifest.json').flush(manifest);
     await Promise.resolve();
     http.expectOne('http://localhost:3000/data/character/classes.json').flush({ formatVersion: 1, category: 'classes', records: [record('classes.wizard', 'classes')] });
     http.expectOne('http://localhost:3000/data/character/subclasses.json').flush({ formatVersion: 1, category: 'subclasses', records: [record('subclasses.evoker', 'subclasses', ['classes.wizard'])] });
     const catalogs = await promise;
-    expect(catalogs.get('subclasses')?.records[0].relationships).toEqual(['classes.wizard']);
+    expect(catalogs.catalogs.get('subclasses')?.records[0].relationships).toEqual(['classes.wizard']);
+    expect(catalogs.manifest.sourceVersion).toBe('SRD 5.2.1');
   });
 
   it('rejects unsupported manifest versions, count mismatches and missing references', async () => {

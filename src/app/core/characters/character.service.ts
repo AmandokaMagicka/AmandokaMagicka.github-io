@@ -1,0 +1,181 @@
+import { inject, Injectable, InjectionToken } from '@angular/core';
+import { CharacterCatalogIndex, CharacterRecord, CharacterStoreV1, CHARACTER_STORE_KEY, createCharacterDraft,
+  isCatalogSnapshotCompatible, validateCharacter } from '../../../engine/characters/character';
+import { migrateCharacterStore } from '../../../engine/characters/character-store';
+import { CatalogDataService } from '../services/catalog-data.service';
+import { LocalStorageService } from '../storage/local-storage.service';
+import { LocalAccountService } from '../profile/local-account.service';
+import { normalizeNickname } from '../profile/reserved-nickname';
+
+export const CHARACTER_ID_GENERATOR = new InjectionToken<() => string>('CHARACTER_ID_GENERATOR', { factory: () => () => crypto.randomUUID() });
+export const CHARACTER_CLOCK = new InjectionToken<() => string>('CHARACTER_CLOCK', { factory: () => () => new Date().toISOString() });
+
+export function characterStoreKeyForAccount(nickname: string, accountCreatedAt: string): string {
+  return `${CHARACTER_STORE_KEY}.${encodeURIComponent(normalizeNickname(nickname))}.${encodeURIComponent(accountCreatedAt)}`;
+}
+
+export class CharacterServiceError extends Error {
+  constructor(message: string, readonly code: 'not-found' | 'not-signed-in' | 'duplicate-id' | 'invalid-transition' | 'invalid-store') {
+    super(message);
+    this.name = 'CharacterServiceError';
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class CharacterService {
+  private readonly storage = inject(LocalStorageService);
+  private readonly catalogData = inject(CatalogDataService);
+  private readonly accounts = inject(LocalAccountService);
+  private readonly generateId = inject(CHARACTER_ID_GENERATOR);
+  private readonly now = inject(CHARACTER_CLOCK);
+  private catalogIndexPromise?: Promise<CharacterCatalogIndex>;
+
+  async createDraft(name: string): Promise<CharacterRecord> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    let id = '';
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const candidate = this.generateId();
+      if (typeof candidate === 'string' && candidate.trim() && !store.reservedIds.includes(candidate)) { id = candidate; break; }
+    }
+    if (!id) throw new CharacterServiceError('Não foi possível gerar um identificador único.', 'duplicate-id');
+    const draft = createCharacterDraft(id, name, this.now(), index.manifest);
+    store.reservedIds.push(id);
+    store.records.push(draft);
+    this.writeStore(store);
+    return clone(draft);
+  }
+
+  async save(character: CharacterRecord): Promise<CharacterRecord> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    const position = store.records.findIndex((record) => record.id === character?.id);
+    if (position < 0) throw new CharacterServiceError('Crie o personagem como rascunho antes de salvá-lo.', 'not-found');
+    const previous = store.records[position];
+    if (character.createdAt !== previous.createdAt || character.status !== previous.status) {
+      throw new CharacterServiceError('Identidade e estado só podem mudar pelos fluxos próprios do serviço.', 'invalid-transition');
+    }
+    const updated = validateCharacter({ ...clone(character), updatedAt: this.now() }, index, previous.status !== 'draft');
+    store.records[position] = updated;
+    this.writeStore(store);
+    return clone(updated);
+  }
+
+  async getById(id: string): Promise<CharacterRecord | null> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    const record = store.records.find((item) => item.id === id);
+    return record ? clone(validateCharacter(record, index)) : null;
+  }
+
+  async list(): Promise<CharacterRecord[]> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    return store.records.map((record) => clone(validateCharacter(record, index)));
+  }
+
+  async update(id: string, changes: Partial<Omit<CharacterRecord, 'id' | 'createdAt' | 'updatedAt'>>): Promise<CharacterRecord> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    const position = store.records.findIndex((record) => record.id === id);
+    if (position < 0) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
+    const previous = store.records[position];
+    if (!isPlainRecord(changes) || Object.hasOwn(changes, 'id') || Object.hasOwn(changes, 'createdAt')
+      || (changes.status !== undefined && changes.status !== previous.status)
+      || (previous.status === 'in-adventure' && changes.status !== undefined)) {
+      throw new CharacterServiceError('Transição inválida; criação e vínculo de campanha ainda não são editáveis nesta etapa.', 'invalid-transition');
+    }
+    const updated = validateCharacter({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index,
+      previous.status !== 'draft');
+    store.records[position] = updated;
+    this.writeStore(store);
+    return clone(updated);
+  }
+
+  async complete(id: string): Promise<CharacterRecord> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    const position = store.records.findIndex((record) => record.id === id);
+    if (position < 0) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
+    if (store.records[position].status !== 'draft') throw new CharacterServiceError('Somente rascunhos podem ser concluídos.', 'invalid-transition');
+    const completed = validateCharacter({ ...clone(store.records[position]), status: 'complete', updatedAt: this.now() }, index, true);
+    store.records[position] = completed;
+    this.writeStore(store);
+    return clone(completed);
+  }
+
+  async isCatalogCompatible(id: string): Promise<boolean> {
+    const index = await this.catalogIndex();
+    const record = await this.getFromStore(id, index);
+    return isCatalogSnapshotCompatible(record, index.manifest);
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    const remaining = store.records.filter((record) => record.id !== id);
+    if (remaining.length === store.records.length) return false;
+    store.records = remaining;
+    this.writeStore(store);
+    return true;
+  }
+
+  private async getFromStore(id: string, index: CharacterCatalogIndex): Promise<CharacterRecord> {
+    const record = (await this.readStore(index)).records.find((item) => item.id === id);
+    if (!record) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
+    return record;
+  }
+
+  private async catalogIndex(): Promise<CharacterCatalogIndex> {
+    this.catalogIndexPromise ??= this.catalogData.loadBundle();
+    return this.catalogIndexPromise;
+  }
+
+  private async readStore(index: CharacterCatalogIndex): Promise<CharacterStoreV1> {
+    const account = this.requireActiveAccount();
+    const key = characterStoreKeyForAccount(account.nickname, account.createdAt);
+    const value = this.storage.get<unknown>(key);
+    let store: CharacterStoreV1;
+    try {
+      store = migrateCharacterStore(value, index.manifest, this.now());
+      const ids = new Set<string>();
+      store.records = store.records.map((record) => {
+        const valid = validateCharacter(record, index);
+        if (ids.has(valid.id)) throw new Error(`Identificador duplicado: ${valid.id}`);
+        ids.add(valid.id);
+        return valid;
+      });
+      if (!Array.isArray(store.reservedIds) || store.reservedIds.some((id) => typeof id !== 'string' || !id.trim())
+        || new Set(store.reservedIds).size !== store.reservedIds.length
+        || store.records.some((record) => !store.reservedIds.includes(record.id))) throw new Error('Registro permanente de IDs inválido.');
+    } catch (error) {
+      throw new CharacterServiceError(`Não foi possível ler personagens; o conteúdo salvo foi preservado. ${error instanceof Error ? error.message : ''}`, 'invalid-store');
+    }
+    if (value !== null && !isCurrentStore(value)) this.storage.set(key, store);
+    return store;
+  }
+
+  private writeStore(store: CharacterStoreV1): void {
+    const account = this.requireActiveAccount();
+    this.storage.set(characterStoreKeyForAccount(account.nickname, account.createdAt), store);
+  }
+
+  private requireActiveAccount(): { nickname: string; createdAt: string } {
+    const account = this.accounts.account;
+    if (!this.accounts.signedIn || !account?.nickname || !account.createdAt) {
+      throw new CharacterServiceError('Entre em uma conta local para acessar seus personagens.', 'not-signed-in');
+    }
+    return { nickname: account.nickname, createdAt: account.createdAt };
+  }
+}
+
+function isCurrentStore(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    && 'formatVersion' in value && value.formatVersion === 1 && 'records' in value && Array.isArray(value.records)
+    && 'reservedIds' in value && Array.isArray(value.reservedIds);
+}
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+}
+function clone<T>(value: T): T { return structuredClone(value); }

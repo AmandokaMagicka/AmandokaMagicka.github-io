@@ -7,7 +7,7 @@ import { PublicDataService } from './public-data.service';
 export class CatalogDataService {
   private readonly publicData = inject(PublicDataService);
 
-  async loadAll(): Promise<ReadonlyMap<CatalogCategory, CatalogFile>> {
+  async loadBundle(): Promise<{ manifest: CatalogManifest; catalogs: ReadonlyMap<CatalogCategory, CatalogFile> }> {
     const manifest = validateCatalogManifest(await firstValueFrom(this.publicData.loadCatalogJson<unknown>('manifest.json')));
     const files = await Promise.all(CATALOG_CATEGORIES.flatMap((category) => {
       const entry = manifest.catalogs[category];
@@ -19,7 +19,11 @@ export class CatalogDataService {
       })];
     }));
     validateCatalogReferences(files);
-    return new Map(files.map((file) => [file.category, file]));
+    return { manifest, catalogs: new Map(files.map((file) => [file.category, file])) };
+  }
+
+  async loadAll(): Promise<ReadonlyMap<CatalogCategory, CatalogFile>> {
+    return (await this.loadBundle()).catalogs;
   }
 
   async load(category: CatalogCategory): Promise<CatalogFile> {

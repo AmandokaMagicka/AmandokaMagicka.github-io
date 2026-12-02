@@ -16,6 +16,8 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F02-R3 | Mesa arcana e resultados contextualizados | Em andamento — implementação inicial em `/dados`; validação por testes/build/capturas e aprovação visual pendentes |
 | F03 | Motor de regras D&D 2024 | Concluída — F03-A–H integradas; 305 testes em 26 arquivos, TypeScript, build e checagem de catálogos/referências aprovados; limites e pendências em `RULES_INTEGRATION.md` |
 | F04 | CriaÃ§Ã£o de personagens | Planejada |
+| F04 | Criação de personagens | Em andamento — F04-A concluída; próximas subetapas aguardam aprovação |
+| F04-A | Modelo e persistência de personagens | Concluída — agregado tipado, migração defensiva, referências SRD, conclusão validada, acesso por sessão; 328 testes, TypeScript e build aprovados em worktree limpo |
 | F05 | PersonalizaÃ§Ã£o visual de miniaturas | Planejada |
 | F06 | Ficha de personagem | Planejada |
 | F07 | InventÃ¡rio e equipamentos | Planejada |

@@ -92,3 +92,9 @@ LocalAccountService mantém múltiplas contas locais, nickname normalizado e ver
 O modal é parte do shell e alterna cadastro/login sem navegação. Após cadastro, a rota de perfil inicia apenas a personalização; nickname é herdado da conta, e foto/capa são opcionais. Signo validado continua obrigatório no salvamento final. Draft estruturado de opções fica em LocalStorage dentro do registro da conta; bytes de imagem ficam no IndexedDB via ProfileImageService. Logout remove somente a sessão ativa. Exclusão de conta remove a credencial e o perfil associado, preservando contas irmãs.
 
 Esta autenticação é uma camada de teste local, sujeita a alteração pelo próprio navegador e sem recuperação, e-mail, provedor social, verificação remota ou proteção de identidade global. Credenciais de publicação não entram no frontend. A URL PUBLIC_DATA_BASE_URL segue null; não há exportação/publicação de JSON de teste até aprovação de dados e destino externos.
+
+## F04-A — modelo e persistência de personagens
+
+`src/engine/characters` contém modelo, validação, derivação e migração puros, compostos pelos tipos dos motores F02/F03. `CharacterService` exige sessão ativa local e persiste uma coleção mult personagem por conta via `LocalStorageService`, com namespace pela conta e sua data de criação; IDs usados permanecem reservados mesmo após exclusão. `CatalogDataService.loadBundle()` fornece catálogo e manifesto para validar IDs e registrar compatibilidade do snapshot. Rascunhos só ficam jogáveis pela operação validada `complete`; campanhas não são vinculadas nesta etapa.
+
+Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md). F04-A não altera interface, perfil ou imagens. Seleções automáticas por classe/antecedente/talento, efeitos mecânicos, progressão de XP e integração de campanha permanecem pendentes.

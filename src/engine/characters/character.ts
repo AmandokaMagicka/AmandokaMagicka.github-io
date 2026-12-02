@@ -1,0 +1,317 @@
+import {
+  AbilityName, AbilityScoreSet, ABILITY_NAMES, calculateAbilityModifier, effectiveAbilityScore,
+} from '../rules/abilities';
+import {
+  ArmorClassRequest, ArmorClassResult, calculateArmorClass, recalculateHitPointsForConstitution,
+  HitPointTrack, getHitDicePool,
+} from '../rules/hit-points-armor';
+import { ConditionState, createConditionState, validateConditionState } from '../rules/conditions';
+import { characterProficiencyBonus, ProficiencyGrant, SkillName, validateProficiencyGrants } from '../rules/proficiencies';
+import { RecoverableResource, createRestState } from '../rules/rests';
+import { CatalogCategory, CatalogFile, CatalogManifest } from '../catalog/catalog-types';
+import { toEngineClassReference } from '../catalog/catalog-adapters';
+
+export const CHARACTER_FORMAT_VERSION = 1;
+export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
+
+export type CharacterStatus = 'draft' | 'complete' | 'in-adventure';
+export type CharacterCatalogCategory = Extract<CatalogCategory,
+  'species' | 'classes' | 'subclasses' | 'backgrounds' | 'feats' | 'languages' | 'equipment' | 'weapons' | 'armor' | 'shields' | 'tools' | 'spells'>;
+
+export interface CharacterCatalogReference {
+  id: string;
+  category: CharacterCatalogCategory;
+}
+
+export interface CharacterCatalogSnapshot {
+  formatVersion: number;
+  sourceVersion: string;
+}
+
+export interface ClassProgression {
+  classId: string;
+  levels: number;
+  subclassId?: string;
+}
+
+export interface CharacterInventoryItem {
+  item: CharacterCatalogReference;
+  quantity: number;
+  notes?: string;
+}
+
+export interface CharacterNarrative {
+  backstory: string;
+  personality: string;
+  ideals: string;
+  bonds: string;
+  flaws: string;
+  notes: string;
+}
+
+/** Setup inputs for the F03-D CA calculator. The resulting AC is never persisted. */
+export type CharacterArmorClassSetup = Omit<ArmorClassRequest, 'scores' | 'proficiencyGrants'>;
+
+/** A versioned local character record. Missing mechanical choices are valid only while status is draft. */
+export interface CharacterRecord {
+  id: string;
+  name: string;
+  status: CharacterStatus;
+  experience: number;
+  species?: CharacterCatalogReference;
+  classProgression: ClassProgression[];
+  background?: CharacterCatalogReference;
+  abilities?: AbilityScoreSet;
+  selectedSkills: SkillName[];
+  proficiencies: ProficiencyGrant[];
+  /** Expertise/specialization is derived from the existing proficiency grants. */
+  feats: CharacterCatalogReference[];
+  languages: CharacterCatalogReference[];
+  hitPoints?: HitPointTrack;
+  armorClassSetup?: CharacterArmorClassSetup;
+  movement?: { walk: number; climb?: number; fly?: number; swim?: number; burrow?: number };
+  conditions: ConditionState;
+  inventory: CharacterInventoryItem[];
+  equipment: Partial<Record<'armor' | 'shield' | 'mainHand' | 'offHand', CharacterCatalogReference>>;
+  spells: CharacterCatalogReference[];
+  resources: RecoverableResource[];
+  narrative: CharacterNarrative;
+  appearanceRef?: string;
+  campaignId?: string;
+  catalogSnapshot: CharacterCatalogSnapshot;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CharacterStoreV1 {
+  formatVersion: 1;
+  /** Retained after deletion to prevent an identifier from being reused. */
+  reservedIds: string[];
+  records: CharacterRecord[];
+}
+
+export interface CharacterCatalogIndex {
+  manifest: CatalogManifest;
+  catalogs: ReadonlyMap<CatalogCategory, CatalogFile>;
+}
+
+export class CharacterValidationError extends Error {
+  constructor(message: string, readonly code: 'invalid-record' | 'incomplete' | 'missing-reference' | 'incompatible-catalog') {
+    super(message);
+    this.name = 'CharacterValidationError';
+  }
+}
+
+export function createCharacterDraft(id: string, name: string, now: string, manifest: CatalogManifest): CharacterRecord {
+  if (!validId(id) || !validText(name) || !validDate(now)) throw invalid('Identificador, nome e datas do rascunho são obrigatórios.');
+  return {
+    id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [],
+    feats: [], languages: [], conditions: createConditionState(id), inventory: [], equipment: {}, spells: [], resources: [],
+    narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', notes: '' },
+    catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
+  };
+}
+
+export function getCharacterLevel(character: Pick<CharacterRecord, 'classProgression'>): number {
+  if (!Array.isArray(character.classProgression)) return 0;
+  return character.classProgression.reduce((total, item) => total + (Number.isInteger(item?.levels) ? item.levels : 0), 0);
+}
+
+export function getCharacterProficiencyBonus(character: Pick<CharacterRecord, 'classProgression'>): number | null {
+  const level = getCharacterLevel(character);
+  return level > 0 && level <= 20 ? characterProficiencyBonus(level) : null;
+}
+
+export function getCharacterHitDice(character: Pick<CharacterRecord, 'hitPoints'>) {
+  if (!character.hitPoints) return [];
+  return getHitDicePool(character.hitPoints);
+}
+
+export function getCharacterSpecializations(character: Pick<CharacterRecord, 'proficiencies'>): SkillName[] {
+  return [...new Set(character.proficiencies.flatMap((grant) => grant.kind === 'skill' && grant.rank === 'expertise' ? [grant.target] : []))];
+}
+
+export function getCharacterArmorClass(character: CharacterRecord): ArmorClassResult | null {
+  if (!character.abilities || !character.armorClassSetup) return null;
+  return calculateArmorClass({ ...character.armorClassSetup, scores: character.abilities, proficiencyGrants: character.proficiencies });
+}
+
+export function isCatalogSnapshotCompatible(character: Pick<CharacterRecord, 'catalogSnapshot'>, manifest: CatalogManifest): boolean {
+  return character.catalogSnapshot.formatVersion === manifest.formatVersion
+    && character.catalogSnapshot.sourceVersion === manifest.sourceVersion;
+}
+
+export function validateCharacter(value: unknown, index: CharacterCatalogIndex, requireComplete = false): CharacterRecord {
+  if (!isRecord(value) || !validId(value['id']) || !validText(value['name']) || !['draft', 'complete', 'in-adventure'].includes(value['status'] as string)
+      || !Number.isSafeInteger(value['experience']) || (value['experience'] as number) < 0
+      || !Array.isArray(value['classProgression']) || !Array.isArray(value['selectedSkills']) || !Array.isArray(value['proficiencies'])
+      || !Array.isArray(value['feats']) || !Array.isArray(value['languages']) || !Array.isArray(value['inventory'])
+      || !isRecord(value['equipment']) || !Array.isArray(value['spells']) || !Array.isArray(value['resources'])
+      || !isRecord(value['conditions']) || !isRecord(value['narrative']) || !isRecord(value['catalogSnapshot'])
+      || !Number.isInteger(value['catalogSnapshot']['formatVersion']) || !validText(value['catalogSnapshot']['sourceVersion'])
+      || !validDate(value['createdAt']) || !validDate(value['updatedAt']) || Date.parse(value['updatedAt'] as string) < Date.parse(value['createdAt'] as string)) {
+    throw invalid('Registro de personagem inválido.');
+  }
+
+  const character = value as unknown as CharacterRecord;
+  if (character.classProgression.some((entry) => !isRecord(entry) || !validText(entry['classId']) || !Number.isSafeInteger(entry['levels'])
+      || (entry['levels'] as number) < 1 || (entry['levels'] as number) > 20
+      || (entry['subclassId'] !== undefined && !validText(entry['subclassId'])))
+      || new Set(character.classProgression.map((entry) => entry.classId)).size !== character.classProgression.length) throw invalid('Progressão por classe inválida ou duplicada.');
+  if (!isStringList(character.selectedSkills) || !character.feats.every((ref) => validCatalogRef(ref) && ref.category === 'feats')
+    || !character.languages.every((ref) => validCatalogRef(ref) && ref.category === 'languages')
+    || !character.spells.every((ref) => validCatalogRef(ref) && ref.category === 'spells')
+    || character.species !== undefined && (!validCatalogRef(character.species) || character.species.category !== 'species')
+    || character.background !== undefined && (!validCatalogRef(character.background) || character.background.category !== 'backgrounds')
+    || new Set(character.selectedSkills).size !== character.selectedSkills.length) throw invalid('Escolhas de catálogo inválidas.');
+  if (character.status === 'in-adventure' && !validId(character.campaignId)) throw invalid('Personagem em aventura exige uma campanha vinculada.');
+  if (character.status !== 'in-adventure' && character.campaignId !== undefined) throw invalid('Campanha só pode ser vinculada ao estado em aventura.');
+  validateReferences(character, index);
+  validateCharacterState(character);
+  if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);
+  return character;
+}
+
+export function validatePlayableCharacter(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  if (!validText(character.name) || !Number.isSafeInteger(character.experience) || character.experience < 0
+    || !character.species || !character.background || !character.abilities || !character.hitPoints || !character.armorClassSetup
+    || !character.movement || getCharacterLevel(character) < 1 || getCharacterLevel(character) > 20) {
+    throw new CharacterValidationError('Rascunho incompleto: faltam origem, classe, atributos, PV, CA ou deslocamento.', 'incomplete');
+  }
+  const skillGrants = character.proficiencies.filter((grant) => grant.kind === 'skill' && grant.rank !== 'half');
+  const savingThrowGrants = character.proficiencies.filter((grant) => grant.kind === 'saving-throw');
+  const hasOriginFeat = character.feats.some((reference) => index.catalogs.get('feats')?.records
+    .some((feat) => feat.id === reference.id && feat.mechanics['type'] === 'Origin'));
+  if (new Set(skillGrants.map((grant) => grant.kind === 'skill' ? grant.target : '')).size < 2
+    || new Set(savingThrowGrants.map((grant) => grant.kind === 'saving-throw' ? grant.target : '')).size < 2
+    || !hasOriginFeat || character.languages.length < 3
+    || !character.languages.some((language) => language.id === 'languages.common') || character.inventory.length < 1) {
+    throw new CharacterValidationError('Rascunho incompleto: selecione perícias, salvaguardas, um talento, equipamento inicial e três idiomas (incluindo Comum).', 'incomplete');
+  }
+  if (character.classProgression.reduce((sum, item) => sum + item.levels, 0) !== character.hitPoints.levels.length) {
+    throw new CharacterValidationError('A progressão de classe e a trilha de PV divergem.', 'invalid-record');
+  }
+  for (const ability of ABILITY_NAMES) {
+    const state = character.abilities[ability];
+    effectiveAbilityScore(state);
+    if (state.base < 3 || state.base > 20) throw new CharacterValidationError('Valor base de atributo fora dos limites de criação do SRD.', 'incomplete');
+    calculateAbilityModifier(effectiveAbilityScore(state));
+  }
+  validateProficiencyGrants(character.proficiencies);
+  const totalByClass = new Map<string, number>();
+  for (const entry of character.classProgression) {
+    const record = index.catalogs.get('classes')?.records.find((item) => item.id === entry.classId);
+    if (!record) throw new CharacterValidationError(`Classe inexistente: ${entry.classId}.`, 'missing-reference');
+    const engineClassId = toEngineClassReference(record).id;
+    totalByClass.set(engineClassId, (totalByClass.get(engineClassId) ?? 0) + entry.levels);
+  }
+  const startingClass = index.catalogs.get('classes')?.records.find((record) => record.id === character.classProgression[0].classId);
+  const requiredSavingThrows = startingClass ? readClassSavingThrows(startingClass.mechanics['saving_throws']) : null;
+  const grantedSavingThrows = new Set(savingThrowGrants.flatMap((grant) => grant.kind === 'saving-throw' ? [grant.target] : []));
+  if (!requiredSavingThrows || requiredSavingThrows.length !== 2 || requiredSavingThrows.some((ability) => !grantedSavingThrows.has(ability))) {
+    throw new CharacterValidationError('As proficiências em salvaguardas da classe inicial precisam corresponder ao catálogo.', 'incomplete');
+  }
+  const hpByClass = new Map<string, number>();
+  for (const entry of character.hitPoints.hitDiceAllocations) hpByClass.set(entry.classId, entry.levels);
+  if (totalByClass.size !== hpByClass.size || [...totalByClass].some(([id, levels]) => hpByClass.get(id) !== levels)) {
+    throw new CharacterValidationError('Alocações de Dados de Vida não correspondem à progressão por classe.', 'invalid-record');
+  }
+  getCharacterArmorClass(character);
+  if (character.hitPoints.current < 1 || character.hitPoints.dead) throw new CharacterValidationError('Um personagem concluído precisa estar vivo e ter pelo menos 1 PV.', 'incomplete');
+  if (!character.movement || Object.entries(character.movement).some(([key, speed]) => key !== 'walk' && !['climb', 'fly', 'swim', 'burrow'].includes(key)
+    || !Number.isSafeInteger(speed) || (speed as number) < 0) || !Number.isSafeInteger(character.movement.walk) || character.movement.walk < 0) {
+    throw invalid('Deslocamento inválido.');
+  }
+}
+
+export function isCharacterPlayable(value: unknown, index: CharacterCatalogIndex): boolean {
+  if (!isRecord(value) || value['status'] === 'draft') return false;
+  try {
+    validateCharacter(value, index, true);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function validateCharacterState(character: CharacterRecord): void {
+  if (!validSkillList(character.selectedSkills) || character.proficiencies.some((grant) => !grant || typeof grant !== 'object')) throw invalid('Perícias ou proficiências inválidas.');
+  validateProficiencyGrants(character.proficiencies);
+  validateConditionState(character.conditions);
+  if (character.conditions.creatureId !== character.id) throw invalid('Condições devem pertencer ao identificador permanente do personagem.');
+  if (character.hitPoints) recalculateHitPointsForConstitution(character.hitPoints, character.hitPoints.constitutionModifier);
+  if (character.abilities) for (const ability of ABILITY_NAMES) effectiveAbilityScore(character.abilities[ability]);
+  if (character.movement !== undefined && (!isRecord(character.movement) || Object.entries(character.movement).some(([key, speed]) =>
+    !['walk', 'climb', 'fly', 'swim', 'burrow'].includes(key) || !Number.isSafeInteger(speed) || (speed as number) < 0))) throw invalid('Deslocamento inválido.');
+  for (const item of character.inventory) if (!isRecord(item) || !validCatalogRef(item['item']) || !Number.isSafeInteger(item['quantity']) || (item['quantity'] as number) < 0) throw invalid('Item de inventário inválido.');
+  const equipmentCategories = { armor: 'armor', shield: 'shields', mainHand: null, offHand: null } as const;
+  for (const [slot, ref] of Object.entries(character.equipment)) {
+    if (!Object.hasOwn(equipmentCategories, slot) || ref !== undefined && (!validCatalogRef(ref)
+      || equipmentCategories[slot as keyof typeof equipmentCategories] !== null && ref.category !== equipmentCategories[slot as keyof typeof equipmentCategories]
+      || equipmentCategories[slot as keyof typeof equipmentCategories] === null && !['weapons', 'equipment', 'tools'].includes(ref.category))) {
+      throw invalid('Equipamento referenciado inválido.');
+    }
+  }
+  for (const resource of character.resources) {
+    if (!validId(resource.id) || !validText(resource.name) || !Number.isSafeInteger(resource.current) || !Number.isSafeInteger(resource.maximum)
+      || resource.maximum < 0 || resource.current < 0 || resource.current > resource.maximum || !validId(resource.source?.id)
+      || !validText(resource.source?.name) || !validId(resource.recovery?.source?.id) || !validText(resource.recovery?.source?.name)
+      || ['shortRest', 'longRest'].some((key) => {
+        const amount = resource.recovery?.[key as 'shortRest' | 'longRest'];
+        return amount !== undefined && amount !== 'all' && (!Number.isSafeInteger(amount) || amount < 0 || amount > resource.maximum);
+      })) throw invalid('Recurso recuperável inválido.');
+  }
+  const narrative = character.narrative;
+  if (!['backstory', 'personality', 'ideals', 'bonds', 'flaws', 'notes'].every((field) => typeof narrative[field as keyof CharacterNarrative] === 'string')) throw invalid('Informações narrativas inválidas.');
+  if (character.appearanceRef !== undefined && (!validText(character.appearanceRef) || /^data:image\//i.test(character.appearanceRef))) throw invalid('Referência de aparência inválida.');
+}
+
+function validateReferences(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  const refs: CharacterCatalogReference[] = [
+    ...(character.species ? [character.species] : []), ...(character.background ? [character.background] : []),
+    ...character.classProgression.map((entry) => ({ id: entry.classId, category: 'classes' as const })),
+    ...character.classProgression.flatMap((entry) => entry.subclassId ? [{ id: entry.subclassId, category: 'subclasses' as const }] : []),
+    ...character.feats, ...character.languages, ...character.inventory.map((item) => item.item),
+    ...Object.values(character.equipment).filter((ref): ref is CharacterCatalogReference => ref !== undefined), ...character.spells,
+  ];
+  for (const ref of refs) {
+    if (!validCatalogRef(ref)) throw invalid('Referência de catálogo inválida.');
+    const catalog = index.catalogs.get(ref.category);
+    if (!catalog?.records.some((record) => record.id === ref.id)) {
+      throw new CharacterValidationError(`Referência inexistente no catálogo atual: ${ref.id}.`, 'missing-reference');
+    }
+  }
+  for (const entry of character.classProgression) if (entry.subclassId) {
+    const subclass = index.catalogs.get('subclasses')?.records.find((record) => record.id === entry.subclassId);
+    if (!subclass?.relationships.includes(entry.classId)) throw invalid(`Subclasse ${entry.subclassId} não corresponde à classe ${entry.classId}.`);
+  }
+}
+
+function validCatalogRef(value: unknown): value is CharacterCatalogReference {
+  return isRecord(value) && validText(value['id']) && ['species', 'classes', 'subclasses', 'backgrounds', 'feats', 'languages', 'equipment', 'weapons', 'armor', 'shields', 'tools', 'spells'].includes(value['category'] as string);
+}
+function readClassSavingThrows(value: unknown): AbilityName[] | null {
+  if (!Array.isArray(value)) return null;
+  const abilities: AbilityName[] = [];
+  const names: Record<string, AbilityName> = {
+    strength: 'strength', dexterity: 'dexterity', constitution: 'constitution',
+    intelligence: 'intelligence', wisdom: 'wisdom', charisma: 'charisma',
+  };
+  for (const entry of value) {
+    if (!isRecord(entry) || typeof entry['name'] !== 'string') return null;
+    const ability = names[entry['name'].toLowerCase()];
+    if (!ability) return null;
+    abilities.push(ability);
+  }
+  return abilities;
+}
+function validSkillList(value: unknown): value is SkillName[] {
+  return Array.isArray(value) && value.every((skill) => typeof skill === 'string'
+    && ['acrobatics', 'animalHandling', 'arcana', 'athletics', 'deception', 'history', 'insight', 'intimidation', 'investigation', 'medicine', 'nature', 'perception', 'performance', 'persuasion', 'religion', 'sleightOfHand', 'stealth', 'survival'].includes(skill));
+}
+function isStringList(value: unknown): value is string[] { return Array.isArray(value) && value.every((item) => typeof item === 'string'); }
+function isRecord(value: unknown): value is Record<string, any> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
+function validText(value: unknown): value is string { return typeof value === 'string' && value.trim().length > 0; }
+function validId(value: unknown): value is string { return validText(value); }
+function validDate(value: unknown): value is string { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value) && !Number.isNaN(Date.parse(value)); }
+function invalid(message: string): CharacterValidationError { return new CharacterValidationError(message, 'invalid-record'); }
