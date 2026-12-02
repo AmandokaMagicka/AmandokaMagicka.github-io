@@ -96,9 +96,8 @@ export class ArcaneDiceTableComponent implements OnDestroy {
       restitution: 0,
       linearDamping: 0.85,
       angularDamping: 0.85,
-      startingHeight: 4,
-      throwForce: 0.5,
-      spinForce: 1.5,
+      throwForce: 2,
+      spinForce: 2,
     });
   }
 
