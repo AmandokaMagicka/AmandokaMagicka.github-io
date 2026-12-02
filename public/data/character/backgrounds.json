@@ -1,0 +1,289 @@
+{
+    "formatVersion":  1,
+    "category":  "backgrounds",
+    "records":  [
+                    {
+                        "id":  "backgrounds.acolyte",
+                        "name":  "Acolyte",
+                        "category":  "backgrounds",
+                        "mechanics":  {
+                                          "benefits":  [
+                                                           {
+                                                               "name":  "Ability Scores",
+                                                               "desc":  "Intelligence, Wisdom, Charisma",
+                                                               "type":  "ability_score",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Equipment",
+                                                               "desc":  "*Choose A or B:* (A) Calligrapher\u0027s Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP",
+                                                               "type":  "equipment",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Feat",
+                                                               "desc":  "Magic Initiate (Cleric)",
+                                                               "type":  "feat",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+                                                                                                  {
+                                                                                                      "anchor":  "Magic Initiate",
+                                                                                                      "url":  "https://api.open5e.com/v2/feats/srd-2024_magic-initiate/"
+                                                                                                  }
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Skill Proficiencies",
+                                                               "desc":  "Insight and Religion",
+                                                               "type":  "skill_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Tool Proficiency",
+                                                               "desc":  "Calligrapher\u0027s Supplies",
+                                                               "type":  "tool_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           }
+                                                       ],
+                                          "desc":  ""
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83",
+                                       "section":  "Character Backgrounds",
+                                       "page":  83
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "backgrounds.criminal",
+                        "name":  "Criminal",
+                        "category":  "backgrounds",
+                        "mechanics":  {
+                                          "benefits":  [
+                                                           {
+                                                               "name":  "Ability Scores",
+                                                               "desc":  "Dexterity, Constitution, Intelligence",
+                                                               "type":  "ability_score",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Equipment",
+                                                               "desc":  "*Choose A or B:* (A) 2 Daggers, Thieves\u0027 Tools, Crowbar, 2 Pouches, Traveler\u0027s Clothes, 16 GP; or (B) 50 GP",
+                                                               "type":  "equipment",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Feat",
+                                                               "desc":  "Alert",
+                                                               "type":  "feat",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Skill Proficiencies",
+                                                               "desc":  "Sleight of Hand and Stealth",
+                                                               "type":  "skill_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Tool Proficiency",
+                                                               "desc":  "Thieves\u0027 Tools",
+                                                               "type":  "tool_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           }
+                                                       ],
+                                          "desc":  ""
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83",
+                                       "section":  "Character Backgrounds",
+                                       "page":  83
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "backgrounds.sage",
+                        "name":  "Sage",
+                        "category":  "backgrounds",
+                        "mechanics":  {
+                                          "benefits":  [
+                                                           {
+                                                               "name":  "Ability Scores",
+                                                               "desc":  "Constitution, Intelligence, Wisdom",
+                                                               "type":  "ability_score",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Equipment",
+                                                               "desc":  "*Choose A or B:* (A) Quarterstaff, Calligrapher\u0027s Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP",
+                                                               "type":  "equipment",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Feat",
+                                                               "desc":  "Magic Initiate (Wizard)",
+                                                               "type":  "feat",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Skill Proficiencies",
+                                                               "desc":  "Arcana and History",
+                                                               "type":  "skill_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Tool Proficiency",
+                                                               "desc":  "Calligrapher\u0027s Supplies",
+                                                               "type":  "tool_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           }
+                                                       ],
+                                          "desc":  ""
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83",
+                                       "section":  "Character Backgrounds",
+                                       "page":  83
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "backgrounds.soldier",
+                        "name":  "Soldier",
+                        "category":  "backgrounds",
+                        "mechanics":  {
+                                          "benefits":  [
+                                                           {
+                                                               "name":  "Ability Scores",
+                                                               "desc":  "Strength, Dexterity, Constitution",
+                                                               "type":  "ability_score",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Equipment",
+                                                               "desc":  "*Choose A or B:* (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer\u0027s Kit, Quiver, Traveler\u0027s Clothes, 14 GP; or (B) 50 GP",
+                                                               "type":  "equipment",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Feat",
+                                                               "desc":  "Savage Attacker",
+                                                               "type":  "feat",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Skill Proficiencies",
+                                                               "desc":  "Athletics and Intimidation",
+                                                               "type":  "skill_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           },
+                                                           {
+                                                               "name":  "Tool Proficiency",
+                                                               "desc":  "Choose one kind of Gaming Set",
+                                                               "type":  "tool_proficiency",
+                                                               "crossreferences":  {
+                                                                                       "to":  [
+
+                                                                                              ]
+                                                                                   }
+                                                           }
+                                                       ],
+                                          "desc":  ""
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=83",
+                                       "section":  "Character Backgrounds",
+                                       "page":  83
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

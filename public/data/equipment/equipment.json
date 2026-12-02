@@ -1,0 +1,3075 @@
+{
+    "formatVersion":  1,
+    "category":  "equipment",
+    "records":  [
+                    {
+                        "id":  "equipment.arrows-20",
+                        "name":  "Arrows (20)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ammunition for weapons that use arrows. Comes in a pack of 20. Typically stored in a quiver.",
+                                          "category":  {
+                                                           "name":  "Ammunition",
+                                                           "key":  "ammunition"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.backpack",
+                        "name":  "Backpack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.ball-bearings",
+                        "name":  "Ball Bearings",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.barrel",
+                        "name":  "Barrel",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "70.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.basket",
+                        "name":  "Basket",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Basket holds up to 40 pounds within 2 cubic feet.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.40"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bedroll",
+                        "name":  "Bedroll",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see \"Gameplay Toolbox\").",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "7.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bell",
+                        "name":  "Bell",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.blanket",
+                        "name":  "Blanket",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see \"Gameplay Toolbox\").",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.block-and-tackle",
+                        "name":  "Block and Tackle",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Block and Tackle allows you to hoist up to four times the weight you can normally lift.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bolts-20",
+                        "name":  "Bolts (20)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ammunition for weapons that use bolts. Comes in a pack of 20. Typically stored in a case.",
+                                          "category":  {
+                                                           "name":  "Ammunition",
+                                                           "key":  "ammunition"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.500",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.book",
+                        "name":  "Book",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bottle-glass",
+                        "name":  "Bottle, Glass",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Glass Bottle holds up to 1 0.5 pints.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bucket",
+                        "name":  "Bucket",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Bucket holds up to half a cubic foot of contents.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.05"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bullets-firearm-10",
+                        "name":  "Bullets, Firearm (10)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ammunition for weapons that use bullets, firearm. Comes in a pack of 10. Typically stored in a pouch.",
+                                          "category":  {
+                                                           "name":  "Ammunition",
+                                                           "key":  "ammunition"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "3.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.bullets-sling-20",
+                        "name":  "Bullets, Sling (20)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ammunition for weapons that use bullets, sling. Comes in a pack of 20. Typically stored in a pouch.",
+                                          "category":  {
+                                                           "name":  "Ammunition",
+                                                           "key":  "ammunition"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.500",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.04"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.burglars-pack",
+                        "name":  "Burglar\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Burglar\u0027s Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "42.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "16.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.caltrops",
+                        "name":  "Caltrops",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.camel",
+                        "name":  "Camel",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A desert-dwelling mount capable of carrying heavy loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.candle",
+                        "name":  "Candle",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.01"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.carriage",
+                        "name":  "Carriage",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A four-wheeled vehicle pulled by horses, designed for passenger transport.",
+                                          "category":  {
+                                                           "name":  "Land Vehicle",
+                                                           "key":  "land-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "600.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "100.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.cart",
+                        "name":  "Cart",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A two-wheeled vehicle pulled by a single horse, designed for cargo transport.",
+                                          "category":  {
+                                                           "name":  "Land Vehicle",
+                                                           "key":  "land-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "200.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "15.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.case-crossbow-bolt",
+                        "name":  "Case, Crossbow Bolt",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Crossbow Bolt Case holds up to 20 Bolts.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.chain",
+                        "name":  "Chain",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature\u0027s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "10.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.chariot",
+                        "name":  "Chariot",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A two-wheeled vehicle pulled by horses, designed for speed and combat.",
+                                          "category":  {
+                                                           "name":  "Land Vehicle",
+                                                           "key":  "land-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "100.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "250.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.chest",
+                        "name":  "Chest",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Chest holds up to 12 cubic feet of contents.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "25.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.clothes-fine",
+                        "name":  "Clothes, Fine",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "6.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "15.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.clothes-travelers",
+                        "name":  "Clothes, Traveler\u0027s",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Traveler\u0027s Clothes are resilient garments designed for travel in various environments.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.component-pouch",
+                        "name":  "Component Pouch",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.costume",
+                        "name":  "Costume",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.crowbar",
+                        "name":  "Crowbar",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Using a Crowbar gives you Advantage on Strength checks where the Crowbar\u0027s leverage can be applied.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.diplomats-pack",
+                        "name":  "Diplomat\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Diplomat\u0027s Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "39.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "39.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.druidic-focus-sprig-of-mistletoe",
+                        "name":  "Druidic Focus, Sprig of Mistletoe",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.",
+                                          "category":  {
+                                                           "name":  "Spellcasting Focus",
+                                                           "key":  "spellcasting-focus"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.druidic-focus-wooden-staff",
+                        "name":  "Druidic Focus, Wooden Staff",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus. This staff can also be used as a Quarterstaff.",
+                                          "category":  {
+                                                           "name":  "Spellcasting Focus",
+                                                           "key":  "spellcasting-focus"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.druidic-focus-yew-wand",
+                        "name":  "Druidic Focus, Yew Wand",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.",
+                                          "category":  {
+                                                           "name":  "Spellcasting Focus",
+                                                           "key":  "spellcasting-focus"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.dungeoneers-pack",
+                        "name":  "Dungeoneer\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Dungeoneer\u0027s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "55.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "12.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.elephant",
+                        "name":  "Elephant",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A massive mount capable of carrying extremely heavy loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "200.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.entertainers-pack",
+                        "name":  "Entertainer\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "An Entertainer\u0027s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "58.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "40.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.explorers-pack",
+                        "name":  "Explorer\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "An Explorer\u0027s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "55.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.feed-per-day",
+                        "name":  "Feed (per day)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Daily feed for a mount.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "10.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.05"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.flask",
+                        "name":  "Flask",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Flask holds up to 1 pint.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.02"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.galley",
+                        "name":  "Galley",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A large warship propelled by oars and sails.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.grappling-hook",
+                        "name":  "Grappling Hook",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.holy-symbol-amulet",
+                        "name":  "Holy Symbol, Amulet)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Holy Symbol Amulet is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It can be worn around the neck or held in hand.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.holy-symbol-emblem",
+                        "name":  "Holy Symbol, Emblem)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Holy Symbol Emblem is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It must be borne on fabric (such as a tabard or banner) or a Shield.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.holy-symbol-reliquary",
+                        "name":  "Holy Symbol, Reliquary",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Holy Symbol Reliquary is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It must be held in hand.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.horse-draft",
+                        "name":  "Horse (Draft)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A strong horse bred for pulling heavy loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.horse-riding",
+                        "name":  "Horse (Riding)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A horse trained for riding and carrying moderate loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "75.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.hunting-trap",
+                        "name":  "Hunting Trap",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "25.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.ink",
+                        "name":  "Ink",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.ink-pen",
+                        "name":  "Ink Pen",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Using Ink, an Ink Pen is used to write or draw.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.02"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.jug",
+                        "name":  "Jug",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Jug holds up to 1 gallon.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.02"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.keelboat",
+                        "name":  "Keelboat",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A small riverboat with a keel.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "3000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.ladder",
+                        "name":  "Ladder",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Ladder is 10 feet tall. You must climb to move up or down it.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "25.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.10"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.lamp",
+                        "name":  "Lamp",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Lamp burns Oil as fuel to cast Bright Light in a 15 foot radius and Dim Light for an additional 30 feet.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.lantern-bullseye",
+                        "name":  "Lantern, Bullseye",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.lantern-hooded",
+                        "name":  "Lantern, Hooded",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.lock",
+                        "name":  "Lock",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Lock comes with a key. Without the key, a creature can use Thieves\u0027 Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.longship",
+                        "name":  "Longship",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A swift ship designed for raiding and exploration.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.magnifying-glass",
+                        "name":  "Magnifying Glass",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "100.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.manacles",
+                        "name":  "Manacles",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action. Each set of Manacles comes with a key. Without the key, a creature can use Thieves\u0027 Tools to pick the Manacles\u0027 lock with a successful DC 15 Dexterity (Sleight of Hand) check.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "6.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.map",
+                        "name":  "Map",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.mastiff",
+                        "name":  "Mastiff",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A large dog trained for combat and carrying small loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.mirror",
+                        "name":  "Mirror",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.500",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.mule",
+                        "name":  "Mule",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A sturdy mount known for its reliability and carrying capacity.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "8.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.needles-50",
+                        "name":  "Needles (50)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Ammunition for weapons that use needles. Comes in a pack of 50. Typically stored in a pouch.",
+                                          "category":  {
+                                                           "name":  "Ammunition",
+                                                           "key":  "ammunition"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.paper",
+                        "name":  "Paper",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "One sheet of Paper can hold about 250 handwritten words.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.20"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.parchment",
+                        "name":  "Parchment",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "One sheet of Parchment can hold about 250 handwritten words.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.10"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.perfume",
+                        "name":  "Perfume",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.poison-basic",
+                        "name":  "Poison, Basic",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "100.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.pole",
+                        "name":  "Pole",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "7.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.05"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.pony",
+                        "name":  "Pony",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A small horse suitable for smaller riders and lighter loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.pot-iron",
+                        "name":  "Pot, Iron",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "An Iron Pot holds up to 1 gallon.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "10.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.pouch",
+                        "name":  "Pouch",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Pouch holds up to 6 pounds within one-fifth of a cubic foot.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.priests-pack",
+                        "name":  "Priest\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Priest\u0027s Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "29.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "33.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.quiver",
+                        "name":  "Quiver",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Quiver holds up to 20 Arrows.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.ram-portable",
+                        "name":  "Ram, Portable",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "35.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "4.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.rations",
+                        "name":  "Rations",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.robe",
+                        "name":  "Robe",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "4.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.rope",
+                        "name":  "Rope",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check. You can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature\u0027s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.rowboat",
+                        "name":  "Rowboat",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A small boat propelled by oars.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "100.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.sack",
+                        "name":  "Sack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Sack holds up to 30 pounds within 1 cubic foot.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.500",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.01"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.saddle-exotic",
+                        "name":  "Saddle (Exotic)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A saddle designed for unusual mounts, such as aquatic or flying creatures.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "40.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "60.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.saddle-military",
+                        "name":  "Saddle (Military)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A saddle designed for combat, providing advantage on checks to remain mounted.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "30.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "20.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.saddle-riding",
+                        "name":  "Saddle (Riding)",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A standard saddle for riding mounts.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "25.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.sailing-ship",
+                        "name":  "Sailing Ship",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A large ship propelled by sails.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.scholars-pack",
+                        "name":  "Scholar\u0027s Pack",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Scholar\u0027s Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox.",
+                                          "category":  {
+                                                           "name":  "Equipment Pack",
+                                                           "key":  "equipment-pack"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "22.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "40.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.shovel",
+                        "name":  "Shovel",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.signal-whistle",
+                        "name":  "Signal Whistle",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.05"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.sled",
+                        "name":  "Sled",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A vehicle designed for travel over snow and ice.",
+                                          "category":  {
+                                                           "name":  "Land Vehicle",
+                                                           "key":  "land-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "300.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "20.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.spikes-iron",
+                        "name":  "Spikes, Iron",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.spyglass",
+                        "name":  "Spyglass",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "Objects viewed through a Spyglass are magnified to twice their size.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.string",
+                        "name":  "String",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "String is 10 feet long. You can tie a knot in it as a Utilize action.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.10"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.tent",
+                        "name":  "Tent",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Tent sleeps up to two Small or Medium creatures.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "20.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.tinderbox",
+                        "name":  "Tinderbox",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torchâor anything else with exposed fuelâtakes a Bonus Action. Lighting any other fire takes 1 minute.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.vial",
+                        "name":  "Vial",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Vial holds up to 4 ounces.",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.wagon",
+                        "name":  "Wagon",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A four-wheeled vehicle pulled by horses, designed for heavy cargo transport.",
+                                          "category":  {
+                                                           "name":  "Land Vehicle",
+                                                           "key":  "land-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "400.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "35.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.warhorse",
+                        "name":  "Warhorse",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A horse trained for combat and carrying heavy loads.",
+                                          "category":  {
+                                                           "name":  "Mount",
+                                                           "key":  "mount"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "400.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.warship",
+                        "name":  "Warship",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A heavily armed ship designed for naval combat.",
+                                          "category":  {
+                                                           "name":  "Waterborne Vehicle",
+                                                           "key":  "waterborne-vehicle"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25000.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "equipment.waterskin",
+                        "name":  "Waterskin",
+                        "category":  "equipment",
+                        "mechanics":  {
+                                          "desc":  "A Waterskin holds up to 4 pints. If you don\u0027t drink sufficient water, you risk dehydration (see \"Rules Glossary\").",
+                                          "category":  {
+                                                           "name":  "Adventuring Gear",
+                                                           "key":  "adventuring-gear"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.20"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=94",
+                                       "section":  "Adventuring Gear",
+                                       "page":  94
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

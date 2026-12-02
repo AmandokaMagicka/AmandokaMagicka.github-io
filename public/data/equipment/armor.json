@@ -1,0 +1,294 @@
+{
+    "formatVersion":  1,
+    "category":  "armor",
+    "records":  [
+                    {
+                        "id":  "armor.breastplate",
+                        "name":  "Breastplate",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "14 + Dex modifier (max 2)",
+                                          "category":  "medium",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  14,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  2
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.chain-mail",
+                        "name":  "Chain Mail",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "16",
+                                          "category":  "heavy",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  13,
+                                          "ac_base":  16,
+                                          "ac_add_dexmod":  false,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.chain-shirt",
+                        "name":  "Chain Shirt",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "13 + Dex modifier (max 2)",
+                                          "category":  "medium",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  13,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  2
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.half-plate-armor",
+                        "name":  "Half Plate Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "15 + Dex modifier (max 2)",
+                                          "category":  "medium",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  null,
+                                          "ac_base":  15,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  2
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.hide-armor",
+                        "name":  "Hide Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "12 + Dex modifier (max 2)",
+                                          "category":  "medium",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  12,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  2
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.leather-armor",
+                        "name":  "Leather Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "11 + Dex modifier",
+                                          "category":  "light",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  11,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.padded-armor",
+                        "name":  "Padded Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "11 + Dex modifier",
+                                          "category":  "light",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  null,
+                                          "ac_base":  11,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.plate-armor",
+                        "name":  "Plate Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "18",
+                                          "category":  "heavy",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  15,
+                                          "ac_base":  18,
+                                          "ac_add_dexmod":  false,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.ring-mail",
+                        "name":  "Ring Mail",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "14",
+                                          "category":  "heavy",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  null,
+                                          "ac_base":  14,
+                                          "ac_add_dexmod":  false,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.scale-mail",
+                        "name":  "Scale Mail",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "14 + Dex modifier (max 2)",
+                                          "category":  "medium",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  null,
+                                          "ac_base":  14,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  2
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.splint-armor",
+                        "name":  "Splint Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "17",
+                                          "category":  "heavy",
+                                          "grants_stealth_disadvantage":  true,
+                                          "strength_score_required":  15,
+                                          "ac_base":  17,
+                                          "ac_add_dexmod":  false,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "armor.studded-leather-armor",
+                        "name":  "Studded Leather Armor",
+                        "category":  "armor",
+                        "mechanics":  {
+                                          "ac_display":  "12 + Dex modifier",
+                                          "category":  "light",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  12,
+                                          "ac_add_dexmod":  true,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

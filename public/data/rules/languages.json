@@ -1,0 +1,367 @@
+{
+    "formatVersion":  1,
+    "category":  "languages",
+    "records":  [
+                    {
+                        "id":  "languages.abyssal",
+                        "name":  "Abyssal",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.celestial",
+                        "name":  "Celestial",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.common",
+                        "name":  "Common",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.common-sign-language",
+                        "name":  "Common Sign Language",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.deep-speech",
+                        "name":  "Deep Speech",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.draconic",
+                        "name":  "Draconic",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.druidic",
+                        "name":  "Druidic",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.dwarvish",
+                        "name":  "Dwarvish",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.elvish",
+                        "name":  "Elvish",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.giant",
+                        "name":  "Giant",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.gnomish",
+                        "name":  "Gnomish",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.goblin",
+                        "name":  "Goblin",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.halfling",
+                        "name":  "Halfling",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.infernal",
+                        "name":  "Infernal",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.orc",
+                        "name":  "Orc",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.primordial",
+                        "name":  "Primordial",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  "Includes Aquan, Auran, Ignan, and Terran dialects."
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.sylvan",
+                        "name":  "Sylvan",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.thieves-cant",
+                        "name":  "Thieves\u0027 Cant",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "languages.undercommon",
+                        "name":  "Undercommon",
+                        "category":  "languages",
+                        "mechanics":  {
+                                          "category":  "language",
+                                          "notes":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=19",
+                                       "section":  "Languages",
+                                       "page":  19
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

@@ -1,0 +1,41 @@
+{
+  "locale": "pt-BR",
+  "categoryLabels": {
+    "species": "Espécies",
+    "classes": "Classes",
+    "subclasses": "Subclasses",
+    "backgrounds": "Antecedentes",
+    "feats": "Talentos",
+    "skills": "Perícias",
+    "languages": "Idiomas",
+    "weapons": "Armas",
+    "armor": "Armaduras",
+    "shields": "Escudos",
+    "tools": "Ferramentas",
+    "equipment": "Equipamentos",
+    "spells": "Magias",
+    "monsters": "Monstros",
+    "damage-types": "Tipos de dano"
+  },
+  "formatVersion": 1,
+  "translations": {
+    "skills.acrobatics": "Acrobacia",
+    "skills.animal-handling": "Lidar com Animais",
+    "skills.arcana": "Arcanismo",
+    "skills.athletics": "Atletismo",
+    "skills.deception": "Enganação",
+    "skills.history": "História",
+    "skills.insight": "Intuição",
+    "skills.intimidation": "Intimidação",
+    "skills.investigation": "Investigação",
+    "skills.medicine": "Medicina",
+    "skills.nature": "Natureza",
+    "skills.perception": "Percepção",
+    "skills.performance": "Atuação",
+    "skills.persuasion": "Persuasão",
+    "skills.religion": "Religião",
+    "skills.sleight-of-hand": "Prestidigitação",
+    "skills.stealth": "Furtividade",
+    "skills.survival": "Sobrevivência"
+  }
+}

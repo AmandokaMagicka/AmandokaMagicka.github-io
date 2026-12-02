@@ -43,7 +43,7 @@ F00 limita-se ao shell, navegaÃ§Ã£o, tema, serviÃ§os de infraestrutura, te
 | F03-D | Pontos de vida e classe de armadura | ConcluÃ­da â€” 206 testes em 16 arquivos, build de produÃ§Ã£o sem avisos e `git diff --check` aprovados |
 | F03-E | Condições e estados | Concluída — 246 testes em 19 arquivos; build de produção e `git diff --check` aprovados |
 | F03-F | Descansos e recuperação | Concluída — 267 testes em 22 arquivos e build aprovados em worktree limpo; working tree compartilhado bloqueado por erro preexistente no perfil |
-| F03-G | CatÃ¡logos e modelos de dados do SRD | Planejada |
+| F03-G | Catalogs and SRD data models | Completed — 283 tests; production build and git diff --check passed |
 | F03-H | ValidaÃ§Ã£o integrada | Planejada |
 
 AtualizaÃ§Ã£o F03-E (2026-12-01): concluÃ­da â€” 246 testes em 19 arquivos, build de produÃ§Ã£o aprovado e `git diff --check` aprovado. Escopo, efeitos que aguardam sistemas futuros e referÃªncias estÃ£o em `CONDITIONS.md`.

@@ -1,0 +1,30 @@
+{
+    "formatVersion":  1,
+    "category":  "shields",
+    "records":  [
+                    {
+                        "id":  "shields.shield",
+                        "name":  "Shield",
+                        "category":  "shields",
+                        "mechanics":  {
+                                          "ac_display":  "2",
+                                          "category":  "heavy",
+                                          "grants_stealth_disadvantage":  false,
+                                          "strength_score_required":  null,
+                                          "ac_base":  2,
+                                          "ac_add_dexmod":  false,
+                                          "ac_cap_dexmod":  null
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=92",
+                                       "section":  "Armor: Shield",
+                                       "page":  92
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

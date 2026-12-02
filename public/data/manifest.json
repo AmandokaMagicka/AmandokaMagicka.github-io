@@ -1,0 +1,68 @@
+{
+    "formatVersion":  1,
+    "sourceVersion":  "SRD 5.2.1",
+    "source":  "https://www.dndbeyond.com/srd",
+    "structuredSource":  "Open5e API v2, records filtered to document key srd-2024",
+    "catalogs":  {
+                     "species":  {
+                                     "path":  "character/species.json",
+                                     "count":  9
+                                 },
+                     "classes":  {
+                                     "path":  "character/classes.json",
+                                     "count":  12
+                                 },
+                     "subclasses":  {
+                                        "path":  "character/subclasses.json",
+                                        "count":  12
+                                    },
+                     "backgrounds":  {
+                                         "path":  "character/backgrounds.json",
+                                         "count":  4
+                                     },
+                     "feats":  {
+                                   "path":  "character/feats.json",
+                                   "count":  17
+                               },
+                     "skills":  {
+                                    "path":  "rules/skills.json",
+                                    "count":  18
+                                },
+                     "languages":  {
+                                       "path":  "rules/languages.json",
+                                       "count":  19
+                                   },
+                     "weapons":  {
+                                     "path":  "equipment/weapons.json",
+                                     "count":  38
+                                 },
+                     "armor":  {
+                                   "path":  "equipment/armor.json",
+                                   "count":  12
+                               },
+                     "shields":  {
+                                     "path":  "equipment/shields.json",
+                                     "count":  1
+                                 },
+                     "tools":  {
+                                   "path":  "equipment/tools.json",
+                                   "count":  39
+                               },
+                     "equipment":  {
+                                       "path":  "equipment/equipment.json",
+                                       "count":  99
+                                   },
+                     "spells":  {
+                                    "path":  "spells/spells.json",
+                                    "count":  339
+                                },
+                     "monsters":  {
+                                      "path":  "monsters/monsters.json",
+                                      "count":  235
+                                  },
+                     "damage-types":  {
+                                          "path":  "rules/damage-types.json",
+                                          "count":  13
+                                      }
+                 }
+}

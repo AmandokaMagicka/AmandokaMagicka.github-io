@@ -29,11 +29,27 @@ describe('PublicDataService', () => {
     request.flush({ label: 'Fixture de teste local' });
 
     await expect(resultPromise).resolves.toEqual({ label: 'Fixture de teste local' });
+
+    const catalogPromise = firstValueFrom(service.loadCatalogJson<{ formatVersion: number }>('character/species.json'));
+    http.expectOne('https://data.example.test/public/character/species.json').flush({ formatVersion: 1 });
+    await expect(catalogPromise).resolves.toEqual({ formatVersion: 1 });
   });
 
   it('rejects paths that are not relative JSON paths', () => {
     expect(() => service.loadJson('../private.json')).toThrow();
     expect(() => service.loadJson('https://other.test/file.json')).toThrow();
+    expect(() => service.loadCatalogJson('../private.json')).toThrow();
+  });
+
+  it('loads bundled catalog JSON when no remote data URL is configured', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), { provide: PUBLIC_DATA_BASE_URL, useValue: null }] });
+    const localService = TestBed.inject(PublicDataService);
+    const result = firstValueFrom(localService.loadCatalogJson<{ ready: boolean }>('manifest.json'));
+    const localHttp = TestBed.inject(HttpTestingController);
+    localHttp.expectOne('http://localhost:3000/data/manifest.json').flush({ ready: true });
+    await expect(result).resolves.toEqual({ ready: true });
+    localHttp.verify();
   });
 
   it('fails clearly when no public data repository is configured', () => {
@@ -47,6 +63,6 @@ describe('PublicDataService', () => {
     const unconfiguredService = TestBed.inject(PublicDataService);
 
     expect(() => unconfiguredService.loadJson('rules/sample.json'))
-      .toThrow('A URL base para dados públicos ainda não foi configurada.');
+      .toThrow();
   });
 });

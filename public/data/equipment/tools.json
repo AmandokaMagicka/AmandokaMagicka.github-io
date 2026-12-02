@@ -1,0 +1,1215 @@
+{
+    "formatVersion":  1,
+    "category":  "tools",
+    "records":  [
+                    {
+                        "id":  "tools.alchemists-supplies",
+                        "name":  "Alchemist\u0027s Supplies (50 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Identify a substance (DC 15), or start a fire (DC 15). Craft: Acid, Alchemist\u0027s Fire, Component Pouch, Oil, Paper, Perfume",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "8.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.brewers-supplies",
+                        "name":  "Brewer\u0027s Supplies (20 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Detect poisoned drink (DC 15), or identify alcohol (DC 10). Craft: Antitoxin",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "9.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "20.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.calligraphers-supplies",
+                        "name":  "Calligrapher\u0027s Supplies (10 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Write text with impressive flourishes that guard against forgery (DC 15). Craft: Ink, *Spell Scroll*",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.carpenters-tools",
+                        "name":  "Carpenter\u0027s Tools (8 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Strength. Utilize: Seal or pry open a door or container (DC 20). Craft: Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "6.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "8.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.cartographers-tools",
+                        "name":  "Cartographer\u0027s Tools (15 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Wisdom. Utilize: Draft a map of a small area (DC 15). Craft: Map",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "6.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "15.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.climbers-kit",
+                        "name":  "Climber\u0027s Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "A Climber\u0027s Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber\u0027s Kit to anchor yourself; when you do, you can\u0027t fall more than 25 feet from the anchor point, and you can\u0027t move more than 25 feet from there without undoing the anchor as a Bonus Action.",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "12.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.cobblers-tools",
+                        "name":  "Cobbler\u0027s Tools (5 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Modify footwear to give Advantage on the wearer\u0027s next Dexterity (Acrobatics) check (DC 10). Craft: Climber\u0027s Kit",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.cooks-utensils",
+                        "name":  "Cook\u0027s Utensils (1 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Wisdom. Utilize: Improve food\u0027s flavor (DC 10), or detect spoiled or poisoned food (DC 15). Craft: Rations",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "8.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.disguise-kit",
+                        "name":  "Disguise Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Apply makeup (DC 10). Craft: Costume",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.forgery-kit",
+                        "name":  "Forgery Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Mimic 10 or fewer words of someone else\u0027s handwriting (DC 15), or duplicate a wax seal (DC 20)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "15.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.gaming-set-dice",
+                        "name":  "Gaming Set, Dice",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Wisdom. Utilize: Discern whether someone is cheating (DC 10), or win the game (DC 20)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.10"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.gaming-set-dragonchess",
+                        "name":  "Gaming Set, Dragonchess",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Discern an opponent\u0027s mood and intentions (DC 15), or win the game (DC 20)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.gaming-set-playing-cards",
+                        "name":  "Gaming Set, Playing Cards",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Discern an opponent\u0027s mood and intentions (DC 15), or win the game (DC 20)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "0.50"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.gaming-set-three-dragon-ante",
+                        "name":  "Gaming Set, Three-Dragon Ante",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Discern an opponent\u0027s mood and intentions (DC 15), or win the game (DC 20)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "0.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.glassblowers-tools",
+                        "name":  "Glassblower\u0027s Tools (30 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Discern what a glass object held in the past 24 hours (DC 15). Craft: Glass Bottle, Magnifying Glass, Spyglass, Vial",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.healers-kit",
+                        "name":  "Healer\u0027s Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "A Healer\u0027s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check.",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.herbalism-kit",
+                        "name":  "Herbalism Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Identify a plant (DC 15). Craft: Antitoxin, Potion of Healing",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.jewelers-tools",
+                        "name":  "Jeweler\u0027s Tools (25 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Discern a gem\u0027s value (DC 15). Craft: Arcane Focus, Holy Symbol",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.leatherworkers-tools",
+                        "name":  "Leatherworker\u0027s Tools (5 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Add a design to a leather item (DC 10). Craft: Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "5.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.masons-tools",
+                        "name":  "Mason\u0027s Tools (10 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Strength. Utilize: Chisel a symbol or hole in stone (DC 10). Craft: Block and Tackle",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "8.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-bagpipes",
+                        "name":  "Musical Instrument, Bagpipes",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "6.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-drum",
+                        "name":  "Musical Instrument, Drum",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "6.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-dulcimer",
+                        "name":  "Musical Instrument, Dulcimer",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "10.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-flute",
+                        "name":  "Musical Instrument, Flute",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-horn",
+                        "name":  "Musical Instrument, Horn",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "3.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-lute",
+                        "name":  "Musical Instrument, Lute",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "35.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-lyre",
+                        "name":  "Musical Instrument, Lyre",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-pan-flute",
+                        "name":  "Musical Instrument, Pan Flute",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "12.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-shawm",
+                        "name":  "Musical Instrument, Shawm",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "2.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.musical-instrument-viol",
+                        "name":  "Musical Instrument, Viol",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Charisma. Utilize: Identify a musical piece (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "30.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.navigators-tools",
+                        "name":  "Navigator\u0027s Tools",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Wisdom. Utilize: Plot a course (DC 15), or determine position (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.painters-supplies",
+                        "name":  "Painter\u0027s Supplies (10 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Wisdom. Utilize: Paint a recognizable image of something you\u0027ve seen (DC 10). Craft: Druidic Focus, Holy Symbol",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.poisoners-kit",
+                        "name":  "Poisoner\u0027s Kit",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Detect a poisoned object (DC 10). Craft: Basic Poison",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "2.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.potters-tools",
+                        "name":  "Potter\u0027s Tools (10 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Intelligence. Utilize: Discern what a ceramic object held in the past 24 hours (DC 15). Craft: Jug, Lamp",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "3.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "10.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.smiths-tools",
+                        "name":  "Smith\u0027s Tools (20 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Strength. Utilize: Pry open a door or container (DC 20). Craft: Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "8.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "20.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.thieves-tools",
+                        "name":  "Thieves\u0027 Tools",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Pick a lock (DC 15), or disarm a trap (DC 15)",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "1.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "25.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.tinkers-tools",
+                        "name":  "Tinker\u0027s Tools (50 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20). Craft: Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "10.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "50.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.weavers-tools",
+                        "name":  "Weaver\u0027s Tools (1 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10). Craft: Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler\u0027s Clothes",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "tools.woodcarvers-tools",
+                        "name":  "Woodcarver\u0027s Tools (1 GP)",
+                        "category":  "tools",
+                        "mechanics":  {
+                                          "desc":  "Ability: Dexterity. Utilize: Carve a pattern in wood (DC 10). Craft: Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles",
+                                          "category":  {
+                                                           "name":  "Tools",
+                                                           "key":  "tools"
+                                                       },
+                                          "weapon":  null,
+                                          "armor":  null,
+                                          "size":  {
+                                                       "name":  "Tiny",
+                                                       "key":  "tiny"
+                                                   },
+                                          "weight":  "5.000",
+                                          "weight_unit":  "lb",
+                                          "cost":  "1.00"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=93",
+                                       "section":  "Tools",
+                                       "page":  93
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

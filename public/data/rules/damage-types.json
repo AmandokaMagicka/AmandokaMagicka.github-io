@@ -1,0 +1,214 @@
+{
+  "formatVersion": 1,
+  "category": "damage-types",
+  "records": [
+    {
+      "id": "damage-types.acid",
+      "name": "Acid",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.bludgeoning",
+      "name": "Bludgeoning",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.cold",
+      "name": "Cold",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.fire",
+      "name": "Fire",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.force",
+      "name": "Force",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.lightning",
+      "name": "Lightning",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.necrotic",
+      "name": "Necrotic",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.piercing",
+      "name": "Piercing",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.poison",
+      "name": "Poison",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.psychic",
+      "name": "Psychic",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.radiant",
+      "name": "Radiant",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.slashing",
+      "name": "Slashing",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    },
+    {
+      "id": "damage-types.thunder",
+      "name": "Thunder",
+      "category": "damage-types",
+      "mechanics": {
+        "category": "damage-type"
+      },
+      "source": {
+        "documentId": "srd-5.2.1",
+        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=16",
+        "section": "Damage Types",
+        "page": 16
+      },
+      "relationships": [],
+      "execution": "pending"
+    }
+  ]
+}

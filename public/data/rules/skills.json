@@ -1,0 +1,330 @@
+{
+    "formatVersion":  1,
+    "category":  "skills",
+    "records":  [
+                    {
+                        "id":  "skills.acrobatics",
+                        "name":  "Acrobatics",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "dexterity"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.animal-handling",
+                        "name":  "Animal Handling",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "wisdom"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.arcana",
+                        "name":  "Arcana",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "intelligence"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.athletics",
+                        "name":  "Athletics",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "strength"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.deception",
+                        "name":  "Deception",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "charisma"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.history",
+                        "name":  "History",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "intelligence"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.insight",
+                        "name":  "Insight",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "wisdom"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.intimidation",
+                        "name":  "Intimidation",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "charisma"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.investigation",
+                        "name":  "Investigation",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "intelligence"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.medicine",
+                        "name":  "Medicine",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "wisdom"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.nature",
+                        "name":  "Nature",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "intelligence"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.perception",
+                        "name":  "Perception",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "wisdom"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.performance",
+                        "name":  "Performance",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "charisma"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.persuasion",
+                        "name":  "Persuasion",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "charisma"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.religion",
+                        "name":  "Religion",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "intelligence"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.sleight-of-hand",
+                        "name":  "Sleight of Hand",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "dexterity"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.stealth",
+                        "name":  "Stealth",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "dexterity"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "skills.survival",
+                        "name":  "Survival",
+                        "category":  "skills",
+                        "mechanics":  {
+                                          "ability":  "wisdom"
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=8",
+                                       "section":  "Skill List",
+                                       "page":  8
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}

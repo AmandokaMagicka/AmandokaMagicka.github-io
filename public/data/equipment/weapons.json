@@ -1,0 +1,1972 @@
+{
+    "formatVersion":  1,
+    "category":  "weapons",
+    "records":  [
+                    {
+                        "id":  "weapons.battleaxe",
+                        "name":  "Battleaxe",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Topple",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d10"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.blowgun",
+                        "name":  "Blowgun",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 25/100; Needle"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1",
+                                          "range":  25,
+                                          "long_range":  100,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.club",
+                        "name":  "Club",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.dagger",
+                        "name":  "Dagger",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Nick",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.dart",
+                        "name":  "Dart",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.flail",
+                        "name":  "Flail",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.glaive",
+                        "name":  "Glaive",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Graze",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Reach",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.greataxe",
+                        "name":  "Greataxe",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Cleave",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon\u0027s damage, but don\u0027t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d12",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.greatclub",
+                        "name":  "Greatclub",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Push",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.greatsword",
+                        "name":  "Greatsword",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Graze",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "2d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.halberd",
+                        "name":  "Halberd",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Cleave",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon\u0027s damage, but don\u0027t add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Reach",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.hand-crossbow",
+                        "name":  "Hand Crossbow",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 30/120; Bolt"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  30,
+                                          "long_range":  120,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.handaxe",
+                        "name":  "Handaxe",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.heavy-crossbow",
+                        "name":  "Heavy Crossbow",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 100/400; Bolt"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Push",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  100,
+                                          "long_range":  400,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.javelin",
+                        "name":  "Javelin",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 30/120"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  30,
+                                          "long_range":  120,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.lance",
+                        "name":  "Lance",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Reach",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Topple",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  "unless mounted"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.light-crossbow",
+                        "name":  "Light Crossbow",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 80/320; Bolt"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  80,
+                                          "long_range":  320,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.light-hammer",
+                        "name":  "Light Hammer",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Nick",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.longbow",
+                        "name":  "Longbow",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 150/600; Arrow"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  150,
+                                          "long_range":  600,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.longsword",
+                        "name":  "Longsword",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d10"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.mace",
+                        "name":  "Mace",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.maul",
+                        "name":  "Maul",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Topple",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "2d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.morningstar",
+                        "name":  "Morningstar",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.musket",
+                        "name":  "Musket",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 40/120; Bullet"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d12",
+                                          "range":  40,
+                                          "long_range":  120,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.pike",
+                        "name":  "Pike",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Heavy",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You have Disadvantage on attack rolls with a Heavy weapon if it\u0027s a Melee weapon and your Strength score isn\u0027t at least 13 or if it\u0027s a Ranged weapon and your Dexterity score isn\u0027t at least 13."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Push",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Reach",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.pistol",
+                        "name":  "Pistol",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 30/90; Bullet"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Loading",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d10",
+                                          "range":  30,
+                                          "long_range":  90,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.quarterstaff",
+                        "name":  "Quarterstaff",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Topple",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d8"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.rapier",
+                        "name":  "Rapier",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.scimitar",
+                        "name":  "Scimitar",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Nick",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.shortbow",
+                        "name":  "Shortbow",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 80/320; Arrow"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Two-Handed",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Two-Handed weapon requires two hands when you attack with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  80,
+                                          "long_range":  320,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.shortsword",
+                        "name":  "Shortsword",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Vex",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.sickle",
+                        "name":  "Sickle",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Light",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don\u0027t add your ability modifier to the extra attack\u0027s damage unless that modifier is negative."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Nick",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.sling",
+                        "name":  "Sling",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Ammunition",
+                                                                                  "type":  null,
+                                                                                  "desc":  "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon\u0027s range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+                                                                              },
+                                                                 "detail":  "Range 30/120; Bullet"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  30,
+                                          "long_range":  120,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.spear",
+                        "name":  "Spear",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d8"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d6",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  true,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.trident",
+                        "name":  "Trident",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Thrown",
+                                                                                  "type":  null,
+                                                                                  "desc":  "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+                                                                              },
+                                                                 "detail":  "Range 20/60"
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Topple",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d10"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  20,
+                                          "long_range":  60,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.war-pick",
+                        "name":  "War Pick",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Sap",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d10"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Piercing",
+                                                              "key":  "piercing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.warhammer",
+                        "name":  "Warhammer",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Push",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Versatile",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+                                                                              },
+                                                                 "detail":  "1d10"
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Bludgeoning",
+                                                              "key":  "bludgeoning"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d8",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    },
+                    {
+                        "id":  "weapons.whip",
+                        "name":  "Whip",
+                        "category":  "weapons",
+                        "mechanics":  {
+                                          "properties":  [
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Finesse",
+                                                                                  "type":  null,
+                                                                                  "desc":  "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Reach",
+                                                                                  "type":  null,
+                                                                                  "desc":  "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+                                                                              },
+                                                                 "detail":  null
+                                                             },
+                                                             {
+                                                                 "property":  {
+                                                                                  "name":  "Slow",
+                                                                                  "type":  "Mastery",
+                                                                                  "desc":  "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn\u0027t exceed 10 feet."
+                                                                              },
+                                                                 "detail":  null
+                                                             }
+                                                         ],
+                                          "damage_type":  {
+                                                              "name":  "Slashing",
+                                                              "key":  "slashing"
+                                                          },
+                                          "distance_unit":  "feet",
+                                          "damage_dice":  "1d4",
+                                          "range":  0,
+                                          "long_range":  0,
+                                          "is_simple":  false,
+                                          "is_improvised":  false
+                                      },
+                        "source":  {
+                                       "documentId":  "srd-5.2.1",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=89",
+                                       "section":  "Weapons",
+                                       "page":  89
+                                   },
+                        "relationships":  [
+
+                                          ],
+                        "execution":  "pending"
+                    }
+                ]
+}
