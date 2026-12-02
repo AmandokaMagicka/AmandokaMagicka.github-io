@@ -139,15 +139,15 @@ export function resolveD20Test(request: D20TestRequest): CheckResolution {
     : advantageSources.length > 0 ? 'advantage'
       : disadvantageSources.length > 0 ? 'disadvantage' : 'normal';
 
+  if (request.heroicInspiration && request.heroicInspiration.dieIndex >= (mode === 'normal' ? 1 : 2)) {
+    throw new D20TestError('Índice de dado inválido para a rerrolagem da Inspiração Heroica.');
+  }
   const random = request.random;
   const initial = rollDiceExpression('1d20', mode, random);
   const rolls = [...initial.rolls];
   const rerolls: CheckResolution['dice']['rerolls'] = [];
   if (request.heroicInspiration) {
     const { dieIndex } = request.heroicInspiration;
-    if (!Number.isInteger(dieIndex) || dieIndex < 0 || dieIndex >= rolls.length) {
-      throw new D20TestError('Índice de dado inválido para a rerrolagem da Inspiração Heroica.');
-    }
     const reroll = rollDiceExpression('1d20', 'normal', random);
     rolls[dieIndex] = reroll.rolls[0];
     rerolls.push({ dieIndex, previousFace: initial.rolls[dieIndex], face: reroll.rolls[0] });
@@ -197,6 +197,15 @@ function validateRequest(request: D20TestRequest): void {
   if (request.type === 'skill' && request.ability !== undefined && !ABILITY_NAMES.includes(request.ability)) throw new D20TestError('Atributo alternativo inválido.');
   if (request.type === 'tool' && (typeof request.tool !== 'string' || !request.tool.trim())) throw new D20TestError('Ferramenta obrigatória.');
   if (request.type === 'tool' && request.relatedSkill !== undefined && !SKILL_NAMES.includes(request.relatedSkill)) throw new D20TestError('Perícia relacionada inválida.');
+  if (request.advantageSources !== undefined && !Array.isArray(request.advantageSources)) {
+    throw new D20TestError('Fontes de vantagem devem ser uma lista.');
+  }
+  if (request.disadvantageSources !== undefined && !Array.isArray(request.disadvantageSources)) {
+    throw new D20TestError('Fontes de desvantagem devem ser uma lista.');
+  }
+  if (request.circumstantialModifiers !== undefined && !Array.isArray(request.circumstantialModifiers)) {
+    throw new D20TestError('Modificadores circunstanciais devem ser uma lista.');
+  }
   validateSources(request.advantageSources ?? []);
   validateSources(request.disadvantageSources ?? []);
   const ids = new Set<string>();

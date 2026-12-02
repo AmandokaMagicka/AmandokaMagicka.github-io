@@ -41,7 +41,7 @@ O motor de regras futuro deve permanecer independente do Angular e será definid
 
 F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md); seu motor reutiliza os cálculos de F03-A. F03-C está documentada em [Resolução de testes](CHECK_RESOLUTION.md) e compõe os motores F02/F03-A/F03-B sem dependência Angular. As subetapas seguintes permanecem fora do escopo até autorização.
 
-`src/engine/rules/checks.ts` registra resolução d20, modificadores com fontes, CD e margem; reutiliza `rollDiceExpression`, `calculateAbilityModifier`/`effectiveAbilityScore` e regras de proficiência existentes. Inspiração Heroica substitui um dado por chamada e não gerencia o recurso persistente.
+`src/engine/rules/checks.ts` registra resolução d20, modificadores com fontes, CD e margem; reutiliza `rollDiceExpression`, `calculateAbilityModifier`/`effectiveAbilityScore` e regras de proficiência existentes. Inspiração Heroica substitui um dado por chamada e não gerencia o recurso persistente. Entradas inválidas de listas e índices de rerrolagem são rejeitados antes da rolagem.
 
 F01-R1 está documentada em [Perfil local e expansão](PROFILE.md), incluindo migração do perfil legado, fotos no IndexedDB e limites de segurança do título local.
 

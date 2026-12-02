@@ -35,7 +35,7 @@ F00 limita-se ao shell, navegação, tema, serviços de infraestrutura, testes e
 |---|---|---|
 | F03-A | Atributos e modificadores | Concluída — correções do domínio 1–30 e limites contextuais validadas por testes de regressão |
 | F03-B | Perícias, proficiência e especialização | Concluída — revalidada; 186 testes, build de produção e `git diff --check` aprovados |
-| F03-C | Testes de atributo e salvaguardas | Concluída — suíte completa com 150 testes aprovados; build de produção e `git diff --check` aprovados |
+| F03-C | Testes de atributo e salvaguardas | Concluída — revalidada; 187 testes, build de produção sem avisos e `git diff --check` aprovados |
 | F03-D | Pontos de vida e classe de armadura | Planejada |
 | F03-E | Condições e estados | Planejada |
 | F03-F | Descansos e recuperação | Planejada |

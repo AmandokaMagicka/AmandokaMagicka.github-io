@@ -16,6 +16,8 @@ As categorias típicas do SRD são: muito fácil 5, fácil 10, média 15, difíc
 
 O resultado registra modalidade e atributo, perícia/ferramenta quando usadas, faces iniciais e rerroladas, face selecionada, modificadores e fontes, CD, total, sucesso/falha, margem e fontes de vantagem/desvantagem. Face natural 1 ou 20 é registrada sem criar falha ou sucesso automático.
 
+As listas de fontes e modificadores circunstanciais são validadas como listas tipadas, com entradas e identificadores válidos. A escolha do dado para Inspiração Heroica é verificada depois de resolver o modo efetivo (inclusive cancelamento) e antes de chamar a fonte aleatória, evitando consumo de aleatoriedade em uma requisição inválida.
+
 ## Vantagem, desvantagem e Inspiração Heroica
 
 As listas de fontes preservam as circunstâncias. Uma ou mais fontes de vantagem levam a dois d20 e ao maior resultado; uma ou mais fontes de desvantagem levam a dois d20 e ao menor. Se houver ao menos uma de cada, cancelam-se e só um d20 é rolado.
@@ -35,3 +37,7 @@ Regras conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-
 ## Limitações
 
 O motor não consome nem persiste o recurso Heroic Inspiration; a chamada expressa que ele está disponível e foi gasto. Não representa classes, efeitos que concedem vantagem/desvantagem automaticamente, testes contra morte, ataques ou consequências de regras sobre outras áreas. Nomes/validade semântica das circunstâncias e CDs customizadas são responsabilidade do chamador. As categorias representam os níveis típicos gerais; regras específicas podem definir outras CDs.
+
+## Evidência de validação
+
+Suíte completa: 187 testes aprovados em 15 arquivos. Build de produção aprovado sem avisos. `git diff --check` aprovado. A regressão desta retomada confirma que uma escolha inválida de rerrolagem e listas malformadas falham antes de alterar a fonte determinística.

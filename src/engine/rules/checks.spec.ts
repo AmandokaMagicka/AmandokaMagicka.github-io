@@ -169,7 +169,26 @@ describe('D20 test resolution (F03-C)', () => {
     expect(() => resolve({ type: 'ability', ability: 'strength', circumstantialModifiers: [{ id: 'x', name: 'A', amount: 1 }, { id: 'x', name: 'B', amount: 2 }] }, 10)).toThrowError(D20TestError);
     expect(() => resolve({ type: 'ability', ability: 'strength', heroicInspiration: { dieIndex: 1 } }, 10)).toThrowError(D20TestError);
     expect(() => resolveD20Test({ ...base, type: 'ability', ability: 'strength', random: 1 as unknown as () => number })).toThrowError(D20TestError);
+    expect(() => resolve({ type: 'ability', ability: 'strength', circumstantialModifiers: {} as never }, 10)).toThrowError(D20TestError);
+    expect(() => resolve({ type: 'ability', ability: 'strength', advantageSources: {} as never }, 10)).toThrowError(D20TestError);
     const malformedGrant = { id: 'bad', kind: 'skill', target: 'missing', rank: 'proficient', source: { id: 'source', name: 'Fonte' } } as unknown as ProficiencyGrant;
     expect(() => resolve({ type: 'ability', ability: 'strength', proficiencyGrants: [malformedGrant] }, 10)).toThrowError();
+  });
+
+  it('rejects an unavailable Heroic Inspiration die before consuming randomness', () => {
+    let samples = 0;
+    expect(() => resolveD20Test({
+      ...base, type: 'ability', ability: 'strength', heroicInspiration: { dieIndex: 1 },
+      random: () => { samples++; return 0.5; },
+    })).toThrowError(D20TestError);
+    expect(samples).toBe(0);
+
+    expect(() => resolveD20Test({
+      ...base, type: 'ability', ability: 'strength', heroicInspiration: { dieIndex: 1 },
+      advantageSources: [{ id: 'adv', name: 'Vantagem' }],
+      disadvantageSources: [{ id: 'dis', name: 'Desvantagem' }],
+      random: () => { samples++; return 0.5; },
+    })).toThrowError(D20TestError);
+    expect(samples).toBe(0);
   });
 });
