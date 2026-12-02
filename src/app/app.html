@@ -1,5 +1,5 @@
 <div class="app-shell">
-  @if (notifications.current(); as notification) {
+  @if (activeNickname && notifications.current(); as notification) {
     <aside class="achievement-toast" [attr.data-rarity]="notification.definition.rarity" role="status" aria-live="polite" (mouseenter)="notifications.pause()" (mouseleave)="notifications.resume()" (focusin)="notifications.pause()" (focusout)="notifications.resume()">
       <span class="toast-icon" aria-hidden="true">{{ rarityIcon(notification.definition.rarity) }}</span>
       <div><small>CONQUISTA DESBLOQUEADA</small><strong>{{ notification.definition.name }}</strong><p>{{ notification.definition.description }}</p><span class="toast-rarity">{{ rarityLabel(notification.definition.rarity) }}</span></div>
@@ -9,26 +9,33 @@
 
   <header class="site-header">
     <a class="brand" routerLink="/" aria-label="Amandoka Magicka, início">
-      <img class="brand-mark" src="assets/brand/moon-sigil.svg" alt="" aria-hidden="true" />
+      <img class="brand-mark" src="assets/brand/arcane-emblem.png" alt="" aria-hidden="true" />
       <span class="brand-copy"><strong>Amandoka</strong><small>MAGICKA</small></span>
     </a>
     <nav class="primary-nav" aria-label="Navegação principal">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span aria-hidden="true">⌂</span> Início</a>
-      <a routerLink="/perfil" routerLinkActive="active"><span aria-hidden="true">✧</span> Perfil</a>
       <a routerLink="/dados" routerLinkActive="active"><span aria-hidden="true">◇</span> Dados &amp; rolagens</a>
       <a routerLink="/legado" routerLinkActive="active"><span aria-hidden="true">✧</span> Seu Legado</a>
     </nav>
     @if (activeNickname; as nickname) {
       <div class="user-header">
         <button class="notification-button" type="button" aria-label="Notificações" title="Notificações">♧</button>
-        <details class="user-menu">
-          <summary aria-label="Menu do usuário">@if (headerPhotoUrl) { <img class="header-avatar" [src]="headerPhotoUrl" alt="Foto de perfil" /> } @else { <span class="header-avatar" aria-hidden="true">◉</span> }<span class="header-nickname">{{ nickname }} @if (profiles.activeProfile?.creatorIdentity === 'creator') { <small class="creator-header-badge" title="Título exclusivo da Criadora">♛ Criadora</small> }</span><span aria-hidden="true">⌄</span></summary>
-          <nav aria-label="Menu do usuário">
-            @if (profiles.activeProfile) { <a routerLink="/perfil">Meu perfil</a><a routerLink="/perfil" [queryParams]="{mode:'edit'}">Editar perfil</a><a routerLink="/perfil" [queryParams]="{tab:'achievements'}">Conquistas</a><a routerLink="/perfil" [queryParams]="{tab:'settings'}">Configurações</a> }
-            @else { <a routerLink="/perfil" [queryParams]="{mode:'create'}">Finalizar perfil</a> }
-            <button type="button" (click)="logout()">Sair</button>
-          </nav>
-        </details>
+        <div class="user-menu">
+          <button id="user-menu-trigger" class="user-menu-trigger" type="button" aria-label="Abrir menu do usuário" [attr.aria-expanded]="userMenuOpen" aria-haspopup="true" (click)="toggleUserMenu()">
+            <img class="header-avatar" [src]="headerPhotoUrl() || 'assets/avatar-neutral.svg'" alt="Foto de perfil" />
+            <span class="header-nickname">Olá, <strong>{{ nickname }}!</strong> @if (profiles.activeProfile?.creatorIdentity === 'creator') { <small class="creator-header-badge" title="Título exclusivo da Criadora">♛ Criadora</small> }</span>
+            <span class="user-menu-chevron" aria-hidden="true">⌄</span>
+          </button>
+          @if (userMenuOpen) {
+            <nav class="user-menu-panel" aria-label="Menu do usuário">
+              <a routerLink="/perfil" (click)="closeUserMenu()">Meu perfil</a>
+              <a routerLink="/perfil" [queryParams]="{mode:'edit'}" (click)="closeUserMenu()">Editar perfil</a>
+              <a routerLink="/perfil" [queryParams]="{tab:'achievements'}" (click)="closeUserMenu()">Conquistas</a>
+              <a routerLink="/perfil" [queryParams]="{tab:'settings'}" (click)="closeUserMenu()">Configurações</a>
+              <button type="button" (click)="logout()">Sair</button>
+            </nav>
+          }
+        </div>
       </div>
     } @else {
       <div class="guest-actions"><button type="button" (click)="openProfileMode('login')">Entrar</button><button type="button" class="create-profile-button" (click)="openProfileMode('create')">Criar conta</button></div>
@@ -43,22 +50,29 @@
         <h1 id="auth-title">{{ authMode === 'register' ? 'Criar uma conta' : 'Entrar' }}</h1>
         <p class="auth-description">{{ authMode === 'register' ? 'Crie seu acesso local e personalize seu perfil em seguida.' : 'Entre para continuar sua jornada neste dispositivo.' }}</p>
         <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
-          <button type="button" role="tab" [attr.aria-selected]="authMode === 'login'" [class.active]="authMode === 'login'" (click)="authMode='login'; authError=''">Entrar</button>
-          <button type="button" role="tab" [attr.aria-selected]="authMode === 'register'" [class.active]="authMode === 'register'" (click)="authMode='register'; authError=''">Cadastrar</button>
+          <button type="button" role="tab" [attr.aria-selected]="authMode === 'login'" [class.active]="authMode === 'login'" (click)="setAuthMode('login')">Entrar</button>
+          <button type="button" role="tab" [attr.aria-selected]="authMode === 'register'" [class.active]="authMode === 'register'" (click)="setAuthMode('register')">Cadastrar</button>
         </div>
-        <form (ngSubmit)="submitAuth()" #authForm="ngForm">
+        <form (ngSubmit)="submitAuth()">
           <label for="account-nickname">Nickname</label>
-          <input id="account-nickname" name="nickname" [(ngModel)]="authNickname" autocomplete="username" minlength="2" maxlength="24" required />
+          <input id="account-nickname" name="nickname" [ngModel]="authNickname" (ngModelChange)="onNicknameChange($event)" (blur)="authTouched.nickname = true" autocomplete="username" maxlength="100" [class.invalid-field]="!!nicknameError" [class.valid-field]="authTouched.nickname && !!authNickname.trim() && !nicknameError" [attr.aria-invalid]="!!nicknameError" aria-describedby="nickname-message" />
+          <small id="nickname-message" class="field-message" [class.field-error]="!!nicknameError">{{ nicknameError || (authMode === 'register' ? 'Use de 2 a 24 caracteres. Nicknames reservados da Criadora não podem ser usados.' : '') }}</small>
           <label for="account-password">Senha</label>
-          <input id="account-password" name="password" [(ngModel)]="authPassword" [type]="showPasswords ? 'text' : 'password'" [attr.autocomplete]="authMode === 'register' ? 'new-password' : 'current-password'" [minlength]="authMode === 'register' ? 10 : 1" maxlength="128" required />
+          <div class="password-control"><input id="account-password" name="password" [ngModel]="authPassword" (ngModelChange)="onPasswordChange($event)" (blur)="authTouched.password = true" [type]="showPassword ? 'text' : 'password'" [attr.autocomplete]="authMode === 'register' ? 'new-password' : 'current-password'" maxlength="128" [class.invalid-field]="!!passwordError" [class.valid-field]="authTouched.password && authPassword.length >= 10 && authPassword.length <= 128" [attr.aria-invalid]="!!passwordError" aria-describedby="password-message password-requirements" /><button type="button" class="password-eye" [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'" (click)="showPassword = !showPassword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          @if (authMode === 'register') {
+            <small id="password-requirements" class="password-requirements"><span [class.requirement-met]="authPassword.length >= 10">{{ authPassword.length >= 10 ? '✓' : '○' }} Pelo menos 10 caracteres</span><span [class.requirement-met]="authPassword.length <= 128">{{ authPassword.length <= 128 ? '✓' : '○' }} No máximo 128 caracteres</span></small>
+          }
+          <small id="password-message" class="field-message field-error">{{ passwordError }}</small>
           @if (authMode === 'register') {
             <label for="account-confirm">Confirmar senha</label>
-            <input id="account-confirm" name="confirm" [(ngModel)]="authConfirm" [type]="showPasswords ? 'text' : 'password'" autocomplete="new-password" minlength="10" maxlength="128" required />
+            <div class="password-control"><input id="account-confirm" name="confirm" [ngModel]="authConfirm" (ngModelChange)="onConfirmChange($event)" (blur)="authTouched.confirm = true" [type]="showConfirmPassword ? 'text' : 'password'" autocomplete="new-password" maxlength="128" [class.invalid-field]="!!confirmError" [class.valid-field]="authTouched.confirm && !!authConfirm && authPassword === authConfirm" [attr.aria-invalid]="!!confirmError" aria-describedby="confirm-message" /><button type="button" class="password-eye" [attr.aria-label]="showConfirmPassword ? 'Ocultar confirmação de senha' : 'Mostrar confirmação de senha'" (click)="showConfirmPassword = !showConfirmPassword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <small id="confirm-message" class="field-message field-error">{{ confirmError || (authTouched.confirm && authConfirm && authPassword === authConfirm ? 'As senhas coincidem.' : '') }}</small>
           }
-          <label class="auth-check"><input type="checkbox" [(ngModel)]="showPasswords" name="showPasswords" /> Mostrar senhas</label>
           @if (authMode === 'login') { <label class="auth-check"><input type="checkbox" [(ngModel)]="keepConnected" name="keepConnected" /> Manter conectado neste dispositivo</label> }
           @if (authError) { <p class="auth-error" role="alert">{{ authError }}</p> }
-          <button class="auth-submit" type="submit" [disabled]="authBusy || !authForm.valid">{{ authBusy ? 'Aguarde…' : authMode === 'register' ? 'Cadastrar' : 'Entrar' }}</button>
+          @if (authMode === 'register' && !registrationValid && !authBusy) { <p class="auth-submit-hint" role="status">Para liberar o cadastro, preencha: {{ missingRegistrationFields.join(', ') }}.</p> }
+          @if (authMode === 'login' && (!authNickname.trim() || !authPassword) && !authBusy) { <p class="auth-submit-hint" role="status">Informe seu nickname e sua senha para entrar.</p> }
+          <button class="auth-submit" type="submit" [disabled]="authBusy || (authMode === 'register' ? !registrationValid : !authNickname.trim() || !authPassword)">{{ authBusy ? 'Criando conta…' : authMode === 'register' ? 'Cadastrar' : 'Entrar' }} @if (authBusy) { <span class="loading-spinner" aria-hidden="true"></span> }</button>
         </form>
         <p class="auth-switch">{{ authMode === 'register' ? 'Já tem uma conta?' : 'Ainda não tem uma conta?' }} <button type="button" (click)="toggleAuthMode()">{{ authMode === 'register' ? 'Entrar' : 'Criar conta' }}</button></p>
         <small class="auth-local-note">Acesso local de teste. Ele não autentica em um servidor.</small>

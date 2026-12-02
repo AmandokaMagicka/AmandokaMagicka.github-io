@@ -15,13 +15,15 @@ import { TimeTrackingService } from '../../core/profile/time-tracking.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { filter, Subscription } from 'rxjs';
+import { TarotCardComponent } from '../../shared/components/tarot-card/tarot-card';
+import { SymbolPreviewComponent } from '../../shared/components/symbol-preview/symbol-preview';
 
 type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
 
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, FormsModule],
+  imports: [DatePipe, DecimalPipe, FormsModule, TarotCardComponent, SymbolPreviewComponent],
   template: `
     <section class="profile-page">
       <header class="page-heading">
@@ -62,7 +64,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p>
             <div class="identity-badges" aria-label="Identidade mística escolhida">
               @if (profile.zodiacId) { @if (sampleArt(profile.zodiacId); as art) { <img [src]="art.src" [alt]="art.alt" /> } @else { <span>{{ avatarSymbol(profile.zodiacId) }}</span> }<strong>{{ symbolName(profile.zodiacId) }}</strong> }
-              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <img class="arcana-thumb" [src]="art.src" [alt]="art.alt" loading="lazy" /> } @else { <span aria-hidden="true">✧</span> }<strong>{{ symbolName(profile.arcanaId) }}</strong> }
+              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /> } @else { <span aria-hidden="true">✧</span> }<strong>{{ symbolName(profile.arcanaId) }}</strong> }
             </div>
             <small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small>
           </div>
@@ -213,11 +215,12 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
             <button class="modal-close" type="button" aria-label="Fechar" (click)="closeSymbol()">×</button>
             <p class="eyebrow">{{ symbolModal.kind === 'zodiac' ? 'ZODÍACO' : 'ARCANOS MAIORES' }}</p><h2 id="symbol-title">{{ symbolModal.item?.name || 'Escolha seu símbolo' }}</h2>
             <p class="subtle">{{ symbolModal.item ? symbolDescription(symbolModal.item.id) : 'Escolha uma opção disponível.' }}</p>
-            @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { <figure class="sample-art"><img [src]="art.src" [alt]="art.alt" decoding="async" /><figcaption>{{ art.number ? art.number + ' · ' : '' }}{{ art.caption }}</figcaption></figure> }
+            @if (symbolModal.item && sampleArt(symbolModal.item.id); as art) { @if (symbolModal.kind === 'arcana') { <app-tarot-card class="sample-art" [art]="art" [loading]="'eager'" /> } @else { <figure class="sample-art zodiac-preview"><img [src]="art.src" [alt]="art.alt" decoding="async" /><figcaption>{{ art.caption }}</figcaption></figure> } }
             @else if (symbolModal.item) { <div class="art-pending" aria-live="polite"><span aria-hidden="true">✧</span><p>{{ artPendingMessage(symbolModal.item.id) }}</p></div> }
             <div class="symbol-grid" aria-label="Opções disponíveis">
-              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (click)="selectSymbolOption(item.id)">@if (sampleArt(item.id); as art) { <img class="symbol-thumbnail" [src]="art.src" alt="" loading="lazy" decoding="async" /> }<span>{{ item.name }}</span></button> }
+              @for (item of symbolOptions(symbolModal.kind); track item.id) { <button type="button" [class.selected]="item.id === symbolModal.item?.id" (mouseenter)="schedulePreview(item)" (mouseleave)="scheduleHidePreview()" (focus)="schedulePreview(item)" (blur)="scheduleHidePreview()" (keydown.escape)="hidePreview()" (click)="selectSymbolOption(item.id)">@if (sampleArt(item.id); as art) { @if (symbolModal.kind === 'arcana') { <app-tarot-card class="symbol-tarot-card" [art]="art" [compact]="true" /> } @else { <img class="symbol-thumbnail" [src]="art.src" alt="" loading="lazy" decoding="async" /> } }<span>{{ item.name }}</span></button> }
             </div>
+            @if (previewItem && symbolModal) { @let details = symbolDetails(previewItem.id); <app-symbol-preview [kind]="symbolModal.kind" [title]="previewItem.name" [number]="sampleArt(previewItem.id)?.number || ''" [archetype]="details.archetype" [meaning]="details.meaning" [keywords]="details.keywords" [description]="details.description" [art]="sampleArt(previewItem.id)" (mouseenter)="clearPreviewTimer()" (mouseleave)="hidePreview()" /> }
             @if (symbolModal.kind === 'arcana' && symbolModal.item) { <button type="button" class="remove-symbol" (click)="removeSymbol()">Remover escolha</button> }
             <div class="actions"><button class="primary-button" type="button" [disabled]="!symbolModal.item" (click)="applySymbol()">Aplicar</button><button type="button" (click)="closeSymbol()">Voltar</button></div>
           </section>
@@ -244,6 +247,8 @@ export class ProfilePage implements OnInit, OnDestroy {
   constructor(private readonly profiles: LocalProfileService, private readonly images: ProfileImageService, private readonly audio: LegacyAudioService, private readonly achievementService: AchievementService, readonly usage: TimeTrackingService, private readonly route: ActivatedRoute, private readonly router: Router, private readonly location: Location) { this.audioPreferences = { ...audio.preferences }; }
   private demoTimer: ReturnType<typeof setTimeout> | null = null;
   symbolModal: { kind: 'zodiac' | 'arcana'; item: SymbolOption | null } | null = null;
+  previewItem: SymbolOption | null = null;
+  private previewTimer: ReturnType<typeof setTimeout> | null = null;
   pendingSymbols: { zodiacId?: string | null; arcanaId?: string | null } = {};
   profile: LocalProfile | null = null;
   mode: 'view' | 'create' | 'edit' | 'login' = 'view';
@@ -496,6 +501,20 @@ export class ProfilePage implements OnInit, OnDestroy {
   }
   selectSymbolOption(id: ProfileAvatar): void {
     if (this.symbolModal) this.symbolModal = { kind: this.symbolModal.kind, item: findProfileAvatar(id) ?? null };
+  }
+  schedulePreview(item: SymbolOption): void { this.clearPreviewTimer(); this.previewTimer = setTimeout(() => { this.previewItem = item; this.previewTimer = null; }, 300); }
+  scheduleHidePreview(): void { this.clearPreviewTimer(); this.previewTimer = setTimeout(() => { this.previewItem = null; this.previewTimer = null; }, 250); }
+  clearPreviewTimer(): void { if (this.previewTimer) clearTimeout(this.previewTimer); this.previewTimer = null; }
+  hidePreview(): void { this.clearPreviewTimer(); this.previewItem = null; }
+  symbolDetails(id: string): { archetype: string; meaning: string; keywords: string; description: string } {
+    const zodiac: Record<string, [string,string,string,string]> = {
+      'zodiac-aries':['Fogo','21 de março – 19 de abril','iniciativa, coragem, impulso','O carneiro simboliza o começo da jornada e a força de avançar.'], 'zodiac-taurus':['Terra','20 de abril – 20 de maio','estabilidade, sentidos, persistência','O touro evoca firmeza, cultivo e vínculo com o mundo material.'], 'zodiac-gemini':['Ar','21 de maio – 20 de junho','curiosidade, troca, versatilidade','Os gêmeos representam diálogo, aprendizado e perspectivas múltiplas.'], 'zodiac-cancer':['Água','21 de junho – 22 de julho','cuidado, memória, proteção','O caranguejo reúne sensibilidade, abrigo e ligação com as raízes.'], 'zodiac-leo':['Fogo','23 de julho – 22 de agosto','expressão, generosidade, vitalidade','O leão representa presença, criatividade e calor compartilhado.'], 'zodiac-virgo':['Terra','23 de agosto – 22 de setembro','discernimento, serviço, método','A donzela simboliza atenção aos detalhes e cuidado artesanal.'], 'zodiac-libra':['Ar','23 de setembro – 22 de outubro','equilíbrio, acordo, beleza','A balança evoca ponderação, reciprocidade e busca de harmonia.'], 'zodiac-scorpio':['Água','23 de outubro – 21 de novembro','intensidade, transformação, profundidade','O escorpião representa regeneração, mistério e força interior.'], 'zodiac-sagittarius':['Fogo','22 de novembro – 21 de dezembro','busca, liberdade, horizonte','O arqueiro aponta para exploração, sentido e ampliação de horizontes.'], 'zodiac-capricorn':['Terra','22 de dezembro – 19 de janeiro','disciplina, ambição, constância','A cabra montesa simboliza esforço paciente e construção duradoura.'], 'zodiac-aquarius':['Ar','20 de janeiro – 18 de fevereiro','inovação, comunidade, visão','O portador da água evoca ideias novas e ideais coletivos.'], 'zodiac-pisces':['Água','19 de fevereiro – 20 de março','imaginação, empatia, transcendência','Os peixes representam sensibilidade, sonho e fluidez.']
+    };
+    const arcana: Record<string, [string,string,string,string]> = {
+      'arcana-fool':['O viajante','Começos, espontaneidade e abertura ao desconhecido','potencial, confiança, jornada','Uma figura à beira do caminho simboliza o primeiro passo e suas possibilidades.'], 'arcana-magician':['O artífice','Vontade, habilidade e ação consciente','iniciativa, foco, criação','O Mago reúne recursos e transforma intenção em gesto.'], 'arcana-high-priestess':['A guardiã do mistério','Intuição, saber interior e o que permanece velado','silêncio, percepção, mistério','A Sacerdotisa convida à escuta e à contemplação do invisível.'], 'arcana-empress':['A nutridora','Fertilidade, abundância e criação','cuidado, natureza, fecundidade','A Imperatriz representa a força criativa que nutre e faz florescer.'], 'arcana-emperor':['O soberano','Estrutura, autoridade e estabilidade','ordem, limite, liderança','O Imperador simboliza organização e responsabilidade.'], 'arcana-hierophant':['O mestre','Tradição, ensino e valores compartilhados','sabedoria, rito, comunidade','O Hierofante representa transmissão de conhecimento e costumes.'], 'arcana-lovers':['A escolha','Vínculos, valores e decisões alinhadas','união, escolha, harmonia','Os Enamorados falam de encontro e escolhas feitas com consciência.'], 'arcana-chariot':['O conquistador','Direção, determinação e domínio do movimento','avanço, disciplina, triunfo','O Carro simboliza conduzir forças distintas rumo a um propósito.'], 'arcana-strength':['A domadora','Coragem serena, compaixão e força interior','bravura, paciência, domínio','A Força mostra firmeza guiada pela gentileza.'], 'arcana-hermit':['O buscador','Introspecção, prudência e orientação interior','recolhimento, busca, sabedoria','O Eremita ilumina o caminho por meio da reflexão.'], 'arcana-wheel':['O ciclo','Mudança, ciclos e movimento do destino','virada, ciclo, oportunidade','A Roda evoca os ritmos mutáveis e os pontos de virada.'], 'arcana-justice':['A julgadora','Equilíbrio, responsabilidade e consequência','verdade, medida, decisão','A Justiça representa avaliação lúcida e responsabilidade.'], 'arcana-hanged':['O contemplativo','Pausa, entrega e mudança de perspectiva','suspensão, sacrifício, visão','O Enforcado sugere olhar o mundo de um ângulo diferente.'], 'arcana-death':['A transformadora','Encerramento, transição e renovação','fim, mudança, renascimento','A Morte simboliza a passagem necessária para um novo ciclo.'], 'arcana-temperance':['A alquimista','Moderação, integração e equilíbrio','harmonia, paciência, mistura','A Temperança reúne opostos com cuidado e medida.'], 'arcana-devil':['A sombra','Apego, tentação e reconhecimento das amarras','desejo, sombra, libertação','O Diabo convida a reconhecer vínculos e recuperar autonomia.'], 'arcana-tower':['A revelação','Ruptura, revelação e estruturas abaladas','choque, verdade, mudança','A Torre representa a queda do que já não pode se sustentar.'], 'arcana-star':['A esperança','Renovação, inspiração e confiança','esperança, cura, serenidade','A Estrela oferece imagem de orientação e renovação após a crise.'], 'arcana-moon':['O inconsciente','Sonhos, incerteza e imaginação','mistério, sonho, intuição','A Lua atravessa o território ambíguo entre receio e intuição.'], 'arcana-sun':['A vitalidade','Clareza, alegria e realização','luz, sucesso, vitalidade','O Sol simboliza lucidez, energia e celebração da vida.'], 'arcana-judgement':['O chamado','Despertar, avaliação e renovação','chamado, despertar, absolvição','O Julgamento evoca reconhecer o passado e responder a um chamado.'], 'arcana-world':['A realização','Conclusão, integração e plenitude','fecho, integração, realização','O Mundo representa completar um ciclo e integrar a jornada.']
+    };
+    const row = (id.startsWith('zodiac-') ? zodiac[id] : arcana[id]) ?? ['Símbolo','Interpretação tradicional','reflexão, símbolo, jornada','Uma referência simbólica tradicional, apresentada para consulta estética.'];
+    return { archetype: row[0], meaning: row[1], keywords: row[2], description: row[3] };
   }
   removeSymbol(): void {
     if (!this.symbolModal) return;

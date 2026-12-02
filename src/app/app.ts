@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, effect, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -9,6 +9,8 @@ import { LocalProfileService } from './core/profile/local-profile.service';
 import { ProfileImageService } from './core/profile/profile-image.service';
 import { LocalAccountService } from './core/profile/local-account.service';
 import { VisualPreferencesService } from './core/profile/visual-preferences.service';
+import { validateNickname } from './core/profile/reserved-nickname';
+import { createReservedNicknameMessagePicker } from './core/profile/reserved-nickname-messages';
 
 @Component({
   imports: [FormsModule, RouterLink, RouterLinkActive, RouterOutlet],
@@ -21,21 +23,36 @@ export class App implements OnInit, OnDestroy {
   readonly visualPreferences = inject(VisualPreferencesService);
   private readonly router = inject(Router);
   private readonly profileImages = inject(ProfileImageService);
-  headerPhotoUrl: string | null = null;
+  readonly headerPhotoUrl = signal<string | null>(null);
   private headerImageRef: string | null = null;
   private readonly navigationSubscription: Subscription;
+  userMenuOpen = false;
   authMode: 'register' | 'login' | null = null;
   authNickname = '';
   authPassword = '';
   authConfirm = '';
-  showPasswords = false;
+  showPassword = false;
+  showConfirmPassword = false;
+  authTouched = { nickname: false, password: false, confirm: false };
+  private readonly reservedMessage = createReservedNicknameMessagePicker();
+  private reservedName = '';
+  private reservedNameMessage = '';
   keepConnected = true;
   authError = '';
   authBusy = false;
   private authTrigger: HTMLElement | null = null;
-  get activeNickname(): string | null { return this.accounts.activeNickname ?? this.profiles.activeProfile?.username ?? null; }
+  get activeNickname(): string | null {
+    const accountNickname = this.accounts.activeNickname;
+    return accountNickname ? this.profiles.activeProfile?.username ?? accountNickname : null;
+  }
   constructor() {
     this.navigationSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.refreshHeaderPhoto());
+    effect(() => {
+      const nickname = this.activeNickname;
+      if (!nickname) this.closeUserMenu();
+      const reference = nickname ? this.profiles.activeProfile?.customImageRef ?? this.accounts.profileDraft?.imageRef ?? null : null;
+      this.refreshHeaderPhoto(reference);
+    });
   }
   ngOnInit(): void { this.refreshHeaderPhoto(); }
   ngOnDestroy(): void { this.navigationSubscription.unsubscribe(); this.clearHeaderPhoto(); }
@@ -47,6 +64,7 @@ export class App implements OnInit, OnDestroy {
     this.authTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.authMode = mode === 'create' ? 'register' : 'login';
     this.authError = '';
+    this.authTouched = { nickname: false, password: false, confirm: false };
     setTimeout(() => document.getElementById('account-nickname')?.focus());
   }
   @HostListener('document:amandoka-register')
@@ -57,7 +75,10 @@ export class App implements OnInit, OnDestroy {
   }
   @HostListener('document:keydown', ['$event'])
   handleAuthKeyboard(event: KeyboardEvent): void {
-    if (!this.authMode) return;
+    if (!this.authMode) {
+      if (event.key === 'Escape') this.closeUserMenu();
+      return;
+    }
     if (event.key === 'Escape') { event.preventDefault(); this.closeAuth(); return; }
     if (event.key !== 'Tab') return;
     const dialog = document.querySelector<HTMLElement>('.auth-dialog');
@@ -71,11 +92,54 @@ export class App implements OnInit, OnDestroy {
       event.preventDefault(); first.focus();
     }
   }
-  toggleAuthMode(): void { this.authMode = this.authMode === 'register' ? 'login' : 'register'; this.authError = ''; this.authPassword = ''; this.authConfirm = ''; }
+  @HostListener('document:click', ['$event'])
+  closeUserMenuOnOutsideClick(event: MouseEvent): void {
+    if (!this.userMenuOpen) return;
+    const target = event.target;
+    if (target instanceof Node && !document.querySelector('.user-menu')?.contains(target)) this.closeUserMenu();
+  }
+  toggleUserMenu(): void { this.userMenuOpen = !this.userMenuOpen; }
+  closeUserMenu(): void { this.userMenuOpen = false; }
+  toggleAuthMode(): void { this.authMode = this.authMode === 'register' ? 'login' : 'register'; this.authError = ''; this.authPassword = ''; this.authConfirm = ''; this.authTouched = { nickname: false, password: false, confirm: false }; }
+  setAuthMode(mode: 'register' | 'login'): void {
+    if (this.authMode === mode) return;
+    this.authMode = mode; this.authError = ''; this.authPassword = ''; this.authConfirm = '';
+    this.authTouched = { nickname: false, password: false, confirm: false };
+  }
+  get nicknameError(): string {
+    if (!this.authTouched.nickname || !this.authNickname.trim()) return this.authTouched.nickname && !this.authNickname.trim() ? 'Informe um nickname.' : '';
+    const result = validateNickname(this.authNickname);
+    if (result.error === 'length') return 'O nickname deve possuir entre 2 e 24 caracteres.';
+    if (result.error === 'reserved') {
+      if (this.reservedName !== this.authNickname) { this.reservedName = this.authNickname; this.reservedNameMessage = this.reservedMessage(); }
+      return `Este nome é reservado exclusivamente à Criadora. ${this.reservedNameMessage}`;
+    }
+    if (this.accounts.isNicknameTaken(this.authNickname)) return 'Este nickname já está em uso.';
+    return '';
+  }
+  get passwordError(): string { return this.authTouched.password && this.authPassword.length > 0 && (this.authPassword.length < 10 || this.authPassword.length > 128) ? 'A senha deve possuir entre 10 e 128 caracteres.' : ''; }
+  get confirmError(): string { return this.authTouched.confirm && this.authPassword !== this.authConfirm ? 'As senhas não coincidem.' : ''; }
+  get registrationValid(): boolean {
+    return !!this.authNickname.trim() && !this.nicknameError && this.authPassword.length >= 10 && this.authPassword.length <= 128
+      && this.authConfirm.length > 0 && this.authPassword === this.authConfirm;
+  }
+  get missingRegistrationFields(): string[] {
+    const missing: string[] = [];
+    if (!this.authNickname.trim() || this.nicknameError) missing.push('nickname válido');
+    if (this.authPassword.length < 10 || this.authPassword.length > 128) missing.push('senha de 10 a 128 caracteres');
+    if (!this.authConfirm || this.authPassword !== this.authConfirm) missing.push('confirmação igual à senha');
+    return missing;
+  }
+  onNicknameChange(value: string): void { this.authNickname = value; this.authTouched.nickname = true; this.authError = ''; }
+  onPasswordChange(value: string): void { this.authPassword = value; this.authTouched.password = true; this.authTouched.confirm = this.authTouched.confirm || !!this.authConfirm; this.authError = ''; }
+  onConfirmChange(value: string): void { this.authConfirm = value; this.authTouched.confirm = true; this.authError = ''; }
   async submitAuth(): Promise<void> {
     if (!this.authMode || this.authBusy) return;
     this.authError = '';
-    if (this.authMode === 'register' && this.authPassword !== this.authConfirm) { this.authError = 'As senhas não coincidem.'; return; }
+    if (this.authMode === 'register' && !this.registrationValid) {
+      this.authTouched = { nickname: true, password: true, confirm: true };
+      this.authError = 'Revise os campos indicados antes de continuar.'; return;
+    }
     this.authBusy = true;
     try {
       if (this.authMode === 'register') await this.accounts.register(this.authNickname, this.authPassword, this.keepConnected);
@@ -87,25 +151,27 @@ export class App implements OnInit, OnDestroy {
       await this.router.navigate(['/perfil'], { queryParams: existing?.zodiacId ? {} : existing ? { mode: 'edit' } : { mode: 'create' } });
     } catch (error) {
       const code = error instanceof Error ? error.message : '';
-      this.authError = code === 'nickname-invalid' ? 'Nickname inválido ou reservado. Escolha outro entre 2 e 24 caracteres.'
+      this.authError = code === 'crypto-unavailable' ? 'Este navegador não disponibilizou a criptografia necessária para proteger a senha. Abra o site em uma origem segura e tente novamente.'
+        : code === 'persistence-error' ? 'Não foi possível salvar a conta neste navegador. Verifique o armazenamento disponível e tente novamente.'
+          : code === 'nickname-invalid' ? 'Nickname inválido ou reservado. Escolha outro entre 2 e 24 caracteres.'
         : code === 'account-exists' ? 'Já existe uma conta local neste navegador. Entre com ela.'
           : code === 'password-invalid' ? 'Use uma senha com pelo menos 10 caracteres.'
             : 'Nickname ou senha incorretos.';
     } finally { this.authBusy = false; }
   }
-  logout(): void { this.usage.endSession(); this.profiles.deactivate(); this.accounts.signOut(); void this.router.navigate(['/']); }
-  private refreshHeaderPhoto(): void {
-    const reference = this.profiles.activeProfile?.customImageRef ?? null;
+  logout(): void { this.closeUserMenu(); this.usage.endSession(); this.profiles.deactivate(); this.accounts.signOut(); void this.router.navigate(['/']); }
+  private refreshHeaderPhoto(reference: string | null = this.profiles.activeProfile?.customImageRef ?? this.accounts.profileDraft?.imageRef ?? null): void {
     if (reference === this.headerImageRef) return;
     this.clearHeaderPhoto();
     this.headerImageRef = reference;
     if (reference) void this.profileImages.load(reference).then((image) => {
-      if (this.headerImageRef === reference && image) this.headerPhotoUrl = URL.createObjectURL(image);
+      if (this.headerImageRef === reference && image) this.headerPhotoUrl.set(URL.createObjectURL(image));
     }).catch(() => undefined);
   }
   private clearHeaderPhoto(): void {
-    if (this.headerPhotoUrl) URL.revokeObjectURL(this.headerPhotoUrl);
-    this.headerPhotoUrl = null;
+    const photoUrl = this.headerPhotoUrl();
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    this.headerPhotoUrl.set(null);
     this.headerImageRef = null;
   }
 }

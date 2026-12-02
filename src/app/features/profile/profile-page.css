@@ -13,3 +13,17 @@
 .profile-finish-preview { display:grid; justify-items:center; gap:.55rem; margin:1rem 0; padding:1.1rem; text-align:center; background:linear-gradient(135deg,#2a2233,#18171e); border:1px solid #b08d5755; }
 .profile-finish-preview .cover-preview { width:100%; max-height:150px; object-fit:cover; }
 .profile-finish-preview h3,.profile-finish-preview p { margin:.2rem; }
+.profile-page .symbol-modal{width:min(100%,820px);max-height:min(92vh,900px);overflow:auto;background:radial-gradient(ellipse at 50% 0,rgba(110,74,142,.17),transparent 48%),#201f1c}
+.profile-page app-tarot-card.sample-art{display:block;width:min(40vw,210px);margin:1rem auto}
+.profile-page .symbol-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:.7rem;max-height:40vh;padding:.25rem}
+.profile-page .symbol-grid button{min-width:0;min-height:110px;display:flex;flex-direction:column;justify-content:flex-start;gap:.42rem;padding:.45rem;background:linear-gradient(155deg,#211a29,#15131a);border-radius:7px;text-align:center;transition:border-color .18s ease,background .18s ease}
+.profile-page .symbol-grid button.selected{border-color:#d3b66e;background:linear-gradient(155deg,#32253e,#19151d);box-shadow:0 0 0 1px #b08d5780,0 4px 15px #09070b}
+.profile-page .symbol-grid button:focus-visible{outline:2px solid #e5c981;outline-offset:2px}
+.profile-page .symbol-grid button span{width:100%;font:500 .74rem/1.25 var(--font-display,Georgia,serif);color:var(--old-ivory);overflow-wrap:anywhere}
+.profile-page app-tarot-card.symbol-tarot-card{width:60px;flex:none;pointer-events:none}
+.profile-page app-tarot-card.profile-arcana-card{width:34px;flex:none;pointer-events:none}
+.profile-page .identity-badges{align-items:center}
+.profile-page .identity-badges strong{margin-right:.35rem}
+.profile-page .symbol-grid button:hover{border-color:#b08d57;background:#2b2233}
+@media(max-width:560px){.profile-page .symbol-modal{padding:1.1rem .8rem}.profile-page .symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.profile-page app-tarot-card.sample-art{width:min(58vw,190px)}.profile-page .symbol-grid button{min-height:104px}.profile-page app-tarot-card.symbol-tarot-card{width:56px}}
+.profile-page app-tarot-card.sample-art{padding:0;border:0;background:transparent;box-shadow:none}

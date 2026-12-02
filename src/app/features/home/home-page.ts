@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TarotCardComponent } from '../../shared/components/tarot-card/tarot-card';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, TarotCardComponent],
   template: `
     <section class="home-hero" aria-labelledby="home-title">
       <img class="hero-background" src="assets/scenes/astral-citadel-hero.png" alt="" aria-hidden="true" />
@@ -26,7 +27,7 @@ import { RouterLink } from '@angular/router';
       <header class="section-heading"><div><p class="eyebrow">ESCOLHA POR ONDE COMEÇAR</p><h2 id="discover-title">Seu espaço entre as estrelas</h2></div></header>
       <div class="discovery-grid">
         <a class="discovery-card identity-card" routerLink="/perfil">
-          <img src="assets/mystic/arcana-high-priestess-sample.png" alt="Ilustração original da Sacerdotisa do tarô" loading="lazy" />
+          <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
           <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>Crie seu perfil</h3><p>Escolha seu nickname, signo e, se desejar, um arcano para representar sua jornada.</p><span class="card-link">Explorar perfil <span aria-hidden="true">↗</span></span></div>
         </a>
         <a class="discovery-card dice-card" routerLink="/dados">
@@ -43,4 +44,6 @@ import { RouterLink } from '@angular/router';
   `,
   styleUrl: './home-page.css',
 })
-export class HomePage {}
+export class HomePage {
+  readonly homeArcana = { src: 'assets/mystic/arcana-high-priestess-sample.png', alt: 'Gravura mística da Sacerdotisa entre dois pilares', caption: 'A Sacerdotisa', number: 'II' };
+}

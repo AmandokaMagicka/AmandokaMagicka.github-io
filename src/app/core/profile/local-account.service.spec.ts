@@ -65,4 +65,16 @@ describe('LocalAccountService', () => {
     service.clearProfileDraft();
     expect(service.profileDraft).toBeUndefined();
   });
+
+  it('rolls back a new account and reports a session persistence failure', async () => {
+    const originalSet = storage.set.bind(storage);
+    vi.spyOn(storage, 'set').mockImplementation((key, payload) => {
+      if (key === 'amandoka-magicka.local-account-session') throw new Error('storage unavailable');
+      originalSet(key, payload);
+    });
+
+    await expect(service.register('Morgana', 'a long test passphrase')).rejects.toThrow('persistence-error');
+    expect(storage.get('amandoka-magicka.local-account')).toBeNull();
+    expect(service.activeNickname).toBeNull();
+  });
 });

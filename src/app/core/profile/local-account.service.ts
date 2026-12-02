@@ -18,6 +18,7 @@ const ITERATIONS = 210_000;
 @Injectable({ providedIn: 'root' })
 export class LocalAccountService {
   private readonly current = signal<string | null>(null);
+  private readonly accountRevision = signal(0);
   private readonly sessionListeners = new Set<(nickname: string | null) => void>();
 
   constructor(private readonly storage: LocalStorageService) {
@@ -31,7 +32,8 @@ export class LocalAccountService {
   get account(): LocalAccount | null { return this.current() ? this.findAccount(this.current()!) : null; }
   get activeNickname(): string | null { return this.current(); }
   get signedIn(): boolean { return this.current() !== null; }
-  get profileDraft(): LocalAccount['profileDraft'] { return this.account?.profileDraft ?? undefined; }
+  get profileDraft(): LocalAccount['profileDraft'] { this.accountRevision(); return this.account?.profileDraft ?? undefined; }
+  isNicknameTaken(nickname: string): boolean { return this.findAccount(nickname) !== null; }
   onSessionChange(listener: (nickname: string | null) => void): () => void { this.sessionListeners.add(listener); return () => this.sessionListeners.delete(listener); }
   private notifySession(): void { for (const listener of this.sessionListeners) listener(this.activeNickname); }
   private readonly onStorage = (event: StorageEvent): void => {
@@ -59,12 +61,27 @@ export class LocalAccountService {
     if (!validateNickname(nickname).valid) throw new Error('nickname-invalid');
     if (this.findAccount(nickname)) throw new Error('account-exists');
     if (!passwordValid(password)) throw new Error('password-invalid');
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const passwordHash = await this.derive(password, salt);
+    if (!globalThis.crypto?.subtle || !globalThis.crypto.getRandomValues) throw new Error('crypto-unavailable');
+    let salt: Uint8Array;
+    let passwordHash: string;
+    try {
+      salt = crypto.getRandomValues(new Uint8Array(16));
+      passwordHash = await this.derive(password, salt);
+    } catch { throw new Error('crypto-unavailable'); }
     const store = this.accountStore;
     store.accounts.push({ nickname: nickname.trim(), salt: encode(salt), passwordHash, createdAt: new Date().toISOString() });
-    this.storage.set(ACCOUNT_KEY, store);
-    this.signIn(nickname.trim(), keepConnected);
+    try { this.storage.set(ACCOUNT_KEY, store); }
+    catch { throw new Error('persistence-error'); }
+    try { this.signIn(nickname.trim(), keepConnected); }
+    catch (error) {
+      const rollback = this.accountStore;
+      rollback.accounts = rollback.accounts.filter((account) => normalizeNickname(account.nickname) !== normalizeNickname(nickname));
+      try {
+        if (rollback.accounts.length) this.storage.set(ACCOUNT_KEY, rollback);
+        else this.storage.remove(ACCOUNT_KEY);
+      } catch { /* Keep the original persistence error. */ }
+      throw error;
+    }
   }
 
   async login(nickname: string, password: string, keepConnected = true): Promise<void> {
@@ -98,9 +115,11 @@ export class LocalAccountService {
   }
 
   private signIn(nickname: string, remember: boolean): void {
+    try {
+      if (remember) this.storage.set(SESSION_KEY, { active: true, nickname });
+      else this.storage.remove(SESSION_KEY);
+    } catch { throw new Error('persistence-error'); }
     this.current.set(nickname);
-    if (remember) this.storage.set(SESSION_KEY, { active: true, nickname });
-    else this.storage.remove(SESSION_KEY);
     this.notifySession();
   }
 
@@ -117,9 +136,11 @@ export class LocalAccountService {
     const store = this.accountStore;
     store.accounts = store.accounts.map((account) => normalizeNickname(account.nickname) === normalizeNickname(updated.nickname) ? updated : account);
     this.storage.set(ACCOUNT_KEY, store);
+    this.accountRevision.update((value) => value + 1);
   }
 
   private async derive(password: string, salt: Uint8Array): Promise<string> {
+    if (!globalThis.crypto?.subtle) throw new Error('crypto-unavailable');
     const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(salt), iterations: ITERATIONS }, key, 256);
     return encode(new Uint8Array(bits));

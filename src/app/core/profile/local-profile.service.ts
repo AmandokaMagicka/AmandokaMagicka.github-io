@@ -1,4 +1,4 @@
-import { Inject, Injectable, Optional } from '@angular/core';
+import { Inject, Injectable, Optional, signal } from '@angular/core';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfile, ProfileImageSelection, validateProfile } from './local-profile';
 import { isCanonicalCreatorNickname, normalizeNickname } from './reserved-nickname';
@@ -10,22 +10,25 @@ const PROFILE_SESSION_KEY = 'amandoka-magicka.local-profile-session';
 
 @Injectable({ providedIn: 'root' })
 export class LocalProfileService {
+  readonly revision = signal(0);
   private active = false;
   constructor(private readonly storage: LocalStorageService, @Optional() @Inject(LocalAccountService) private readonly accounts: LocalAccountService | null = null) {
     this.active = storage.get<boolean>(this.profileSessionKey()) === true && this.profile !== null;
     if (!this.active) storage.remove(this.profileSessionKey());
   }
 
-  get activeProfile(): LocalProfile | null { return this.active ? this.profile : null; }
+  get activeProfile(): LocalProfile | null { this.revision(); return this.active ? this.profile : null; }
   activate(): LocalProfile | null {
     this.active = this.profile !== null;
     if (this.active) this.storage.set(this.profileSessionKey(), true);
+    this.revision.update((value) => value + 1);
     return this.activeProfile;
   }
   deactivate(): void {
     this.active = false;
     this.storage.remove(this.profileSessionKey());
     this.storage.remove(PROFILE_SESSION_KEY);
+    this.revision.update((value) => value + 1);
   }
 
   get profile(): LocalProfile | null {
@@ -75,6 +78,7 @@ export class LocalProfileService {
     this.storage.set(this.profileStorageKey(), profile);
     this.active = true;
     this.storage.set(this.profileSessionKey(), true);
+    this.revision.update((value) => value + 1);
     return profile;
   }
 
@@ -82,6 +86,7 @@ export class LocalProfileService {
     this.active = false;
     this.storage.remove(this.profileSessionKey());
     this.storage.remove(this.profileStorageKey());
+    this.revision.update((value) => value + 1);
   }
 
   updateImage(avatar: string, image: ProfileImageSelection): LocalProfile | null {
@@ -95,6 +100,7 @@ export class LocalProfileService {
     };
     if (image.source === 'preset') delete updated.customImageRef;
     this.storage.set(this.profileStorageKey(), updated);
+    this.revision.update((value) => value + 1);
     return updated;
   }
 
@@ -105,6 +111,7 @@ export class LocalProfileService {
       && !/^zodiac-(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/.test(changes.zodiacId ?? '')) return null;
     const updated: LocalProfile = { ...current, ...changes, profileVersion: 2 };
     this.storage.set(this.profileStorageKey(), updated);
+    this.revision.update((value) => value + 1);
     return updated;
   }
 

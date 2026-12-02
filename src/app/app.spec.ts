@@ -3,9 +3,20 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { LocalProfileService } from './core/profile/local-profile.service';
+import { LegacyNotificationService } from './core/profile/legacy-notification.service';
+import { ACHIEVEMENT_CATALOG } from './core/profile/achievement.service';
+import { LocalStorageService } from './core/storage/local-storage.service';
+
+function seedConnectedAccount(nickname: string): void {
+  TestBed.inject(LocalStorageService).set('amandoka-magicka.local-account', {
+    accounts: [{ nickname, salt: 'AA==', passwordHash: 'AA==', createdAt: new Date().toISOString() }],
+  });
+  TestBed.inject(LocalStorageService).set('amandoka-magicka.local-account-session', { active: true, nickname });
+}
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],
@@ -35,17 +46,32 @@ describe('App', () => {
       .toContain('Um grimório em construção');
   });
 
-  it('offers guest access actions and profile navigation without embedding a form', async () => {
+  it('offers guest account popups without exposing profile navigation or account details', async () => {
     const fixture = TestBed.createComponent(App);
+    const notifications = TestBed.inject(LegacyNotificationService);
+    notifications.enqueue({ definition: ACHIEVEMENT_CATALOG[0], unlockedAt: new Date().toISOString() });
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
     const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.textContent).not.toContain('Morgana');
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
-    expect(rendered.querySelector('.primary-nav a[routerLink="/perfil"]')).not.toBeNull();
+    expect(rendered.querySelector('.primary-nav a[routerLink="/perfil"]')).toBeNull();
+    expect(rendered.querySelector('.notification-button')).toBeNull();
+    expect(rendered.querySelector('.achievement-toast')).toBeNull();
+    expect(rendered.querySelector('.user-menu')).toBeNull();
     expect(rendered.querySelector('form')).toBeNull();
+
+    rendered.querySelector<HTMLButtonElement>('.guest-actions button:first-child')?.click();
+    fixture.detectChanges();
+    expect(rendered.querySelector('.auth-dialog h1')?.textContent).toContain('Entrar');
+    fixture.componentInstance.closeAuth();
+    rendered.querySelector<HTMLButtonElement>('.create-profile-button')?.click();
+    fixture.detectChanges();
+    expect(rendered.querySelector('.auth-dialog h1')?.textContent).toContain('Criar uma conta');
+    notifications.clear();
 
   });
 
@@ -59,12 +85,14 @@ describe('App', () => {
     fixture.detectChanges();
 
     const rendered = fixture.nativeElement as HTMLElement;
+    expect(rendered.textContent).not.toContain('Morgana');
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
     expect(rendered.querySelector('.user-menu')).toBeNull();
   });
 
-  it('shows the active profile menu and logout preserves its saved data', async () => {
+  it('shows the connected greeting, neutral image and compact menu, and logout preserves saved data', async () => {
+    seedConnectedAccount('Morgana');
     const fixture = TestBed.createComponent(App);
     const profiles = TestBed.inject(LocalProfileService);
     const saved = profiles.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
@@ -72,15 +100,49 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const rendered = fixture.nativeElement as HTMLElement;
-    expect(rendered.querySelector('.user-menu')?.textContent).toContain('Morgana');
-    expect(rendered.querySelector('.user-menu')?.textContent).toContain('Meu perfil');
-    rendered.querySelector<HTMLButtonElement>('.user-menu nav button')?.click();
+    expect(rendered.querySelector('.guest-actions')).toBeNull();
+    expect(rendered.querySelector('.notification-button')).not.toBeNull();
+    expect(rendered.querySelector('.user-menu-trigger')?.textContent).toContain('Olá, Morgana!');
+    expect(rendered.querySelector<HTMLImageElement>('.header-avatar')?.getAttribute('src')).toBe('assets/avatar-neutral.svg');
+    rendered.querySelector<HTMLButtonElement>('.user-menu-trigger')?.click();
+    fixture.detectChanges();
+    expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain('Meu perfil');
+    for (const item of ['Editar perfil', 'Conquistas', 'Configurações', 'Sair']) {
+      expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain(item);
+    }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(rendered.querySelector('.user-menu-panel')).toBeNull();
+
+    rendered.querySelector<HTMLButtonElement>('.user-menu-trigger')?.click();
+    fixture.detectChanges();
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    fixture.detectChanges();
+    expect(rendered.querySelector('.user-menu-panel')).toBeNull();
+
+    rendered.querySelector<HTMLButtonElement>('.user-menu-trigger')?.click();
+    fixture.detectChanges();
+    rendered.querySelector<HTMLButtonElement>('.user-menu-panel button')?.click();
     fixture.detectChanges();
     expect(profiles.activeProfile).toBeNull();
-    expect(profiles.profile).toEqual(saved);
+    expect(TestBed.inject(LocalStorageService).get('amandoka-magicka.local-profile.morgana')).toEqual(saved);
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Entrar');
     expect(rendered.querySelector('.guest-actions')?.textContent).toContain('Criar conta');
     expect(rendered.querySelector('.user-menu')).toBeNull();
+  });
+
+  it('updates the connected greeting immediately when the profile nickname changes', async () => {
+    seedConnectedAccount('Morgana');
+    const fixture = TestBed.createComponent(App);
+    const profiles = TestBed.inject(LocalProfileService);
+    profiles.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    profiles.save('Morgana Vale', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.user-menu-trigger')?.textContent).toContain('Olá, Morgana Vale!');
   });
 
   it('navigates to the dice roller from the application shell', async () => {
@@ -94,5 +156,36 @@ describe('App', () => {
     const rendered = fixture.nativeElement as HTMLElement;
     expect(rendered.querySelector('a[routerLink="/dados"]')?.textContent).toContain('Dados');
     expect(rendered.querySelector('h1')?.textContent).toContain('Dados & rolagens');
+  });
+
+  it('explains registration requirements and updates confirmation when either password changes', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    app.openProfileMode('create');
+    expect(app.registrationValid).toBe(false);
+    expect(app.missingRegistrationFields).toEqual([
+      'nickname válido', 'senha de 10 a 128 caracteres', 'confirmação igual à senha',
+    ]);
+
+    app.onNicknameChange('Morgana');
+    app.onPasswordChange('long-enough-password');
+    app.onConfirmChange('long-enough-passw0rd');
+    expect(app.confirmError).toBe('As senhas não coincidem.');
+    app.onPasswordChange('long-enough-passw0rd');
+    expect(app.confirmError).toBe('');
+    expect(app.registrationValid).toBe(true);
+  });
+
+  it('explains invalid and duplicate nicknames without weakening account validation', async () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    app.openProfileMode('create');
+    app.onNicknameChange('M');
+    expect(app.nicknameError).toBe('O nickname deve possuir entre 2 e 24 caracteres.');
+    await app.accounts.register('Morgana', 'a long test passphrase');
+    app.onNicknameChange('morgana');
+    expect(app.nicknameError).toBe('Este nickname já está em uso.');
+    app.onNicknameChange('Amandoka');
+    expect(app.nicknameError).toContain('reservado exclusivamente à Criadora');
   });
 });

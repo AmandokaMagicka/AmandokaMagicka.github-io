@@ -73,3 +73,7 @@ ValidaÃ§Ã£o F01-R6: 317 testes em 28 arquivos aprovados; npm run build aprovado 
 | F02-R4 | Dados fÃ­sicos 3D Dice Box, tema Ametista Arcana, integraÃ§Ã£o de faces no motor e compatibilidade com Pages | ImplementaÃ§Ã£o e validaÃ§Ã£o tÃ©cnica concluÃ­das; revisÃ£o visual da Criadora pendente |
 
 A Criadora deve revisar as capturas reais desktop, vantagem e mobile de F02-R4. NÃ£o iniciar a prÃ³xima funcionalidade antes dessa revisÃ£o. A captura de crÃ­tico natural nÃ£o foi obtida e nÃ£o Ã© critÃ©rio visual validado.
+
+## UX — prévia de identidade mística (2026-12-02)
+
+Implementado componente standalone compartilhado para a consulta informativa de zodíaco e arcanos durante a criação/personalização. A seleção final continua no modal Aplicar/Voltar; signo obrigatório, arcano opcional, identidade separada de foto e efeitos mecânicos preservados. Testes: 337 executados: 336 aprovados e 1 falha em `LocalAccountService` (rollback de persistência de sessão).. Build bloqueado pelo orçamento de `home-page.css` (8,33 kB > 8 kB); nenhuma captura de navegador real foi gerada nesta execução por falta de controlador de navegador instalado. Desktop/mobile e aprovação visual aguardam capturas revisáveis da Criadora.
