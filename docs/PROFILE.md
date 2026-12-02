@@ -1,4 +1,6 @@
-# Perfil local e expansão F01-R1
+# Perfil local e expansão F01-R1 / F01-R2
+
+Amandoka é a Criadora e autoridade final do projeto. Sua identidade e a identidade oficial do Amandoka Magicka são permanentemente reservadas. A política abaixo deve permanecer em todas as funcionalidades futuras e não pode ser alterada sem autorização explícita da Criadora.
 
 ## Personalização
 
@@ -14,9 +16,12 @@ O selo **Criadora** usa moldura dourada e símbolo próprio próximo ao nickname
 
 ## Nicknames
 
-`src/app/core/profile/reserved-nickname.ts` é independente da interface. A normalização aplica NFKD, remove acentos e separadores, trata substituições comuns de números, alguns homoglifos Unicode e letras repetidas. A política bloqueia o núcleo reservado, prefixos/sufixos e grafias próximas por distância Damerau–Levenshtein. O nome comum `Amanda` é permitido. `validateNickname` aceita uma lista de nomes conhecidos, preparando consultas futuras de disponibilidade; nenhum dado global está disponível ou é alegado como verificado hoje.
+`src/app/core/profile/reserved-nickname.ts` é independente da interface e protege dinamicamente `Amandoka`, `Amandoka Magicka` e `Amandoka Mágicka`. A normalização aplica NFKD, remove diacríticos, separadores e caracteres invisíveis, mapeia homoglifos latinos comuns e substituições leetspeak e reduz letras duplicadas. A comparação verifica janelas do texto normalizado com distância Damerau–Levenshtein: limite de uma edição para `amandoka` e duas para os nomes compostos. Isso detecta prefixos, sufixos, sobrenomes, omissões, adições e transposições próximos sem bloquear os exemplos comuns `Amanda`, `AmandaSilva`, `MagickaWizard`, `DarkMage`, `Arcana` e `LadyAmanda`. Como limiar heurístico, pode haver falsos positivos e negativos; não cobre todo sistema de escrita. `validateNickname` aceita nomes conhecidos para futura disponibilidade, mas nenhum dado global está disponível ou é alegado como verificado hoje.
 
 Tentativas reservadas exibem uma explicação objetiva e uma das 20 mensagens fornecidas, selecionada aleatoriamente sem repetir a mensagem da tentativa inválida imediatamente anterior.
+Validação F01-R2: 15 arquivos de teste e 190 testes aprovados; build de produção aprovado. O humor é somente texto de interface e não altera regras nem recursos do jogo.
+
+Somente o perfil legado preexistente com nickname exato `Amandoka` recebe `creatorIdentity` durante migração. Edições desse perfil preservam sua identidade local, foto, avatar e configurações; nickname reservado não concede privilégios por si só. Excluir ou renomear o perfil não libera os nomes para novos perfis. O marcador em armazenamento local pode ser adulterado e não comprova identidade; validação remota será necessária para exclusividade global e proteção efetiva do título.
 
 ## Limitações
 

@@ -45,4 +45,6 @@ F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B est
 
 F01-R1 está documentada em [Perfil local e expansão](PROFILE.md), incluindo migração do perfil legado, fotos no IndexedDB e limites de segurança do título local.
 
+F01-R2 centraliza a reserva de `Amandoka`, `Amandoka Magicka` e `Amandoka Mágicka` em `src/app/core/profile/reserved-nickname.ts`. A validação separa normalização e similaridade: NFKD remove diacríticos; homoglifos comuns e leetspeak são mapeados; pontuação, espaços, caracteres invisíveis e demais separadores são removidos; sequências duplicadas são reduzidas. Janelas do nickname são comparadas contra cada nome por Damerau–Levenshtein: até uma edição para `amandoka` e até duas para os nomes compostos. Essa política heurística local tem falsos positivos/negativos possíveis e não fornece prova de identidade ou unicidade global. A autorização de título continua vinculada ao marcador local migrado do perfil legado; exclusividade efetiva exige validação remota autenticada.
+
 Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).

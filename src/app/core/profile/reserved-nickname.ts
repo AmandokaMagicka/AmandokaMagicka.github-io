@@ -1,11 +1,17 @@
-const CREATOR_NICKNAME = 'amandoka';
+const RESERVED_BASES = ['amandoka', 'amandokamagicka', 'amandokamagika'] as const;
 
+// Common Cyrillic and Greek homoglyphs mapped to their Latin visual equivalents.
 const CONFUSABLES: Readonly<Record<string, string>> = {
-  а: 'a', А: 'a', Α: 'a', α: 'a', е: 'e', Е: 'e', Ε: 'e', ε: 'e', о: 'o', О: 'o', Ο: 'o', ο: 'o',
-  р: 'p', Р: 'p', Ρ: 'p', ρ: 'p', с: 'c', С: 'c', х: 'x', Х: 'x', Χ: 'x', χ: 'x', у: 'y', У: 'y',
-  і: 'i', І: 'i', Ι: 'i', ι: 'i', ј: 'j', Ј: 'j', к: 'k', К: 'k', Κ: 'k', κ: 'k', м: 'm', М: 'm',
-  т: 't', Т: 't', Τ: 't', в: 'b', В: 'b', н: 'h', Н: 'h', Η: 'h', һ: 'h', ԁ: 'd',
-  ѕ: 's', Ѕ: 's', ɡ: 'g', զ: 'q', ԛ: 'q', ӏ: 'l', Ӏ: 'l', ℓ: 'l',
+  '\u0430': 'a', '\u0410': 'a', '\u03b1': 'a', '\u0391': 'a',
+  '\u0435': 'e', '\u0415': 'e', '\u03b5': 'e', '\u0395': 'e',
+  '\u043e': 'o', '\u041e': 'o', '\u03bf': 'o', '\u039f': 'o',
+  '\u0440': 'p', '\u0420': 'p', '\u03c1': 'p', '\u03a1': 'p',
+  '\u0441': 'c', '\u0421': 'c', '\u0445': 'x', '\u0425': 'x', '\u03c7': 'x', '\u03a7': 'x',
+  '\u0443': 'y', '\u0423': 'y', '\u0456': 'i', '\u0406': 'i', '\u03b9': 'i', '\u0399': 'i',
+  '\u0458': 'j', '\u0408': 'j', '\u043a': 'k', '\u041a': 'k', '\u03ba': 'k', '\u039a': 'k',
+  '\u043c': 'm', '\u041c': 'm', '\u0442': 't', '\u0422': 't', '\u03c4': 't', '\u03a4': 't',
+  '\u0432': 'b', '\u0412': 'b', '\u043d': 'h', '\u041d': 'h', '\u0397': 'h',
+  '\u0455': 's', '\u0405': 's', '\u0261': 'g', '\u2113': 'l',
 };
 const LEET: Readonly<Record<string, string>> = {
   '0': 'o', '1': 'i', '!': 'i', '|': 'i', '3': 'e', '4': 'a', '@': 'a',
@@ -19,7 +25,7 @@ export interface NicknameValidation {
   error?: NicknameError;
 }
 
-/** Normalizes Unicode lookalikes, leetspeak, accents, punctuation, and repeated letters. */
+/** Unicode-normalizes, folds accents/confusables/leetspeak and removes separators. */
 export function normalizeNickname(value: string): string {
   if (typeof value !== 'string') return '';
   const decomposed = value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
@@ -35,12 +41,7 @@ export function isCanonicalCreatorNickname(value: string): boolean {
 export function isReservedCreatorNickname(value: string): boolean {
   const normalized = normalizeNickname(value);
   if (!normalized) return false;
-  if (normalized.includes(CREATOR_NICKNAME)) return true;
-
-  // A bounded edit distance catches close spellings while leaving common “Amanda” available.
-  const distance = damerauLevenshtein(normalized, CREATOR_NICKNAME);
-  const threshold = normalized.length >= 8 ? 2 : 1;
-  return distance <= threshold;
+  return RESERVED_BASES.some((reserved) => containsSimilarName(normalized, reserved));
 }
 
 /** Supports future availability checks using a caller-provided set of known nicknames. */
@@ -61,6 +62,20 @@ export function validateNickname(
   return { valid: true, normalized };
 }
 
+/** Match a reserved spelling inside prefixes/suffixes and tolerate up to two local edits. */
+function containsSimilarName(candidate: string, reserved: string): boolean {
+  if (candidate.includes(reserved)) return true;
+  const maxDistance = reserved.length >= 12 ? 2 : 1;
+  const minLength = Math.max(2, reserved.length - maxDistance);
+  const maxLength = Math.min(candidate.length, reserved.length + maxDistance);
+  for (let length = minLength; length <= maxLength; length++) {
+    for (let start = 0; start <= candidate.length - length; start++) {
+      if (damerauLevenshtein(candidate.slice(start, start + length), reserved) <= maxDistance) return true;
+    }
+  }
+  return false;
+}
+
 function damerauLevenshtein(left: string, right: string): number {
   const rows = left.length + 1;
   const columns = right.length + 1;
@@ -70,11 +85,7 @@ function damerauLevenshtein(left: string, right: string): number {
   for (let i = 1; i < rows; i++) {
     for (let j = 1; j < columns; j++) {
       const cost = left[i - 1] === right[j - 1] ? 0 : 1;
-      distance[i][j] = Math.min(
-        distance[i - 1][j] + 1,
-        distance[i][j - 1] + 1,
-        distance[i - 1][j - 1] + cost,
-      );
+      distance[i][j] = Math.min(distance[i - 1][j] + 1, distance[i][j - 1] + 1, distance[i - 1][j - 1] + cost);
       if (i > 1 && j > 1 && left[i - 1] === right[j - 2] && left[i - 2] === right[j - 1]) {
         distance[i][j] = Math.min(distance[i][j], distance[i - 2][j - 2] + cost);
       }

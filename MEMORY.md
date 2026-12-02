@@ -6,6 +6,8 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 
 ## Decisões
 
+- Amandoka é a Criadora e autoridade final do projeto. Sua identidade e a identidade oficial do Amandoka Magicka são permanentemente reservadas. Toda funcionalidade futura deve preservar essa política; mudanças exigem autorização explícita da Criadora.
+
 - Framework criado com Angular e CLI 22.3.0; TypeScript 6.0.3; testes com Vitest 5.1.2.
 - Aplicação exclusivamente cliente, com rotas `/`, `/sobre`, `/perfil` e `/dados`.
 - Tema global baseado em carvão, pedra, marfim, bronze e carmesim; títulos serifados.
@@ -20,6 +22,7 @@ Amandoka Magicka é um RPG narrativo e tático single-player de fantasia sombria
 
 - F01 — Perfil local: concluída; criação, edição e exclusão confirmada; nome e avatar validados; data de criação preservada; dados restaurados pelo LocalStorageService. 5 arquivos de teste, 13 testes aprovados; build de produção sem erros.
 - F01-R1 — Expansão do perfil: concluída nesta autorização. Migra o registro legado sem perder nickname/avatar/data; somente o registro legado com `Amandoka` exato recebe `creatorIdentity`; perfil suporta avatar predefinido ou referência de imagem no LocalStorage com bytes em IndexedDB. Inclui 34 avatares novos (12 signos e 22 arcanos), política local de nicknames reservados e mensagens variáveis.
+- F01-R2 — Política definitiva de nicknames reservados: normalização Unicode NFKD, remoção de diacríticos/separadores/caracteres invisíveis, mapeamento de homoglifos latinos comuns, substituições leetspeak e comparação de janelas por Damerau–Levenshtein. Os nomes `Amandoka`, `Amandoka Magicka` e `Amandoka Mágicka` e variações próximas permanecem reservados. O perfil legado canônico continua sendo o único caminho de migração que atribui `creatorIdentity`; persistência local não autentica identidade e segurança global requer backend. Validação: `npm.cmd test -- --watch=false` — 15 arquivos e 190 testes aprovados; `npm.cmd run build` — build de produção aprovado.
 - Validação F01-R1: `npm.cmd test -- --watch=false` — 15 arquivos e 186 testes aprovados; `npm.cmd run build` — build de produção sem avisos; `git diff --check` — aprovado. Exclusividade global e identidade efetiva aguardam autenticação/validação remota futura.
 - F02 — Motor de dados e rolagens: concluída; d4 a d100, expressões com modificador, vantagem/desvantagem de d20, faces/totais, histórico persistente e página `/dados`. 8 arquivos de teste, 41 testes aprovados; build de produção sem erros nem avisos.
 - F03 — Motor de regras D&D 2024: em andamento, dividido nas subetapas F03-A a F03-H conforme aprovação do usuário.

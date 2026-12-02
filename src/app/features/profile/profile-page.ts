@@ -181,7 +181,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     });
     if (!nickname.valid && nickname.error === 'reserved') {
       this.reservedMessage = this.reservedMessagePicker();
-      this.reservedExplanation = 'Esse nickname é reservado à Criadora e não pode ser usado por novos perfis.';
+      this.reservedExplanation = 'Este nickname é reservado exclusivamente à Criadora. Escolha outro nome.';
     }
     if (this.imageSource === 'custom' && !this.selectedImage && !this.savedImageRef) {
       this.errors.customImage = 'Envie uma foto antes de salvar o perfil.';

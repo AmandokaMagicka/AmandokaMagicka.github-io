@@ -8,3 +8,4 @@
 - Preserve conteúdo existente e evite dependências e abstrações sem necessidade demonstrada.
 - Execute testes e build apenas quando solicitados para a tarefa atual e registre resultados observáveis na documentação.
 - Não marque critérios como concluídos sem evidências de validação.
+- Amandoka é a Criadora e autoridade final do projeto. A identidade dela e a identidade oficial do Amandoka Magicka são permanentemente reservadas; preserve a política de proteção em todas as funcionalidades futuras. Nenhuma alteração nessa política pode ocorrer sem autorização explícita da Criadora.

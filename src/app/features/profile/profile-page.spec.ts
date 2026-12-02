@@ -58,7 +58,7 @@ describe('ProfilePage', () => {
     await fixture.componentInstance.save();
     const firstMessage = fixture.componentInstance.reservedMessage;
     expect(firstMessage).toBeTruthy();
-    expect(fixture.componentInstance.reservedExplanation).toContain('reservado à Criadora');
+    expect(fixture.componentInstance.reservedExplanation).toBe('Este nickname é reservado exclusivamente à Criadora. Escolha outro nome.');
     expect(TestBed.inject(LocalProfileService).profile).toBeNull();
 
     fixture.componentInstance.clearErrors();
