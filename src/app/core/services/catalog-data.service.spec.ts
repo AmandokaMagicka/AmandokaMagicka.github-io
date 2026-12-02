@@ -70,4 +70,3 @@ describe('CatalogDataService', () => {
     await expect(invalid).rejects.toThrow();
   });
 });
-
