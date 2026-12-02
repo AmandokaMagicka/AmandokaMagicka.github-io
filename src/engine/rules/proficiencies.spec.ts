@@ -42,6 +42,8 @@ describe('proficiency rules (F03-B)', () => {
     const alternate = calculateSkillModifier(scores, 'athletics', 3, strengthSkill, { ability: 'charisma' });
     expect(normal).toMatchObject({ ability: 'strength', abilityModifier: 2, proficiencyModifier: 3, total: 5 });
     expect(alternate).toMatchObject({ ability: 'charisma', total: 5 });
+    expect(() => calculateSkillModifier(scores, 'athletics', 3, strengthSkill, { ability: 'luck' as never }))
+      .toThrowError(ProficiencyRuleError);
   });
 
   it('applies Expertise once, half proficiency rounded down, and prevents duplicate stacking', () => {
@@ -106,5 +108,13 @@ describe('proficiency rules (F03-B)', () => {
     expect(() => addProficiencyGrant([], grant('bad', 'skill', 'fake-skill', 'proficient'))).toThrowError(ProficiencyRuleError);
     const duplicate = grant('same', 'skill', 'perception', 'proficient');
     expect(() => calculateSkillModifier(scores, 'perception', 2, [duplicate, duplicate])).toThrowError(ProficiencyRuleError);
+    const orphanedExpertise = grant('expert', 'skill', 'perception', 'expertise');
+    expect(() => calculateSkillModifier(scores, 'perception', 2, [orphanedExpertise])).toThrowError(ProficiencyRuleError);
+    const doubleExpertise = [
+      grant('training', 'skill', 'perception', 'proficient'),
+      grant('expertise-one', 'skill', 'perception', 'expertise', 'feature-one'),
+      grant('expertise-two', 'skill', 'perception', 'expertise', 'feature-two'),
+    ];
+    expect(() => calculateSkillModifier(scores, 'perception', 2, doubleExpertise)).toThrowError(ProficiencyRuleError);
   });
 });

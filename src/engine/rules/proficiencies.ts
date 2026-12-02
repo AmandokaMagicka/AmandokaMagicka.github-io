@@ -87,6 +87,9 @@ export function calculateSkillModifier(
   validateBonus(proficiencyBonus);
   if (!SKILL_NAMES.includes(skill)) throw new ProficiencyRuleError('Perícia inválida.');
   const ability = options.ability ?? SKILL_ABILITIES[skill];
+  if (!['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].includes(ability)) {
+    throw new ProficiencyRuleError('Atributo associado à perícia inválido.');
+  }
   const skillGrants = grants.filter((g): g is Extract<ProficiencyGrant, {kind:'skill'}> => g.kind === 'skill' && g.target === skill);
   const toolGrants = options.tool ? grants.filter((g) => g.kind === 'tool' && normalize(g.target) === normalize(options.tool!)) : [];
   const skillExpertise = skillGrants.some((g) => g.rank === 'expertise');
@@ -166,6 +169,16 @@ function validateGrants(grants: readonly ProficiencyGrant[]): void {
   if (!Array.isArray(grants)) throw new ProficiencyRuleError('Concessões devem ser uma lista.');
   const ids = new Set<string>();
   for (const grant of grants) { validateGrant(grant); if (ids.has(grant.id)) throw new ProficiencyRuleError('IDs de concessão duplicados.'); ids.add(grant.id); }
+  const expertiseSkills = grants.filter((grant): grant is Extract<ProficiencyGrant, { kind: 'skill' }> =>
+    grant.kind === 'skill' && grant.rank === 'expertise');
+  const expertiseTargets = new Set<SkillName>();
+  for (const expertise of expertiseSkills) {
+    if (expertiseTargets.has(expertise.target)
+      || !grants.some((grant) => grant.kind === 'skill' && grant.target === expertise.target && grant.rank === 'proficient')) {
+      throw new ProficiencyRuleError('Expertise exige proficiência na perícia e só pode ser aplicada uma vez.');
+    }
+    expertiseTargets.add(expertise.target);
+  }
 }
 function validateGrant(grant: ProficiencyGrant): void {
   if (!grant || typeof grant.id !== 'string' || !grant.id.trim() || !grant.source || typeof grant.source.id !== 'string'
