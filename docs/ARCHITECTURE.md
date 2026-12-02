@@ -31,6 +31,7 @@ src/
 - `DiceHistoryService` usa `LocalStorageService`, filtra entradas inválidas ao ler e conserva no máximo 100 resultados.
 - `src/engine/rules/abilities.ts` implementa F03-A sem Angular: score base, modificações, valor efetivo, modificador tabelado, array padrão, point buy, rolagem 4d6 descartando o menor e aumentos de atributos de background.
 - `src/engine/rules/proficiencies.ts` implementa F03-B sem Angular e reutiliza os modificadores F03-A; valida concessões externas, incluindo Expertise, sem acumular bônus indevidos.
+- `src/engine/rules/hit-points-armor.ts` implementa F03-D sem Angular; reutiliza dados, atributos e treinamento com escudos e mantém cálculos de PV/CA rastreáveis.
 - `PublicDataService` lê JSON tipado via `HttpClient`. Requer URL base explícita e aceita somente caminhos relativos terminados em `.json`.
 - A URL pública fica sem configuração até os repositórios existirem; sem backend, autenticação ou credenciais no frontend.
 - Não grave imagens em LocalStorage. Referencie arquivos por caminhos/URLs em dados estruturados.
@@ -40,6 +41,8 @@ src/
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
 
 F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md); seu motor reutiliza os cálculos de F03-A. F03-C está documentada em [Resolução de testes](CHECK_RESOLUTION.md) e compõe os motores F02/F03-A/F03-B sem dependência Angular. As subetapas seguintes permanecem fora do escopo até autorização.
+
+F03-D está documentada em [Pontos de vida e classe de armadura](HIT_POINTS_ARMOR.md); seu motor reutiliza F02/F03-A/F03-B e mantém separado o consumo de dados de vida em descansos, reservado à F03-F.
 
 `src/engine/rules/checks.ts` registra resolução d20, modificadores com fontes, CD e margem; reutiliza `rollDiceExpression`, `calculateAbilityModifier`/`effectiveAbilityScore` e regras de proficiência existentes. Inspiração Heroica substitui um dado por chamada e não gerencia o recurso persistente. Entradas inválidas de listas e índices de rerrolagem são rejeitados antes da rolagem.
 
