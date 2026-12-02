@@ -34,6 +34,10 @@ export type BackgroundAbilityIncrease =
   | { kind: 'two'; increaseByTwo: AbilityName; increaseByOne: AbilityName }
   | { kind: 'three'; abilities: readonly [AbilityName, AbilityName, AbilityName] };
 
+export type AbilityProgressionIncrease =
+  | { kind: 'ability-score-improvement'; increases: readonly [{ ability: AbilityName; amount: 2 }] | readonly [{ ability: AbilityName; amount: 1 }, { ability: AbilityName; amount: 1 }] }
+  | { kind: 'epic-boon'; ability: AbilityName };
+
 export class AbilityRuleError extends Error {
   constructor(
     message: string,
@@ -110,7 +114,7 @@ export function generateRandomAbilityScores(assignments: AbilityValues, random: 
   return assignGeneratedAbilityScores(rollRandomAbilityScorePool(random), assignments, 'random-generation');
 }
 
-/** Creates a score set from six base values in the score-modifier table's range. */
+/** Creates a score set using the general SRD ability-score domain (1–30). */
 export function createAbilityScoreSet(baseScores: AbilityValues): AbilityScoreSet {
   assertAbilityValues(baseScores);
   const result = {} as AbilityScoreSet;
@@ -136,12 +140,49 @@ export function effectiveAbilityScore(state: AbilityScoreState): number {
   return effective;
 }
 
-/** Uses only the SRD 5.2.1 Ability Scores and Modifiers table range (3–20). */
+/** Applies the SRD 5.2.1 modifier formula to a validated score in the 1–30 domain. */
 export function calculateAbilityModifier(score: number): number {
-  if (!Number.isInteger(score) || score < 3 || score > 20) {
-    throw invalidScore('A tabela de modificadores do SRD 5.2.1 cobre atributos de 3 a 20.');
+  if (!Number.isInteger(score) || score < 1 || score > 30) {
+    throw invalidScore('O valor de atributo deve ser inteiro entre 1 e 30.');
   }
   return Math.floor((score - 10) / 2);
+}
+
+/** Applies only the score increases and caps explicitly granted by SRD progression rules. */
+export function applyAbilityProgressionIncrease(scores: AbilityScoreSet, increase: AbilityProgressionIncrease): AbilityScoreSet {
+  assertAbilitySet(scores);
+  if (!increase || (increase.kind !== 'epic-boon' && increase.kind !== 'ability-score-improvement')) {
+    throw new AbilityRuleError('Melhoria de progressão inválida.', 'invalid-assignment');
+  }
+  if (increase.kind === 'epic-boon' && !ABILITY_NAMES.includes(increase.ability)) {
+    throw new AbilityRuleError('Atributo da Dádiva Épica inválido.', 'invalid-assignment');
+  }
+  if (increase.kind === 'ability-score-improvement' && !Array.isArray(increase.increases)) {
+    throw new AbilityRuleError('Aumentos da melhoria de atributo inválidos.', 'invalid-assignment');
+  }
+  const changes: Array<[AbilityName, number, number]> = increase.kind === 'epic-boon'
+    ? [[increase.ability, 1, 30]]
+    : increase.increases.map(({ ability, amount }) => [ability, amount, 20]);
+  if (new Set(changes.map(([ability]) => ability)).size !== changes.length
+    || changes.some(([ability, amount]) => !ABILITY_NAMES.includes(ability) || ![1, 2].includes(amount))
+    || (increase.kind === 'ability-score-improvement'
+      && !((changes.length === 1 && changes[0][1] === 2) || (changes.length === 2 && changes.every(([, amount]) => amount === 1))))) {
+    throw new AbilityRuleError('A melhoria de atributo deve aumentar atributos distintos segundo sua regra.', 'invalid-assignment');
+  }
+  const result = cloneAbilityScoreSet(scores);
+  for (const [ability, amount, cap] of changes) {
+    result[ability] = addAbilityModification(result[ability], {
+      id: `${increase.kind}-${ability}`,
+      source: increase.kind,
+      amount,
+      kind: 'bonus',
+      duration: 'permanent',
+    });
+    if (effectiveAbilityScore(result[ability]) > cap) {
+      throw new AbilityRuleError(`Este aumento não pode elevar o atributo acima de ${cap}.`, 'background-cap-exceeded');
+    }
+  }
+  return result;
 }
 
 /** Applies the SRD background increase choices to abilities allowed by a background. */
@@ -186,8 +227,8 @@ function assertAbilityValues(values: AbilityValues): void {
   }
   for (const ability of ABILITY_NAMES) {
     const score = values[ability];
-    if (!Number.isInteger(score) || score < 3 || score > 20) {
-      throw invalidScore(`O atributo ${ability} deve ser um inteiro entre 3 e 20 neste contexto.`);
+    if (!Number.isInteger(score) || score < 1 || score > 30) {
+      throw invalidScore(`O atributo ${ability} deve ser um inteiro entre 1 e 30.`);
     }
   }
 }
@@ -201,9 +242,9 @@ function assertAbilitySet(scores: AbilityScoreSet): void {
 }
 
 function validateState(state: AbilityScoreState): void {
-  if (!state || typeof state !== 'object' || !Number.isInteger(state.base) || state.base < 3 || state.base > 20
+  if (!state || typeof state !== 'object' || !Number.isInteger(state.base) || state.base < 1 || state.base > 30
     || !Array.isArray(state.modifications)) {
-    throw invalidScore('O valor base deve ser inteiro entre 3 e 20 e as modificações devem ser uma lista.');
+    throw invalidScore('O valor base deve ser inteiro entre 1 e 30 e as modificações devem ser uma lista.');
   }
   const identifiers = new Set<string>();
   for (const modification of state.modifications) {

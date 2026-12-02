@@ -3,6 +3,7 @@ import {
   AbilityValues,
   ABILITY_NAMES,
   addAbilityModification,
+  applyAbilityProgressionIncrease,
   applyBackgroundAbilityIncreases,
   assignGeneratedAbilityScores,
   calculateAbilityModifier,
@@ -23,12 +24,13 @@ describe('ability rules (F03-A)', () => {
   it.each([
     [3, -4], [4, -3], [5, -3], [6, -2], [7, -2], [8, -1], [9, -1],
     [10, 0], [11, 0], [12, 1], [13, 1], [14, 2], [15, 2], [16, 3],
-    [17, 3], [18, 4], [19, 4], [20, 5],
+    [17, 3], [18, 4], [19, 4], [20, 5], [21, 5], [22, 6], [23, 6], [24, 7],
+    [25, 7], [26, 8], [27, 8], [28, 9], [29, 9], [30, 10], [1, -5], [2, -4],
   ])('calculates the modifier for score %s', (score, expected) => {
     expect(calculateAbilityModifier(score)).toBe(expected);
   });
 
-  it.each([2, 21, 10.5, Number.NaN])('rejects unsupported modifier score %s', (score) => {
+  it.each([0, 31, 10.5, Number.NaN])('rejects unsupported modifier score %s', (score) => {
     expect(() => calculateAbilityModifier(score)).toThrowError(AbilityRuleError);
   });
 
@@ -91,6 +93,28 @@ describe('ability rules (F03-A)', () => {
     expect(withPenalty.modifications).toHaveLength(2);
     expect(effectiveAbilityScore(withPenalty)).toBe(11);
     expect(calculateAbilityModifier(effectiveAbilityScore(withPenalty))).toBe(0);
+  });
+
+  it('accepts the general 1–30 score domain while keeping generation methods bounded', () => {
+    expect(createAbilityScoreSet(abilityValues([1, 30, 10, 10, 10, 10])).strength.base).toBe(1);
+    expect(() => assignGeneratedAbilityScores([15, 14, 13, 12, 10, 8], abilityValues([30, 14, 13, 12, 10, 8]), 'standard-array'))
+      .toThrowError(AbilityRuleError);
+  });
+
+  it('applies progression increases with context-specific caps', () => {
+    const scores = createAbilityScoreSet(abilityValues([18, 18, 10, 10, 10, 10]));
+    expect(effectiveAbilityScore(applyAbilityProgressionIncrease(scores, {
+      kind: 'ability-score-improvement', increases: [{ ability: 'strength', amount: 2 }],
+    }).strength)).toBe(20);
+    expect(() => applyAbilityProgressionIncrease(scores, {
+      kind: 'ability-score-improvement', increases: [{ ability: 'strength', amount: 1 }, { ability: 'dexterity', amount: 1 }],
+    })).not.toThrow();
+    expect(() => applyAbilityProgressionIncrease(createAbilityScoreSet(abilityValues([19, 18, 10, 10, 10, 10])), {
+      kind: 'ability-score-improvement', increases: [{ ability: 'strength', amount: 2 }],
+    })).toThrowError(AbilityRuleError);
+    expect(effectiveAbilityScore(applyAbilityProgressionIncrease(scores, { kind: 'epic-boon', ability: 'strength' }).strength)).toBe(19);
+    const atCap = createAbilityScoreSet(abilityValues([30, 18, 10, 10, 10, 10]));
+    expect(() => applyAbilityProgressionIncrease(atCap, { kind: 'epic-boon', ability: 'strength' })).toThrowError(AbilityRuleError);
   });
 
   it('rejects invalid and duplicate modifications', () => {

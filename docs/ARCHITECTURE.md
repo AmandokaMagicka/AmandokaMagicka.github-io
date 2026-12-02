@@ -37,6 +37,8 @@ src/
 
 O motor de regras futuro deve permanecer independente do Angular e será definido quando sua funcionalidade for autorizada.
 
-F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md); somente esta subetapa foi implementada até sua aprovação.
+F03-A é documentada em [Atributos e modificadores](ABILITY_RULES.md). F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md); seu motor reutiliza os cálculos de F03-A. As subetapas seguintes permanecem fora do escopo até autorização.
+
+F03-B está documentada em [Perícias e proficiências](PROFICIENCIES.md). `src/engine/rules/proficiencies.ts` permanece em TypeScript puro e reutiliza os cálculos de F03-A. As subetapas seguintes permanecem fora do escopo até autorização.
 
 Vantagem e desvantagem foram conferidas no [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf), seção “Playing the Game — D20 Tests”. Consulte também o [hub oficial do SRD](https://www.dndbeyond.com/srd). Detalhes em [Motor de dados e rolagens](DICE_ENGINE.md).
