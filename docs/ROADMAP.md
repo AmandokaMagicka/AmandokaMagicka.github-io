@@ -22,7 +22,7 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F04-C | Antecedentes, talentos e idiomas | Concluída — quatro antecedentes com benefícios estruturados por IDs F03-G, talentos categorizados/pré-requisitos/repetibilidade validados, idiomas Standard/Rare e fontes preservadas; 354 testes, TypeScript, build Pages e `git diff --check` aprovados em worktree limpa baseada na baseline `1d12e86` |
 | F04-D | Distribuição de atributos | Concluída — 241 testes dos motores em 14 arquivos, TypeScript app/spec, build Pages e git diff --check aprovados; cinco falhas preexistentes de Perfil/Home registradas como pendências independentes |
 | F04-E | Perícias e proficiências | Concluída — motor integrado; 369/369 testes, 245 testes de motores, TypeScript app/spec, build Pages e diff-check aprovados; deploy confirmado no run 47350162759 (SUCCESS); commit e78aff8 |
-| F04-F | Equipamentos iniciais | Concluída e publicada — 382 testes, TypeScript, build Pages e diff-check aprovados; Actions Pages SUCCESS e site/bundles em HTTP 200; detalhes em `CHARACTERS.md` |
+| F04-F | Equipamentos iniciais | Concluída e publicada — 382 testes, TypeScript, build Pages e diff-check aprovados; Actions Pages SUCCESS e site/bundles em HTTP 200; bloqueio CSS da Home resolvido separadamente em `f048af6` (7,81 kB < teto de 8 kB); detalhes em `CHARACTERS.md` |
 | F04-G | Magias iniciais | Planejada |
 | F04-H | Nome, identidade e história | Planejada |
 | F04-I | Interface integrada | Planejada |
