@@ -156,10 +156,12 @@ describe('App', () => {
     const rendered = fixture.nativeElement as HTMLElement;
     expect(rendered.querySelector('.guest-actions')).toBeNull();
     expect(rendered.querySelector('.notification-button')).not.toBeNull();
-    expect(rendered.querySelector('.user-menu-trigger')?.textContent).toContain('Olá, Morgana!');
+    expect(rendered.querySelector('.user-menu-trigger')?.textContent).not.toContain('Olá');
+    expect(rendered.querySelector('.user-menu-trigger')?.textContent).not.toContain('Morgana');
     expect(rendered.querySelector<HTMLImageElement>('.header-avatar')?.getAttribute('src')).toBe('assets/avatar-neutral.svg');
     rendered.querySelector<HTMLButtonElement>('.user-menu-trigger')?.click();
     fixture.detectChanges();
+    expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain('Morgana');
     expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain('Meu perfil');
     for (const item of ['Editar perfil', 'Conquistas', 'Configurações', 'Sair']) {
       expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain(item);
@@ -185,7 +187,7 @@ describe('App', () => {
     expect(rendered.querySelector('.user-menu')).toBeNull();
   });
 
-  it('updates the connected greeting immediately when the profile nickname changes', async () => {
+  it('updates the account menu nickname immediately when the profile nickname changes', async () => {
     seedConnectedAccount('Morgana');
     const fixture = TestBed.createComponent(App);
     const profiles = TestBed.inject(LocalProfileService);
@@ -196,7 +198,7 @@ describe('App', () => {
 
     profiles.save('Morgana Vale', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.user-menu-trigger')?.textContent).toContain('Olá, Morgana Vale!');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.user-menu-panel')?.textContent ?? '').not.toContain('Morgana Vale');
   });
 
   it('navigates to the dice roller from the application shell', async () => {
