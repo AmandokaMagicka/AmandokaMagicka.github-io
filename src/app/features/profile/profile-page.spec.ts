@@ -112,19 +112,19 @@ describe('ProfilePage', () => {
     random.mockRestore();
   });
 
-  it('shows the migrated exclusive creator title and preserves it when the profile is edited', async () => {
+  it('does not grant the reserved creator title during migration or profile edits', async () => {
     const storage = TestBed.inject(LocalStorageService);
     storage.set('amandoka-magicka.local-profile', {
       username: 'Amandoka', avatar: 'moon', createdAt: '2025-04-03T12:00:00.000Z',
     });
     const fixture = TestBed.createComponent(ProfilePage);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.creator-badge')?.textContent).toContain('Criadora');
+    expect(fixture.nativeElement.querySelector('.creator-badge')).toBeNull();
 
     fixture.componentInstance.username = 'Amandoka';
     await fixture.componentInstance.save();
-    expect(fixture.componentInstance.profile?.creatorIdentity).toBe('creator');
-    expect(fixture.nativeElement.querySelector('.creator-badge')).not.toBeNull();
+    expect(fixture.componentInstance.profile?.creatorIdentity).not.toBe('creator');
+    expect(fixture.nativeElement.querySelector('.creator-badge')).toBeNull();
   });
 
   it('keeps custom image bytes in IndexedDB behind a LocalStorage reference', async () => {

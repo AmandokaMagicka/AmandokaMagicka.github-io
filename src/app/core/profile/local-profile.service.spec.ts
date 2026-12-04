@@ -77,7 +77,7 @@ describe('LocalProfileService', () => {
     storage.set('amandoka-magicka.local-profile', {
       username: 'Amandoka Silva', avatar: 'moon', createdAt: '2025-04-03T12:00:00.000Z',
     });
-    expect(service.profile?.creatorIdentity).toBeNull();
+    expect(service.profile).toBeNull();
   });
 
   it('migrates a recognized symbolic avatar into its optional identity field without replacing the avatar', () => {
