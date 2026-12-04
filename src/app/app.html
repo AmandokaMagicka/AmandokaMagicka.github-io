@@ -1,7 +1,7 @@
 <div class="app-shell">
   @if (activeNickname && notifications.current(); as notification) {
     <aside class="achievement-toast" [attr.data-rarity]="notification.definition.rarity" role="status" aria-live="polite" (mouseenter)="notifications.pause()" (mouseleave)="notifications.resume()" (focusin)="notifications.pause()" (focusout)="notifications.resume()">
-      <span class="toast-icon" aria-hidden="true">{{ rarityIcon(notification.definition.rarity) }}</span>
+      <app-achievement-medallion [achievementId]="notification.definition.id" [name]="notification.definition.name" [rarity]="notification.definition.rarity" [large]="true" />
       <div><small>CONQUISTA DESBLOQUEADA</small><strong>{{ notification.definition.name }}</strong><p>{{ notification.definition.description }}</p><span class="toast-rarity">{{ rarityLabel(notification.definition.rarity) }}</span></div>
       <button type="button" aria-label="Fechar notificação" (click)="notifications.close()">×</button>
     </aside>

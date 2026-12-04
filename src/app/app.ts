@@ -11,9 +11,10 @@ import { LocalAccountService } from './core/profile/local-account.service';
 import { VisualPreferencesService } from './core/profile/visual-preferences.service';
 import { validateNickname } from './core/profile/reserved-nickname';
 import { createReservedNicknameMessagePicker } from './core/profile/reserved-nickname-messages';
+import { AchievementMedallionComponent } from './shared/components/achievement-medallion/achievement-medallion';
 
 @Component({
-  imports: [FormsModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [FormsModule, RouterLink, RouterLinkActive, RouterOutlet, AchievementMedallionComponent],
   selector: 'app-root',
   templateUrl: './app.html',
 })
@@ -59,7 +60,6 @@ export class App implements OnInit, OnDestroy {
   readonly usage = inject(TimeTrackingService);
   readonly notifications = inject(LegacyNotificationService);
   rarityLabel(rarity: AchievementRarity): string { return ({ common: 'Comum', uncommon: 'Incomum', rare: 'Rara', epic: 'Épica', legendary: 'Lendária', mythic: 'Mítica' })[rarity]; }
-  rarityIcon(rarity: AchievementRarity): string { return ({ common: '◇', uncommon: '✧', rare: '✦', epic: '✺', legendary: '♛', mythic: '☼' })[rarity]; }
   openProfileMode(mode: 'create' | 'login'): void {
     this.authTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.authMode = mode === 'create' ? 'register' : 'login';

@@ -17,13 +17,14 @@ import { Location } from '@angular/common';
 import { filter, Subscription } from 'rxjs';
 import { TarotCardComponent } from '../../shared/components/tarot-card/tarot-card';
 import { SymbolPreviewComponent } from '../../shared/components/symbol-preview/symbol-preview';
+import { AchievementMedallionComponent } from '../../shared/components/achievement-medallion/achievement-medallion';
 
 type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
 
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, FormsModule, TarotCardComponent, SymbolPreviewComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, TarotCardComponent, SymbolPreviewComponent, AchievementMedallionComponent],
   template: `
     <section class="profile-page">
       <header class="page-heading">
@@ -62,8 +63,8 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           @if (mode === 'view') { <div class="symbol-actions"><button type="button" class="identity-choice" (click)="openSymbol('zodiac')">Alterar signo <strong>{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button><button type="button" class="identity-choice" (click)="openSymbol('arcana')">{{ profile.arcanaId ? 'Alterar arcano' : 'Escolher arcano' }}</button></div> }
         </section>
         <section class="legacy-panel" aria-labelledby="profile-statistics-title"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2 id="profile-statistics-title">Detalhes da atividade</h2><div class="statistics-grid"><div><small>Sessão visível atual</small><strong>{{ formatDuration(usage.stats().currentSessionMs) }}</strong></div><div><small>Último acesso</small><strong>{{ usage.stats().lastAccessAt | date:'dd/MM/yyyy HH:mm' }}</strong></div><div><small>Atividade atual</small><strong>{{ usage.stats().isIdle ? 'Inativo' : 'Ativo' }}</strong></div></div>@if (usage.stats().campaignPlayedMs === 0) { <p class="subtle">O tempo de campanha será registrado quando as aventuras forem integradas.</p> }</section>        }
-        @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda não estão integrados; marcos de tempo consideram somente uso visível.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><span class="achievement-mark" aria-hidden="true">{{ rarityIcon(achievement.rarity) }}</span><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} · Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} · Bloqueada</small> }</div></article> }</div></section> }
-        @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Coleção</h2><p class="subtle">Suas miniaturas e recompensas cosméticas aparecerão aqui quando forem conquistadas.</p></section> }
+        @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda n&#227;o est&#227;o integrados; marcos de tempo consideram somente uso vis&#237;vel.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" /><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} &middot; Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} &middot; Bloqueada</small> }</div></article> }</div></section> }
+        @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Cole&#231;&#227;o de conquistas</h2><p class="subtle">Medalh&#245;es desbloqueados comp&#245;em sua cole&#231;&#227;o; os demais mostram a pe&#231;a que ainda poder&#225; conquistar.</p><div class="achievement-collection-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-collection-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" [large]="true" /><strong>{{ achievement.name }}</strong><small>{{ achievementUnlock(achievement.id) ? 'Desbloqueada' : 'Bloqueada' }}</small></article> }</div></section> }
         @if (activeTab === 'history') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Histórico de aventuras</h2><p class="subtle">Suas campanhas aparecerão aqui quando o sistema de aventuras estiver disponível.</p></section> }
         @if (activeTab === 'settings') {
           <section class="legacy-panel">
@@ -197,7 +198,7 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
           </section>
         </div>
       }
-      @if (demoNotification) { <aside class="demo-toast" role="status" aria-live="polite"><span aria-hidden="true">✧</span><div><strong>Conquista desbloqueada</strong><p>Prévia da notificação; seu legado não foi alterado.</p></div><button type="button" aria-label="Fechar notificação" (click)="closeDemoNotification()">×</button></aside> }
+      @if (demoNotification) { <aside class="demo-toast" role="status" aria-live="polite"><app-achievement-medallion [achievementId]="'platform-newcomer'" [name]="'Conquista desbloqueada'" [rarity]="'common'" [large]="true" /><div><strong>Conquista desbloqueada</strong><p>Prévia da notificação; seu legado não foi alterado.</p></div><button type="button" aria-label="Fechar notificação" (click)="closeDemoNotification()">×</button></aside> }
     </section>
   `,
 
@@ -521,7 +522,6 @@ export class ProfilePage implements OnInit, OnDestroy {
   }
   symbolDescription(id: string): string { return `Interpretação simbólica tradicional associada a ${this.avatarLabel(id)}. É uma referência cultural e estética, não uma afirmação científica sobre personalidade.`; }
   rarityLabel(rarity: AchievementRarity): string { return ({ common: 'Comum', uncommon: 'Incomum', rare: 'Rara', epic: 'Épica', legendary: 'Lendária', mythic: 'Mítica' })[rarity]; }
-  rarityIcon(rarity: AchievementRarity): string { return ({ common: '◇', uncommon: '✧', rare: '✦', epic: '✺', legendary: '♛', mythic: '☼' })[rarity]; }
   achievementUnlock(id: string) { return this.achievementService.unlocked.find((entry) => entry.achievementId === id) ?? null; }
   updateAudio(changes: Partial<typeof this.audioPreferences>): void { this.audioPreferences = { ...this.audioPreferences, ...changes }; this.audio.savePreferences(this.audioPreferences); }
   testNotification(): void { this.demoNotification = true; this.audio.playTest(); if (this.demoTimer) clearTimeout(this.demoTimer); this.demoTimer = setTimeout(() => { this.demoNotification = false; this.demoTimer = null; }, 5000); }
