@@ -34,6 +34,10 @@ function playableDraft(): CharacterRecord {
     abilityDistribution: { method: 'standard-array' },
     abilities: createAbilityScoreSet({ strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 }),
     selectedSkills: ['athletics', 'perception'],
+    proficiencyChoices: [
+      { sourceId: 'class:classes.fighter:skills', selections: [{ kind: 'skill', target: 'athletics' }, { kind: 'skill', target: 'perception' }] },
+      { sourceId: 'species:species.human:skillful', selections: [{ kind: 'skill', target: 'history' }] },
+    ],
     proficiencies: [
       { id: 'athletics', kind: 'skill', target: 'athletics', rank: 'proficient', source: { id: 'background', name: 'Antecedente' } },
       { id: 'perception', kind: 'skill', target: 'perception', rank: 'proficient', source: { id: 'background', name: 'Antecedente' } },

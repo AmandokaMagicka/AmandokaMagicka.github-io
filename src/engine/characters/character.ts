@@ -13,6 +13,7 @@ import { toEngineClassReference } from '../catalog/catalog-adapters';
 import { validateClassSpeciesChoices } from './class-species';
 import { CharacterOriginError, getAvailableClassFeatureNames, validateFeatSelection, validateLanguageSelections } from './origins';
 import { CharacterAbilityDistributionError, validateCharacterAbilityDistribution } from './ability-distribution';
+import { CharacterProficiencyError, validateCharacterProficiencyChoices } from './proficiencies';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -40,6 +41,12 @@ export interface CharacterAbilityDistribution {
   method: CharacterAbilityDistributionMethod;
   /** The once-generated 4d6-drop-lowest results; absent until explicitly rolled. */
   generatedScores?: number[];
+}
+
+/** Player selections made to satisfy source-specific proficiency choice rules. */
+export interface CharacterProficiencyChoice {
+  sourceId: string;
+  selections: Array<{ kind: 'skill' | 'tool'; target: string; expertise?: boolean }>;
 }
 
 export interface ClassProgression {
@@ -80,6 +87,8 @@ export interface CharacterRecord {
   abilities?: AbilityScoreSet;
   selectedSkills: SkillName[];
   proficiencies: ProficiencyGrant[];
+  /** Optional for v1 backwards compatibility; F04-E validates selections and derives source grants. */
+  proficiencyChoices?: CharacterProficiencyChoice[];
   /** Expertise/specialization is derived from the existing proficiency grants. */
   feats: CharacterCatalogReference[];
   languages: CharacterCatalogReference[];
@@ -121,7 +130,7 @@ export class CharacterValidationError extends Error {
 export function createCharacterDraft(id: string, name: string, now: string, manifest: CatalogManifest): CharacterRecord {
   if (!validId(id) || !validText(name) || !validDate(now)) throw invalid('Identificador, nome e datas do rascunho são obrigatórios.');
   return {
-    id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [],
+    id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [], proficiencyChoices: [],
     feats: [], languages: [], conditions: createConditionState(id), inventory: [], equipment: {}, spells: [], resources: [],
     narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', notes: '' },
     catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
@@ -213,6 +222,13 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
   }
   validateCharacterFeatChoices(character, index, !requireComplete && character.status === 'draft');
   validateCharacterLanguageChoices(character, index);
+  {
+    try { validateCharacterProficiencyChoices(character, index, requireComplete || character.status !== 'draft'); }
+    catch (error) {
+      if (error instanceof CharacterProficiencyError) throw new CharacterValidationError(error.message, error.code === 'incomplete' ? 'incomplete' : 'invalid-record');
+      throw error;
+    }
+  }
   if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);
   else {
     const issue = validateClassSpeciesChoices(character, index);
