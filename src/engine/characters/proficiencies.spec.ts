@@ -1,4 +1,4 @@
-﻿import { CharacterCatalogIndex, CharacterRecord, createCharacterDraft } from './character';
+import { CharacterCatalogIndex, CharacterRecord, createCharacterDraft } from './character';
 import { CharacterProficiencyError, getCharacterProficiencyChoiceRules, reconcileCharacterProficiencies, setCharacterProficiencyChoice, validateCharacterProficiencyChoices } from './proficiencies';
 
 const manifest={formatVersion:1,sourceVersion:'SRD 5.2.1',catalogs:{}};
@@ -40,4 +40,3 @@ describe('F04-E character proficiencies',()=>{
   expect(changed.proficiencies.filter(g=>g.kind==='saving-throw').map(g=>g.target)).toEqual(['intelligence','wisdom']);
  });
 });
-

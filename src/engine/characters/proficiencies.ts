@@ -1,4 +1,4 @@
-﻿import { ProficiencyGrant, SkillName, SKILL_NAMES, validateProficiencyGrants } from '../rules/proficiencies';
+import { ProficiencyGrant, SkillName, SKILL_NAMES, validateProficiencyGrants } from '../rules/proficiencies';
 import { CharacterCatalogIndex, CharacterProficiencyChoice, CharacterRecord } from './character';
 import { getBackgroundGrant } from './origins';
 
@@ -108,11 +108,3 @@ function resolveTarget(value:string,kind:'skill'|'tool',index:CharacterCatalogIn
 }
 function isManagedSource(id:string,_character:CharacterRecord,known:Set<string>):boolean{return known.has(id)||id.startsWith('class:')||id.startsWith('background:')||id.startsWith('species:')||id.startsWith('feat:')||id.startsWith('subclass:');}
 function isRecord(v:unknown):v is Record<string,unknown>{return typeof v==='object'&&v!==null&&!Array.isArray(v);}
-
-
-
-
-
-
-
-
