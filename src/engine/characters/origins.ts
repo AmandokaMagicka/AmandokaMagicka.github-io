@@ -1,4 +1,5 @@
-import { AbilityName, AbilityScoreSet, BackgroundAbilityIncrease, effectiveAbilityScore } from '../rules/abilities';
+import { AbilityName, AbilityScoreSet, BackgroundAbilityIncrease, calculateAbilityModifier, effectiveAbilityScore } from '../rules/abilities';
+import { recalculateHitPointsForConstitution } from '../rules/hit-points-armor';
 import { addProficiencyGrant, ProficiencyGrant, SkillName, SKILL_NAMES, validateProficiencyGrants } from '../rules/proficiencies';
 import { CatalogRecord } from '../catalog/catalog-types';
 import type { CharacterCatalogIndex, CharacterCatalogReference, CharacterRecord } from './character';
@@ -168,7 +169,19 @@ export function replaceCharacterBackground(character: CharacterRecord, backgroun
     if (!sources.some((source) => source.id === `background:${backgroundId}`)) sources.push({ id: `background:${backgroundId}`, name: grant.background.name });
     existing.sources = sources;
   } else feats.push({ ...grant.originFeat, sources: [{ id: `background:${backgroundId}`, name: grant.background.name }] });
-  return { ...character, background: { id: backgroundId, category: 'backgrounds' }, proficiencies, feats };
+  const abilities = character.abilities ? Object.fromEntries(Object.entries(character.abilities).map(([ability, state]) => [ability, {
+    base: state.base, modifications: state.modifications.filter((modification) => modification.source !== 'background').map((item) => ({ ...item })),
+  }])) as AbilityScoreSet : undefined;
+  const { backgroundAbilityIncrease: _oldIncrease, ...withoutOldIncrease } = character;
+  let hitPoints = character.hitPoints;
+  if (abilities && hitPoints) {
+    const wasAtMaximum = hitPoints.current === hitPoints.maximum;
+    const constitutionModifier = calculateAbilityModifier(effectiveAbilityScore(abilities.constitution));
+    const recalculated = recalculateHitPointsForConstitution(hitPoints, constitutionModifier).track;
+    hitPoints = { ...recalculated, current: character.status === 'draft' && wasAtMaximum ? recalculated.maximum : recalculated.current };
+  }
+  return { ...withoutOldIncrease, background: { id: backgroundId, category: 'backgrounds' }, proficiencies, feats,
+    ...(abilities ? { abilities } : {}), ...(hitPoints ? { hitPoints } : {}) };
 }
 
 export function getFeatCategory(feat: CatalogRecord): FeatCategory {

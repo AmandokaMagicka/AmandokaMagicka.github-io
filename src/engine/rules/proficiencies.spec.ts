@@ -1,7 +1,7 @@
 import { AbilityValues, ABILITY_NAMES, createAbilityScoreSet } from './abilities';
 import {
   addProficiencyGrant, calculatePassivePerception, calculateSkillModifier, characterProficiencyBonus,
-  hasArmorTraining, hasSavingThrowProficiency, hasToolProficiency, hasWeaponProficiency,
+  calculateSavingThrowModifier, hasArmorTraining, hasSavingThrowProficiency, hasToolProficiency, hasWeaponProficiency,
   monsterProficiencyBonus, ProficiencyGrant, ProficiencyRuleError, SKILL_ABILITIES, SKILL_NAMES,
 } from './proficiencies';
 
@@ -19,6 +19,16 @@ describe('proficiency rules (F03-B)', () => {
       investigation: 'intelligence', medicine: 'wisdom', nature: 'intelligence', perception: 'wisdom',
       performance: 'charisma', persuasion: 'charisma', religion: 'intelligence', sleightOfHand: 'dexterity',
       stealth: 'dexterity', survival: 'wisdom',
+    });
+  });
+
+  it('derives saving-throw modifiers from F03-A scores and F03-B grants', () => {
+    const grants = [grant('wisdom-save', 'saving-throw', 'wisdom', 'proficient')];
+    expect(calculateSavingThrowModifier(scores, 'wisdom', 3, grants)).toMatchObject({
+      abilityModifier: 2, proficiencyModifier: 3, total: 5, proficient: true, sourceIds: ['wisdom-save'],
+    });
+    expect(calculateSavingThrowModifier(scores, 'strength', 3, grants)).toMatchObject({
+      abilityModifier: 2, proficiencyModifier: 0, total: 2, proficient: false, sourceIds: [],
     });
   });
 

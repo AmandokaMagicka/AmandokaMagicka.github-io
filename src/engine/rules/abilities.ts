@@ -90,15 +90,21 @@ export function assignGeneratedAbilityScores(
 /** Validates the SRD point-buy range and 27-point maximum before creating base scores. */
 export function createPointBuyAbilityScores(assignments: AbilityValues): AbilityScoreSet {
   assertAbilityValues(assignments);
-  const scores = ABILITY_NAMES.map((ability) => assignments[ability]);
-  if (scores.some((score) => !Number.isInteger(score) || score < 8 || score > 15)) {
-    throw invalidScore('A compra por pontos aceita valores inteiros de 8 a 15.');
-  }
-  const cost = scores.reduce((sum, score) => sum + POINT_BUY_COSTS[score], 0);
+  const cost = calculatePointBuyCost(assignments);
   if (cost > POINT_BUY_BUDGET) {
     throw new AbilityRuleError(`A compra custa ${cost} pontos; o limite é ${POINT_BUY_BUDGET}.`, 'point-budget-exceeded');
   }
   return createAbilityScoreSet(assignments);
+}
+
+/** Returns the SRD 5.2.1 point cost for six scores without capping the budget. */
+export function calculatePointBuyCost(assignments: AbilityValues): number {
+  assertAbilityValues(assignments);
+  const scores = ABILITY_NAMES.map((ability) => assignments[ability]);
+  if (scores.some((score) => !Number.isInteger(score) || score < 8 || score > 15)) {
+    throw invalidScore('A compra por pontos aceita valores inteiros de 8 a 15.');
+  }
+  return scores.reduce((sum, score) => sum + POINT_BUY_COSTS[score], 0);
 }
 
 /** Rolls six 4d6 pools with the F02 engine and sums the highest three dice from each. */

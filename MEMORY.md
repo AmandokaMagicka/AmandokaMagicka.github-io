@@ -204,3 +204,10 @@ Auditoria direta: SRD 5.2.1 Character Backgrounds p. 83, Character Creation pp. 
 ## Correção do cartão Sua identidade mística (2026-12-04)
 
 O cartão inicial apresenta estados visitante (cadastro), conectado com perfil incompleto (personalização em `/perfil`) e perfil finalizado (Meu perfil em `/perfil`). A sessão é lida do `LocalAccountService` e a revisão do `LocalProfileService`; o template Angular atualiza ao mudar a sessão. O cartão inteiro é botão ou âncora nativa, com foco visível e estados de interação. A arte da Sacerdotisa foi preservada. A validação de testes e build ainda precisa ser executada.
+
+## F04-D — distribuição de atributos (2026-12-04)
+
+Implementado em `src/engine/characters/ability-distribution.ts`: escolha de método só em rascunho, array padrão, point-buy de 27 pontos, geração 4d6-drop-lowest persistida, aumentos de antecedente sem empilhamento, cálculo do saldo point-buy e projeção de modificadores, perícias, salvaguardas, PV, CA, Percepção passiva, elegibilidade multiclasses e pré-requisitos de talentos pelos contratos F03/F04. A troca de método invalida scores/aumentos/PV; trocar antecedente na F04-C limpa apenas modificações de fonte background. Valores efetivos são derivados dos scores base e modificações, não duplicados. SRD 5.2.1, Character Creation p. 20/PDF p. 21 conferido.
+
+Validação: 106 testes focados em cinco arquivos passaram. Suite Angular, TypeScript app/spec e build Pages tentados, mas bloqueados por falhas preexistentes na base `d9189b7`: `normalizeNickname` não importado em `local-profile.service.ts`; `profile-page.ts` ainda passa `allowReservedCreator` e `allowReservedNickname`, removidos pelos ajustes paralelos da política de nickname. Essas alterações ficam fora da F04-D e foram preservadas. F04-D segue em andamento até validação completa e publicação; F04-E–J não iniciadas.
+Atualizacao: vitest run --globals src/engine aprovou 241 testes em 14 arquivos; o subconjunto focado F04-D/F03-A/B/F04-A/B/C teve 106 testes em cinco arquivos.

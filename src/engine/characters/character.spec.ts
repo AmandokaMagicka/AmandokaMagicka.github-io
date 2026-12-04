@@ -31,6 +31,7 @@ function playableDraft(): CharacterRecord {
     ...draft,
     species: ref('species', 'species.human'), background: ref('backgrounds', 'backgrounds.acolyte'),
     classProgression: [{ classId: 'classes.fighter', levels: 1 }],
+    abilityDistribution: { method: 'standard-array' },
     abilities: createAbilityScoreSet({ strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 }),
     selectedSkills: ['athletics', 'perception'],
     proficiencies: [
@@ -54,7 +55,7 @@ describe('F04-A character domain model', () => {
     expect(draft.name).toBe('Mira');
     expect(draft.status).toBe('draft');
     expect(isCharacterPlayable(draft, index)).toBe(false);
-    expect(() => validateCharacter(draft, index, true)).toThrow('Rascunho incompleto');
+    expect(() => validateCharacter(draft, index, true)).toThrow('distribuição de atributos');
     expect(validateCharacter(draft, index).status).toBe('draft');
   });
 
