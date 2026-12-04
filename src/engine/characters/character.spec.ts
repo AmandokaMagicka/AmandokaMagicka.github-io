@@ -46,6 +46,8 @@ function playableDraft(): CharacterRecord {
     ],
     feats: [ref('feats', 'feats.alert')],
     languages: [ref('languages', 'languages.common'), ref('languages', 'languages.elvish'), ref('languages', 'languages.dwarvish')],
+    // Exercise a persisted pre-F04-F record: legacy records have no claim marker.
+    startingEquipment: undefined,
     inventory: [{ item: { category: 'equipment', id: 'equipment.adventurers-pack' }, quantity: 1 }],
     hitPoints: createHitPointTrack('fighter', 1),
     armorClassSetup: { base: { kind: 'unarmored' }, modifiers: [] },

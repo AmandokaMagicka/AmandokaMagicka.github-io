@@ -1013,6 +1013,8 @@
                                           "weight":  "4.000",
                                           "weight_unit":  "lb",
                                           "cost":  "5.00"
+                                      ,
+                                          "weaponReference": "weapons.quarterstaff"
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
@@ -3070,6 +3072,154 @@
 
                                           ],
                         "execution":  "pending"
+                    }
+,
+                    {
+                      "id": "equipment.arcane-focus-crystal",
+                      "name": "Arcane Focus, Crystal",
+                      "category": "equipment",
+                      "mechanics": {
+                        "desc": "An Arcane Focus is a specially prepared object that channels the power of arcane spells.",
+                        "category": {
+                          "name": "Spellcasting Focus",
+                          "key": "spellcasting-focus"
+                        },
+                        "weapon": null,
+                        "armor": null,
+                        "size": {
+                          "name": "Tiny",
+                          "key": "tiny"
+                        },
+                        "weight": "1.000",
+                        "weight_unit": "lb",
+                        "cost": "10.00"
+                      },
+                      "source": {
+                        "documentId": "srd-5.2.1",
+                        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=95",
+                        "section": "Arcane Focus",
+                        "page": 95
+                      },
+                      "relationships": [],
+                      "execution": "pending"
+                    },
+                    {
+                      "id": "equipment.arcane-focus-orb",
+                      "name": "Arcane Focus, Orb",
+                      "category": "equipment",
+                      "mechanics": {
+                        "desc": "An Arcane Focus is a specially prepared object that channels the power of arcane spells.",
+                        "category": {
+                          "name": "Spellcasting Focus",
+                          "key": "spellcasting-focus"
+                        },
+                        "weapon": null,
+                        "armor": null,
+                        "size": {
+                          "name": "Tiny",
+                          "key": "tiny"
+                        },
+                        "weight": "3.000",
+                        "weight_unit": "lb",
+                        "cost": "20.00"
+                      },
+                      "source": {
+                        "documentId": "srd-5.2.1",
+                        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=95",
+                        "section": "Arcane Focus",
+                        "page": 95
+                      },
+                      "relationships": [],
+                      "execution": "pending"
+                    },
+                    {
+                      "id": "equipment.arcane-focus-rod",
+                      "name": "Arcane Focus, Rod",
+                      "category": "equipment",
+                      "mechanics": {
+                        "desc": "An Arcane Focus is a specially prepared object that channels the power of arcane spells.",
+                        "category": {
+                          "name": "Spellcasting Focus",
+                          "key": "spellcasting-focus"
+                        },
+                        "weapon": null,
+                        "armor": null,
+                        "size": {
+                          "name": "Tiny",
+                          "key": "tiny"
+                        },
+                        "weight": "2.000",
+                        "weight_unit": "lb",
+                        "cost": "10.00"
+                      },
+                      "source": {
+                        "documentId": "srd-5.2.1",
+                        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=95",
+                        "section": "Arcane Focus",
+                        "page": 95
+                      },
+                      "relationships": [],
+                      "execution": "pending"
+                    },
+                    {
+                      "id": "equipment.arcane-focus-staff",
+                      "name": "Arcane Focus, Staff (also a Quarterstaff)",
+                      "category": "equipment",
+                      "mechanics": {
+                        "desc": "An Arcane Focus is a specially prepared object that channels the power of arcane spells.",
+                        "category": {
+                          "name": "Spellcasting Focus",
+                          "key": "spellcasting-focus"
+                        },
+                        "weapon": null,
+                        "armor": null,
+                        "size": {
+                          "name": "Tiny",
+                          "key": "tiny"
+                        },
+                        "weight": "4.000",
+                        "weight_unit": "lb",
+                        "cost": "5.00"
+                      ,
+                                        "weaponReference": "weapons.quarterstaff"
+                                    },
+                      "source": {
+                        "documentId": "srd-5.2.1",
+                        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=95",
+                        "section": "Arcane Focus",
+                        "page": 95
+                      },
+                      "relationships": [],
+                      "execution": "pending"
+                    },
+                    {
+                      "id": "equipment.arcane-focus-wand",
+                      "name": "Arcane Focus, Wand",
+                      "category": "equipment",
+                      "mechanics": {
+                        "desc": "An Arcane Focus is a specially prepared object that channels the power of arcane spells.",
+                        "category": {
+                          "name": "Spellcasting Focus",
+                          "key": "spellcasting-focus"
+                        },
+                        "weapon": null,
+                        "armor": null,
+                        "size": {
+                          "name": "Tiny",
+                          "key": "tiny"
+                        },
+                        "weight": "1.000",
+                        "weight_unit": "lb",
+                        "cost": "10.00"
+                      },
+                      "source": {
+                        "documentId": "srd-5.2.1",
+                        "reference": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=95",
+                        "section": "Arcane Focus",
+                        "page": 95
+                      },
+                      "relationships": [],
+                      "execution": "pending"
                     }
                 ]
 }

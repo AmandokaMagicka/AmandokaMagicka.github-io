@@ -3,6 +3,7 @@ import { CharacterCatalogIndex, CharacterRecord, CharacterStoreV1, CHARACTER_STO
   isCatalogSnapshotCompatible, validateCharacter } from '../../../engine/characters/character';
 import { migrateCharacterStore } from '../../../engine/characters/character-store';
 import { reconcileCharacterProficiencies } from '../../../engine/characters/proficiencies';
+import { reconcileCharacterStartingEquipment } from '../../../engine/characters/starting-equipment';
 import { CatalogDataService } from '../services/catalog-data.service';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalAccountService } from '../profile/local-account.service';
@@ -56,7 +57,12 @@ export class CharacterService {
     if (character.createdAt !== previous.createdAt || character.status !== previous.status) {
       throw new CharacterServiceError('Identidade e estado só podem mudar pelos fluxos próprios do serviço.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index, previous.status !== 'draft');
+    if (previous.status !== 'draft' && previous.startingEquipment?.awarded
+      && JSON.stringify(character.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
+      throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
+    }
+    const updated = validateCharacter(reconcileCharacterStartingEquipment(
+      reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index), index, previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
     return clone(updated);
@@ -86,7 +92,11 @@ export class CharacterService {
       || (previous.status === 'in-adventure' && changes.status !== undefined)) {
       throw new CharacterServiceError('Transição inválida; criação e vínculo de campanha ainda não são editáveis nesta etapa.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterProficiencies({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index,
+    if (previous.status !== 'draft' && previous.startingEquipment?.awarded && changes.startingEquipment !== undefined
+      && JSON.stringify(changes.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
+      throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
+    }
+    const updated = validateCharacter(reconcileCharacterStartingEquipment(reconcileCharacterProficiencies({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index), index,
       previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
@@ -99,7 +109,8 @@ export class CharacterService {
     const position = store.records.findIndex((record) => record.id === id);
     if (position < 0) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
     if (store.records[position].status !== 'draft') throw new CharacterServiceError('Somente rascunhos podem ser concluídos.', 'invalid-transition');
-    const completed = validateCharacter(reconcileCharacterProficiencies({ ...clone(store.records[position]), status: 'complete', updatedAt: this.now() }, index), index, true);
+    const completed = validateCharacter(reconcileCharacterStartingEquipment(
+      reconcileCharacterProficiencies({ ...clone(store.records[position]), status: 'complete', updatedAt: this.now() }, index), index), index, true);
     store.records[position] = completed;
     this.writeStore(store);
     return clone(completed);

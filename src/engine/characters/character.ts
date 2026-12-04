@@ -14,6 +14,7 @@ import { validateClassSpeciesChoices } from './class-species';
 import { CharacterOriginError, getAvailableClassFeatureNames, validateFeatSelection, validateLanguageSelections } from './origins';
 import { CharacterAbilityDistributionError, validateCharacterAbilityDistribution } from './ability-distribution';
 import { CharacterProficiencyError, validateCharacterProficiencyChoices } from './proficiencies';
+import { StartingEquipmentError, validateCharacterStartingEquipment } from './starting-equipment';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -59,6 +60,21 @@ export interface CharacterInventoryItem {
   item: CharacterCatalogReference;
   quantity: number;
   notes?: string;
+  source?: { id: string; name: string };
+  /** Inventory row units occupying these equipment slots; omitted on legacy records. */
+  equippedSlots?: Array<'armor' | 'shield' | 'mainHand' | 'offHand'>;
+}
+
+export interface CharacterCurrency { cp: number; sp: number; ep: number; gp: number; pp: number }
+export interface CharacterCurrencyGrant { source: { id: string; name: string }; currency: CharacterCurrency }
+export interface CharacterStartingEquipment {
+  awarded: boolean;
+  classSourceId?: string;
+  classPackageId?: string;
+  classItemChoices?: Record<string, CharacterCatalogReference>;
+  backgroundSourceId?: string;
+  backgroundPackageId?: string;
+  backgroundItemChoices?: Record<string, CharacterCatalogReference>;
 }
 
 export interface CharacterNarrative {
@@ -97,6 +113,11 @@ export interface CharacterRecord {
   movement?: { walk: number; climb?: number; fly?: number; swim?: number; burrow?: number };
   conditions: ConditionState;
   inventory: CharacterInventoryItem[];
+  /** Wallet and its source grants are optional for v1 backwards compatibility. */
+  currency?: CharacterCurrency;
+  currencyGrants?: CharacterCurrencyGrant[];
+  /** Present on newly created drafts; undefined identifies pre-F04-F records. */
+  startingEquipment?: CharacterStartingEquipment;
   equipment: Partial<Record<'armor' | 'shield' | 'mainHand' | 'offHand', CharacterCatalogReference>>;
   spells: CharacterCatalogReference[];
   resources: RecoverableResource[];
@@ -131,7 +152,8 @@ export function createCharacterDraft(id: string, name: string, now: string, mani
   if (!validId(id) || !validText(name) || !validDate(now)) throw invalid('Identificador, nome e datas do rascunho são obrigatórios.');
   return {
     id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [], proficiencyChoices: [],
-    feats: [], languages: [], conditions: createConditionState(id), inventory: [], equipment: {}, spells: [], resources: [],
+    feats: [], languages: [], conditions: createConditionState(id), inventory: [], currency: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 },
+    currencyGrants: [], startingEquipment: { awarded: false }, equipment: {}, spells: [], resources: [],
     narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', notes: '' },
     catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
   };
@@ -229,6 +251,12 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
       throw error;
     }
   }
+  try { validateCharacterStartingEquipment(character, index, requireComplete || character.status !== 'draft'); }
+  catch (error) {
+    if (error instanceof StartingEquipmentError) throw new CharacterValidationError(error.message,
+      error.code === 'incomplete' ? 'incomplete' : error.code === 'missing-reference' ? 'missing-reference' : 'invalid-record');
+    throw error;
+  }
   if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);
   else {
     const issue = validateClassSpeciesChoices(character, index);
@@ -257,7 +285,8 @@ export function validatePlayableCharacter(character: CharacterRecord, index: Cha
   if (new Set(skillGrants.map((grant) => grant.kind === 'skill' ? grant.target : '')).size < 2
     || new Set(savingThrowGrants.map((grant) => grant.kind === 'saving-throw' ? grant.target : '')).size < 2
     || !hasOriginFeat || character.languages.length < 3
-    || !character.languages.some((language) => language.id === 'languages.common') || character.inventory.length < 1) {
+    || !character.languages.some((language) => language.id === 'languages.common')
+    || character.inventory.length < 1 && !character.currencyGrants?.some((grant) => Object.values(grant.currency).some((amount) => amount > 0))) {
     throw new CharacterValidationError('Rascunho incompleto: selecione perícias, salvaguardas, um talento, equipamento inicial e três idiomas (incluindo Comum).', 'incomplete');
   }
   if (character.languages.some((language) => language.initialChoice)
