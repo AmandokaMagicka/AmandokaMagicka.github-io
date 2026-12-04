@@ -69,3 +69,17 @@ F01-R4 tarot art integration (2026-12-02): the selector and profile identity bad
 A vis�o geral posiciona nickname e retrato sob a capa, destaca seis estat�sticas no cabe�alho e apresenta identidade zodiacal e arcano com suas imagens e interpreta��es simb�licas. Arcano n�o escolhido tem indica��o textual; signo obrigat�rio e arcano opcional permanecem inalterados. Os controles de edi��o dos s�mbolos aparecem no perfil e levam aos seletores existentes. Nenhum campo ou regra de persist�ncia foi alterado.
 
 Capturas: `artifacts/validation-published-profile.png` � a refer�ncia real anterior em desktop; `artifacts/profile-layout-desktop.png` e `artifacts/profile-layout-mobile.png` registram o resultado em desktop e 390px. Captura anterior mobile n�o dispon�vel. Aprova��o visual da Criadora pendente.
+
+## P01 — Cabeçalho do perfil (2026-12-04)
+
+RF-01 verificado em Edge local com conta e perfil fictícios criados pelo fluxo de personalização inicial, em perfil isolado. A visão geral mantém título antes do nickname, descrição, ação com lápis SVG e data; retrato neutro circular com moldura; o layout desktop posiciona os dados à direita e o mobile os empilha sem rolagem horizontal. O nickname fictício de 24 caracteres foi conferido nos dois viewports. A descrição foi corrigida para UTF-8; a capa com imagem usa enquadramento `object-fit: cover` e máscara em degradê inferior; a capa padrão permanece sem arte substituta.
+
+Capturas Edge: `artifacts/p01-header-desktop.png` (1440×1000) e `artifacts/p01-header-mobile.png` (390×844). Testes após os ajustes iniciais: 382/382 em 36 arquivos. Build de produção: compilação aprovada; o bundle inicial mediu 593,72 kB. O aviso do orçamento inicial foi elevado de 500 kB para 650 kB; o erro permanece em 1 MB. Os orçamentos de estilo de componente existentes são 20 kB de aviso e 30 kB de erro. `git diff --check` sem erros, apenas avisos de normalização LF/CRLF.
+
+Aprovação visual da Criadora pendente. P02 não iniciada e publicação não realizada.
+
+## P01 — composição clássica do cabeçalho (2026-12-04)
+
+Após a nova referência aprovada como objetivo, a capa e as informações foram separadas em regiões distintas. O retrato ocupa a área inferior e se sobrepõe aproximadamente 20% à capa. Título, nickname, descrição e data ficam alinhados à esquerda e centrados verticalmente em relação ao retrato; Editar perfil fica no canto inferior direito. A composição se empilha no mobile, preserva nicknames longos e mantém o retrato neutro/foto personalizada e o fluxo de edição existentes. O rótulo de estatística foi corrigido para “Concluídas”.
+
+Capturas Edge local com perfil fictício concluído via formulário: `artifacts/p01-layout-desktop.png` (1440×1000) e `artifacts/p01-layout-mobile.png` (390×844). O nickname de 24 caracteres foi usado na conferência. Testes: 382/382 em 36 arquivos. Build de produção: aprovado; bundle inicial 597,46 kB, abaixo do aviso de 650 kB e do erro de 1 MB. `git diff --check`: sem erros (avisos apenas de normalização LF/CRLF). Aprovação da Criadora da nova composição pendente.

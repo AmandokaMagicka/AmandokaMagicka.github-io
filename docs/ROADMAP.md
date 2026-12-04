@@ -86,3 +86,7 @@ A Criadora deve revisar as capturas reais desktop, vantagem e mobile de F02-R4. 
 ## UX � pr�via de identidade m�stica (2026-12-02)
 
 Implementado componente standalone compartilhado para a consulta informativa de zod�aco e arcanos durante a cria��o/personaliza��o. A sele��o final continua no modal Aplicar/Voltar; signo obrigat�rio, arcano opcional, identidade separada de foto e efeitos mec�nicos preservados. Testes: 337 executados: 336 aprovados e 1 falha em `LocalAccountService` (rollback de persist�ncia de sess�o).. Build bloqueado pelo or�amento de `home-page.css` (8,33 kB > 8 kB); nenhuma captura de navegador real foi gerada nesta execu��o por falta de controlador de navegador instalado. Desktop/mobile e aprova��o visual aguardam capturas revis�veis da Criadora.
+
+## Perfil — P01 aprovada (2026-12-04)
+
+O cabeçalho RF-01 foi aprovado visualmente pela Criadora. A implementação separa a capa da área informativa, usa retrato parcialmente sobreposto (aprox. 20%), mantém título, nickname, descrição e data alinhados à esquerda e ação “Editar perfil” no canto inferior direito. O layout suporta nickname longo em desktop e mobile. Capturas: `artifacts/p01-layout-desktop.png`, `artifacts/p01-layout-mobile.png`. Testes: 382/382; build aprovado; revisão de diff sem erros. P02 — fotos de perfil e capa — autorizada após publicação e verificação da P01.

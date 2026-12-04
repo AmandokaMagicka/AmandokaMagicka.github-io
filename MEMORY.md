@@ -254,3 +254,9 @@ Home tarot fan CSS is now in the global stylesheet under `.tarot-fan` / `.fan-ca
 
 ## F04-F Home CSS budget follow-up (2026-12-04)
 The requested Home CSS unblock is already present in independent commit `f048af6` (`Fit tarot fan styles within component CSS budget`), separate from F04-F implementation `f436c5a`. It consolidates duplicate identity-card/button declarations and moves the tarot-fan presentation rules into the global stylesheet with `.tarot-fan`/`.fan-card` scoping; current Angular component CSS output is 7.81 kB, below the 8 kB hard ceiling, with appearance/styles already deployed. Revalidation on current main: 382/382 tests in 36 files; TypeScript app/spec; `npm run build:pages` exit 0; `git diff --check` passed. Remaining warnings: bundle 579.09 kB/500 kB recommended, Home CSS 7.81 kB/4 kB recommended, Legacy CSS 7.91 kB/4 kB recommended. No additional CSS edits were needed.
+
+## Redesign de perfil — P01 aprovada e P02 autorizada (2026-12-04)
+
+A Criadora aprovou visualmente o cabeçalho da P01. O ajuste final separa a capa da faixa de informações, mantém o retrato com sobreposição aproximada de 20%, posiciona o botão de edição no canto inferior direito, trata nicknames longos em desktop/mobile e corrige o rótulo “Concluídas”. Capturas locais: `artifacts/p01-layout-desktop.png` e `artifacts/p01-layout-mobile.png`. Validação observada: 382 testes em 36 arquivos; build de produção aprovado (bundle inicial 597,46 kB, aviso 650 kB, erro 1 MB); `git diff --check` sem erros. Commit e deploy serão registrados nesta execução.
+
+P02 foi autorizada para iniciar após deploy e verificação de P01. Seguir RF-02/RF-03 com persistência IndexedDB existente, ações proprietárias e preservação de cancelamento/dados; aguardar aprovação das novas capturas antes de P03.
