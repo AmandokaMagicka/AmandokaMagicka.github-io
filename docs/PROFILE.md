@@ -63,3 +63,9 @@ Four zodiac sample images and original static illustrations for all 22 Major Arc
 Validation F01-R4 sample stage (2026-12-02): 271 tests in 22 files passed; production build passed with existing shell and dice component CSS budget warnings (5.98 kB and 5.53 kB against 4 kB warning budgets); `git diff --check` passed. Tarot illustration integration and validation are recorded in the subsequent F01-R4 art entry. Browser-rendered desktop/mobile review remains unverified.
 
 F01-R4 tarot art integration (2026-12-02): the selector and profile identity badges now resolve all 22 Arcana illustrations, show card numbers as interface text, and provide thumbnails in the selector. `npm.cmd test -- --watch=false`: 300 tests in 25 files passed. `npm.cmd run build`: passed; existing home-page CSS exceeded its 4 kB warning budget by 1.67 kB (total 5.67 kB). `git diff --check` passed. The 22 static PNGs total about 22 MB; this client-only catalog downloads images as the selector requests them and is not optimized for slow connections. Browser-rendered review remains unverified.
+
+## Ajuste de apresentação do perfil (2026-12-04)
+
+A visão geral posiciona nickname e retrato sob a capa, destaca seis estatísticas no cabeçalho e apresenta identidade zodiacal e arcano com suas imagens e interpretações simbólicas. Arcano não escolhido tem indicação textual; signo obrigatório e arcano opcional permanecem inalterados. Os controles de edição dos símbolos aparecem no perfil e levam aos seletores existentes. Nenhum campo ou regra de persistência foi alterado.
+
+Capturas: `artifacts/validation-published-profile.png` é a referência real anterior em desktop; `artifacts/profile-layout-desktop.png` e `artifacts/profile-layout-mobile.png` registram o resultado em desktop e 390px. Captura anterior mobile não disponível. Aprovação visual da Criadora pendente.

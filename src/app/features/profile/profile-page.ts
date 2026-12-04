@@ -47,53 +47,21 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
         </nav>
         @if (activeTab === 'overview') {
         <section class="profile-card" aria-label="Perfil atual">
-          @if (coverPreviewUrl) { <img class="cover-photo" [src]="coverPreviewUrl" alt="Imagem de capa do perfil" /> } @else { <div class="cover-placeholder" aria-label="Capa temática padrão"><span>✦</span></div> }
-          @if (imageSource === 'custom' && imagePreviewUrl) {
-            <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Foto de perfil" />
-          } @else {
-            <span class="avatar avatar-large" data-avatar="neutral" aria-hidden="true">◉</span>
-          }
-          <div class="profile-summary">
-            <p class="eyebrow">AVENTUREIRO LOCAL</p>
-            <h2>
-              {{ profile.username }}
-              @if (profile.creatorIdentity === 'creator') {
-                <span class="creator-badge" aria-label="Título exclusivo: Criadora"><span aria-hidden="true">♛</span> Criadora</span>
-              }
-            </h2>
-            <p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p>
-            <div class="identity-badges" aria-label="Identidade mística escolhida">
-              @if (profile.zodiacId) { <div class="identity-badge"><img class="zodiac-emblem" [src]="zodiacIcon(profile.zodiacId)" alt="" /><strong>{{ symbolName(profile.zodiacId) }}</strong></div> }
-              @if (profile.arcanaId) { @if (sampleArt(profile.arcanaId); as art) { <div class="identity-badge"><app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /><strong>{{ symbolName(profile.arcanaId) }}</strong></div> } }
-            </div>
-            <small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small>
-          </div>
+          @if (coverPreviewUrl) { <img class="cover-photo" [src]="coverPreviewUrl" alt="Imagem de capa do perfil" /> } @else { <div class="cover-placeholder" aria-label="Capa temática padrão"><span aria-hidden="true">✦</span></div> }
+          @if (imageSource === 'custom' && imagePreviewUrl) { <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Foto de perfil" /> } @else { <span class="avatar avatar-large" data-avatar="neutral" aria-hidden="true">◉</span> }
+          <div class="profile-summary"><p class="eyebrow">AVENTUREIRO LOCAL</p><h2>{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <span class="creator-badge" aria-label="Título exclusivo: Criadora">♛ Criadora</span> }</h2><p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p><button type="button" class="edit-profile-button" (click)="editProfile()">Editar perfil</button><small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small></div>
+          <section class="top-statistics" aria-label="Resumo de atividade"><p class="eyebrow">JORNADA</p><div class="top-statistics-grid"><div><small>Na plataforma</small><strong>{{ formatDuration(usage.stats().platformMs) }}</strong></div><div><small>Em campanhas</small><strong>{{ formatDuration(usage.stats().campaignPlayedMs) }}</strong></div><div><small>Campanhas iniciadas</small><strong>{{ usage.stats().campaignsStarted }}</strong></div><div><small>Concluídas</small><strong>{{ usage.stats().campaignsCompleted }}</strong></div><div><small>Personagens</small><strong>{{ usage.stats().charactersCreated }}</strong></div><div><small>Conquistas</small><strong>{{ usage.stats().achievementsUnlocked }}</strong></div></div></section>
         </section>
-        <section class="legacy-panel">
-          <p class="eyebrow">IDENTIDADE MÍSTICA</p>
-          <p class="subtle">O signo é obrigatório; o arcano é opcional. As escolhas são estéticas e não alteram regras ou atributos.</p>
+        <section class="legacy-panel mystical-profile" aria-labelledby="mystical-profile-title"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h2 id="mystical-profile-title">Símbolos da jornada</h2><p class="subtle">Uma leitura simbólica dos temas e da energia que acompanham este aventureiro.</p>
           @if (!profile.zodiacId) { <p class="error" role="status">Perfil incompleto: escolha um signo do zodíaco para finalizar sua identidade mística.</p> }
-          <div class="symbol-actions">
-            <button type="button" class="identity-choice" (click)="openSymbol('zodiac')"><span>Zodíaco clássico · Obrigatório</span><strong class="identity-choice-value">@if (profile.zodiacId) { <img class="zodiac-choice-emblem" [src]="zodiacIcon(profile.zodiacId)" alt="" /> }{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button>
-            <button type="button" class="identity-choice" (click)="openSymbol('arcana')"><span>Arcano maior · Opcional</span><strong>{{ symbolName(profile.arcanaId) || 'Escolher carta' }}</strong></button>
+          <div class="mystical-grid">
+            @if (profile.zodiacId) { @let zodiac = symbolDetails(profile.zodiacId); <article class="mystical-symbol zodiac-symbol"><img [src]="zodiacIcon(profile.zodiacId)" alt="" /><div><p class="eyebrow">SIGNO · ELEMENTO {{ zodiac.archetype }}</p><h3>{{ symbolName(profile.zodiacId) }}</h3><p class="symbol-keywords">{{ zodiac.keywords }}</p><p>{{ zodiac.description }}</p></div></article> }
+            @if (profile.arcanaId) { @let arcana = symbolDetails(profile.arcanaId); @if (sampleArt(profile.arcanaId); as art) { <article class="mystical-symbol arcana-symbol"><app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /><div><p class="eyebrow">ARCANO {{ arcanaNumber(profile.arcanaId) }} · {{ arcana.archetype }}</p><h3>{{ symbolName(profile.arcanaId) }}</h3><p class="symbol-keywords">{{ arcana.keywords }}</p><p>{{ arcana.description }}</p></div></article> } }
+            @else { <article class="mystical-symbol arcana-unselected"><span class="empty-card" aria-hidden="true">✧</span><div><p class="eyebrow">ARCANO MAIOR</p><h3>Ainda não escolhido</h3><p>Esta escolha opcional pode completar a leitura simbólica.</p></div></article> }
           </div>
+          @if (mode === 'view') { <div class="symbol-actions"><button type="button" class="identity-choice" (click)="openSymbol('zodiac')">Alterar signo <strong>{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button><button type="button" class="identity-choice" (click)="openSymbol('arcana')">{{ profile.arcanaId ? 'Alterar arcano' : 'Escolher arcano' }}</button></div> }
         </section>
-        <section class="legacy-panel" aria-labelledby="profile-statistics-title">
-          <p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2 id="profile-statistics-title">Estatísticas</h2>
-          <div class="statistics-grid">
-            <div><small>Tempo na plataforma</small><strong>{{ formatDuration(usage.stats().platformMs) }}</strong></div>
-            <div><small>Tempo em campanhas</small><strong>{{ formatDuration(usage.stats().campaignPlayedMs) }}</strong></div>
-            <div><small>Campanhas iniciadas</small><strong>{{ usage.stats().campaignsStarted }}</strong></div>
-            <div><small>Campanhas concluídas</small><strong>{{ usage.stats().campaignsCompleted }}</strong></div>
-            <div><small>Personagens criados</small><strong>{{ usage.stats().charactersCreated }}</strong></div>
-            <div><small>Conquistas desbloqueadas</small><strong>{{ usage.stats().achievementsUnlocked }}</strong></div>
-            <div><small>Sessão visível atual</small><strong>{{ formatDuration(usage.stats().currentSessionMs) }}</strong></div>
-            <div><small>Último acesso</small><strong>{{ usage.stats().lastAccessAt | date:'dd/MM/yyyy HH:mm' }}</strong></div>
-            <div><small>Atividade atual</small><strong>{{ usage.stats().isIdle ? 'Inativo' : 'Ativo' }}</strong></div>
-          </div>
-          @if (usage.stats().campaignPlayedMs === 0) { <p class="subtle">O tempo de campanha será registrado quando as aventuras forem integradas.</p> }
-        </section>
-        }
+        <section class="legacy-panel" aria-labelledby="profile-statistics-title"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2 id="profile-statistics-title">Detalhes da atividade</h2><div class="statistics-grid"><div><small>Sessão visível atual</small><strong>{{ formatDuration(usage.stats().currentSessionMs) }}</strong></div><div><small>Último acesso</small><strong>{{ usage.stats().lastAccessAt | date:'dd/MM/yyyy HH:mm' }}</strong></div><div><small>Atividade atual</small><strong>{{ usage.stats().isIdle ? 'Inativo' : 'Ativo' }}</strong></div></div>@if (usage.stats().campaignPlayedMs === 0) { <p class="subtle">O tempo de campanha será registrado quando as aventuras forem integradas.</p> }</section>        }
         @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda não estão integrados; marcos de tempo consideram somente uso visível.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><span class="achievement-mark" aria-hidden="true">{{ rarityIcon(achievement.rarity) }}</span><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} · Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} · Bloqueada</small> }</div></article> }</div></section> }
         @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Coleção</h2><p class="subtle">Suas miniaturas e recompensas cosméticas aparecerão aqui quando forem conquistadas.</p></section> }
         @if (activeTab === 'history') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Histórico de aventuras</h2><p class="subtle">Suas campanhas aparecerão aqui quando o sistema de aventuras estiver disponível.</p></section> }
@@ -305,6 +273,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     });
   }
   resumeProfile(): void { this.profiles.activate(); void this.router.navigate(['/perfil']); }
+  editProfile(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'edit' } }); }
   startCreation(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'create' } }); }
   startLogin(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'login' } }); }
   cancelFlow(): void { this.location.back(); }
@@ -496,6 +465,7 @@ export class ProfilePage implements OnInit, OnDestroy {
     return signs.includes(sign) ? `assets/mystic/zodiac-icons/${sign}.svg` : '';
   }
   symbolName(id: string | null | undefined): string { return id ? this.avatarLabel(id) : ''; }
+  arcanaNumber(id: string): string { const numbers: Record<string, string> = { fool: '0', magician: 'I', 'high-priestess': 'II', empress: 'III', emperor: 'IV', hierophant: 'V', lovers: 'VI', chariot: 'VII', strength: 'VIII', hermit: 'IX', wheel: 'X', justice: 'XI', hanged: 'XII', death: 'XIII', temperance: 'XIV', devil: 'XV', tower: 'XVI', star: 'XVII', moon: 'XVIII', sun: 'XIX', judgement: 'XX', world: 'XXI' }; return numbers[id.replace('arcana-', '')] ?? ''; }
   openSymbol(kind: 'zodiac' | 'arcana'): void {
     const group = PROFILE_AVATAR_GROUPS.find((entry) => entry.id === (kind === 'zodiac' ? 'zodiac' : 'arcana'))!;
     const existingId = kind === 'zodiac' ? this.chosenZodiacId : this.chosenArcanaId;

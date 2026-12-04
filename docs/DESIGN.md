@@ -128,3 +128,9 @@ Capturas: `artifacts/validation-home-updated-desktop.png`, `validation-home-upda
 
 
 ConfirmaÃ§Ã£o pÃ³s-publicaÃ§Ã£o (workflow `46951143940`, commit `70a89b8`): Edge/Playwright abriu a home publicada (HTTP 200), carregou emblema oficial no hero (340Ã—340) e cabeÃ§alho (44Ã—44), confirmou seis imagens sem falha e layout 390 px sem overflow. Em sessÃ£o temporÃ¡ria, o cadastro percorreu a escolha de signo SVG e arcano, finalizou o perfil e autenticou novamente; nickname, signo e arcano foram restaurados. NÃ£o houve erros de console/rede. EvidÃªncias: `artifacts/validation-home-published-final.png`, `validation-home-published-final-mobile.png`, `validation-published-register.png`, `validation-published-profile-preview.png` e `validation-published-profile.png`.
+
+## Visão geral do perfil — identidade mística e atividade (2026-12-04)
+
+O cabeçalho do perfil reserva a faixa superior à capa e posiciona retrato, nickname, título e edição em área separada. Seis métricas de atividade aparecem em cartões compactos no topo e se adaptam a três colunas no tablet e duas no mobile. A seção especial de identidade mística apresenta emblema zodiacal, interpretações tradicionais e carta real do arcano quando escolhida; a opção ausente recebe estado textual sem ilustração substituta. Abaixo, detalhes operacionais mantêm sessão, último acesso e estado de atividade. A apresentação preserva as estatísticas existentes e não adiciona funcionalidades sociais.
+
+Capturas reais: antes desktop `artifacts/validation-published-profile.png`; depois desktop e mobile `artifacts/profile-layout-desktop.png` e `artifacts/profile-layout-mobile.png`. O material prévio disponível não inclui mobile. Revisão e aprovação visual da Criadora pendentes. Testes: 349/354 aprovados; 5 falhas pré-existentes/fora da alteração em arquivos de conta, persistência do perfil e home. Build concluído com avisos de orçamento no bundle inicial, home e Seu Legado; `git diff --check` passou.
