@@ -11,6 +11,7 @@ import { RecoverableResource, createRestState } from '../rules/rests';
 import { CatalogCategory, CatalogFile, CatalogManifest } from '../catalog/catalog-types';
 import { toEngineClassReference } from '../catalog/catalog-adapters';
 import { validateClassSpeciesChoices } from './class-species';
+import { CharacterOriginError, getAvailableClassFeatureNames, validateFeatSelection, validateLanguageSelections } from './origins';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -22,6 +23,10 @@ export type CharacterCatalogCategory = Extract<CatalogCategory,
 export interface CharacterCatalogReference {
   id: string;
   category: CharacterCatalogCategory;
+  /** Optional grant provenance for feat and language choices; IDs remain catalog references. */
+  sources?: Array<{ id: string; name: string }>;
+  initialChoice?: boolean;
+  choices?: { spellList?: 'Cleric' | 'Druid' | 'Wizard' };
 }
 
 export interface CharacterCatalogSnapshot {
@@ -165,10 +170,29 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
     || character.species !== undefined && (!validCatalogRef(character.species) || character.species.category !== 'species')
     || character.background !== undefined && (!validCatalogRef(character.background) || character.background.category !== 'backgrounds')
     || new Set(character.selectedSkills).size !== character.selectedSkills.length) throw invalid('Escolhas de catálogo inválidas.');
+  for (const reference of [...character.feats, ...character.languages]) {
+    if (reference.sources !== undefined && (!Array.isArray(reference.sources) || reference.sources.some((source) =>
+      !isRecord(source) || !validText(source['id']) || !validText(source['name']))
+      || new Set(reference.sources.map((source) => source.id)).size !== reference.sources.length)) {
+      throw invalid('Fontes de talentos ou idiomas inválidas.');
+    }
+    if (reference.initialChoice !== undefined && typeof reference.initialChoice !== 'boolean') throw invalid('Origem da seleção de idioma inválida.');
+    if (reference.choices !== undefined && (!isRecord(reference.choices)
+      || reference.choices['spellList'] !== undefined && !['Cleric', 'Druid', 'Wizard'].includes(reference.choices['spellList'] as string))) {
+      throw invalid('Escolhas associadas ao talento inválidas.');
+    }
+  }
+  if (new Set(character.languages.map((reference) => reference.id)).size !== character.languages.length) throw invalid('Idiomas duplicados.');
+  if (new Set(character.feats.map((reference) => reference.id)).size !== character.feats.length
+    && character.feats.some((reference) => !['feats.magic-initiate', 'feats.skilled', 'feats.ability-score-improvement'].includes(reference.id))) {
+    throw invalid('Talento não repetível duplicado.');
+  }
   if (character.status === 'in-adventure' && !validId(character.campaignId)) throw invalid('Personagem em aventura exige uma campanha vinculada.');
   if (character.status !== 'in-adventure' && character.campaignId !== undefined) throw invalid('Campanha só pode ser vinculada ao estado em aventura.');
   validateReferences(character, index);
   validateCharacterState(character);
+  validateCharacterFeatChoices(character, index, !requireComplete && character.status === 'draft');
+  validateCharacterLanguageChoices(character, index);
   if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);
   else {
     const issue = validateClassSpeciesChoices(character, index);
@@ -199,6 +223,19 @@ export function validatePlayableCharacter(character: CharacterRecord, index: Cha
     || !hasOriginFeat || character.languages.length < 3
     || !character.languages.some((language) => language.id === 'languages.common') || character.inventory.length < 1) {
     throw new CharacterValidationError('Rascunho incompleto: selecione perícias, salvaguardas, um talento, equipamento inicial e três idiomas (incluindo Comum).', 'incomplete');
+  }
+  if (character.languages.some((language) => language.initialChoice)
+    && (character.languages.filter((language) => language.initialChoice).length !== 3
+      || !character.languages.some((language) => language.id === 'languages.common' && language.initialChoice === true)
+      || character.languages.filter((language) => language.initialChoice).some((language) => {
+        const record = index.catalogs.get('languages')?.records.find((item) => item.id === language.id);
+        return record?.mechanics['languageCategory'] !== 'standard';
+      }))) {
+    throw new CharacterValidationError('Idiomas iniciais devem ser Comum e dois idiomas padrão.', 'incomplete');
+  }
+  if (character.languages.some((language) => language.sources !== undefined || language.initialChoice !== undefined)
+    && character.languages.filter((language) => language.initialChoice === true).length !== 3) {
+    throw new CharacterValidationError('Registre as três escolhas iniciais de idioma e suas fontes.', 'incomplete');
   }
   if (character.classProgression.reduce((sum, item) => sum + item.levels, 0) !== character.hitPoints.levels.length) {
     throw new CharacterValidationError('A progressão de classe e a trilha de PV divergem.', 'invalid-record');
@@ -276,6 +313,38 @@ function validateCharacterState(character: CharacterRecord): void {
   const narrative = character.narrative;
   if (!['backstory', 'personality', 'ideals', 'bonds', 'flaws', 'notes'].every((field) => typeof narrative[field as keyof CharacterNarrative] === 'string')) throw invalid('Informações narrativas inválidas.');
   if (character.appearanceRef !== undefined && (!validText(character.appearanceRef) || /^data:image\//i.test(character.appearanceRef))) throw invalid('Referência de aparência inválida.');
+}
+
+function validateCharacterFeatChoices(character: CharacterRecord, index: CharacterCatalogIndex, allowIncomplete: boolean): void {
+  if (character.feats.length === 0) return;
+  try {
+    validateFeatSelection(character.feats, index, {
+      ...(getCharacterLevel(character) > 0 ? { level: getCharacterLevel(character) } : {}), abilities: character.abilities,
+      allowIncomplete,
+      ...(character.classProgression.length > 0 ? { classFeatures: getAvailableClassFeatureNames(character.classProgression, index) } : {}),
+    });
+  } catch (error) {
+    if (error instanceof CharacterOriginError) {
+      throw new CharacterValidationError(error.message, error.code === 'incomplete' ? 'incomplete'
+        : error.code === 'missing-reference' ? 'missing-reference' : 'invalid-record');
+    }
+    throw error;
+  }
+}
+
+function validateCharacterLanguageChoices(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  if (!character.languages.some((language) => language.sources !== undefined || language.initialChoice !== undefined)) return;
+  try {
+    validateLanguageSelections(character.languages.map((reference) => ({
+      reference: { id: reference.id, category: reference.category }, sources: reference.sources ?? [],
+      ...(reference.initialChoice === true ? { initialChoice: true } : {}),
+    })), index);
+  } catch (error) {
+    if (error instanceof CharacterOriginError) {
+      throw new CharacterValidationError(error.message, error.code === 'missing-reference' ? 'missing-reference' : 'invalid-record');
+    }
+    throw error;
+  }
 }
 
 function validateReferences(character: CharacterRecord, index: CharacterCatalogIndex): void {

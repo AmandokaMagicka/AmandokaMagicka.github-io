@@ -32,6 +32,8 @@ The source provides English names and mechanical text. `public/data/locales/pt-B
 
 Species, classes, subclasses, backgrounds, feats, spells, equipment, and monster records preserve their source mechanics in structured fields. The catalog is a data pack, not an implementation of those feature rules. Records carry a `pending` execution marker until a corresponding engine capability consumes them. Skill records map to F03-B identifiers, and class IDs map to the existing F03-D Hit Die identifiers through `src/engine/catalog/catalog-adapters.ts`.
 
+F04-C adds only structured creation metadata under the existing background `mechanics` objects: eligible ability IDs, F03-B skill IDs, stable tool/feat IDs, and the A/B starting-equipment packages. Original source benefit descriptions remain intact and are checked against those fields by the character domain. Language records add `mechanics.languageCategory` with the SRD 5.2.1 Standard/Rare classification (10/9). Catalog format/counts remain unchanged because these are additive mechanics fields accepted by the catalog schema.
+
 Catalog record IDs are stable, lowercase, category-prefixed slugs. Cross-catalog relationships use those IDs; subclass records link to their parent class. Each record carries its source document, official PDF reference/page, category, mechanical payload, and execution status. Presentation labels live separately from IDs.
 
 ## Files and loading

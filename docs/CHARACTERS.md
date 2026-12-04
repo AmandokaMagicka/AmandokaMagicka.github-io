@@ -14,7 +14,7 @@ O registro contempla XP, escolhas de perícia, concessões explícitas, inventá
 - `complete`: só pode ser alcançado por `CharacterService.complete`, após validação de referências, origem, classe e progressão, atributos, proficiências, talento, idiomas, equipamento, PV, CA e deslocamento.
 - `in-adventure`: o modelo aceita o estado com `campaignId`, mas F04-A não oferece vínculo/desvínculo de campanha. Esse fluxo pertence a uma etapa futura.
 
-`isCharacterPlayable` retorna falso para rascunhos e valida novamente qualquer estado jogável. A validação de conclusão confere as duas salvaguardas da classe inicial usando os dados SRD do catálogo, duas perícias proficientes, um talento de origem, Comum e dois idiomas adicionais, além de equipamento inicial. Ela não concede capacidades. Regras de seleção detalhadas de classe/antecedente/talentos continuam pendentes para F04-B; o validador só pode verificar escolhas cujo esquema já está estruturado.
+`isCharacterPlayable` retorna falso para rascunhos e valida novamente qualquer estado jogável. A validação de conclusão confere as duas salvaguardas da classe inicial usando os dados SRD do catálogo, duas perícias proficientes, um talento de origem, Comum e dois idiomas adicionais, além de equipamento inicial. Ela não concede capacidades. A escolha de classe/espécie usa F04-B; antecedentes, talentos e idiomas usam F04-C. Benefícios de espécie/classe e efeitos de talentos não são aplicados automaticamente.
 
 ## Persistência e migração
 
@@ -35,3 +35,15 @@ O módulo puro `src/engine/characters/class-species.ts` fornece opções diretam
 A validação de multiclasse usa os pré-requisitos do SRD 5.2.1, p. 25: valor 13 nos atributos exigidos por cada classe, incluindo a alternativa do Guerreiro e os pares de Monge, Paladino e Patrulheiro. Consulta o valor efetivo pelo motor F03-A. Como depende de atributos distribuídos, a elegibilidade de multiclasse só fica validável quando F04-D fornecer esses valores. Rascunhos podem manter escolhas incompletas.
 
 Esta etapa limita-se a modelos, opções e validação: não inclui interface, concessões automáticas ou progressão de características.
+
+## F04-C — antecedentes, talentos e idiomas
+
+`src/engine/characters/origins.ts` projeta benefícios dos catálogos F03-G em contratos puros. Antecedentes usam metadados `mechanics.creation` no próprio JSON: os quatro fundos SRD têm atributos elegíveis, perícias F03-B, referência do talento de origem, ferramenta(s) disponíveis e pacotes A/B com quantidades, ouro e IDs de equipamento. A seleção de antecedente substitui somente concessões com fonte `background:<id>`; conserva fontes de classe/espécie e remove a fonte antiga do talento. O Soldier oferece quatro Gaming Sets pelo ID de ferramenta.
+
+Os aumentos possíveis reutilizam `BackgroundAbilityIncrease` do F03-A e são enumerados (seis distribuições + uma opção de +1/+1/+1). Quando scores já existem, `getLegalBackgroundAbilityIncreaseOptions` verifica o limite efetivo de 20; não aplica os aumentos. F04-D continua responsável pela distribuição final.
+
+Talentos são carregados e categorizados como Origin, General, Fighting Style ou Epic Boon. Pré-requisitos de nível, Strength/Dexterity e features de Fighting Style/Spellcasting são verificados com estado explícito, derivando features existentes do catálogo de classes quando integrados ao personagem. Repetibilidade é lida do texto-fonte do talento; Magic Initiate exige uma lista distinta em cada seleção. Benefícios sem motor consumidor são retornados como descrições estruturadas `pending`; em particular, atributos, escolhas de proficiência e magias não são aplicados automaticamente. A validação falha de forma fechada se surgir um pré-requisito de formato ainda desconhecido.
+
+Os 19 idiomas têm metadado `languageCategory` (10 Standard, 9 Rare). Idiomas iniciais são Comum e dois idiomas Standard distintos; idiomas concedidos por qualquer fonte podem ser unidos pela referência estável, preservando todas as fontes sem duplicar o idioma. O campo `sources` em referências existentes de talento/idioma acrescenta proveniência sem copiar registros de catálogo. Campos são opcionais para leituras legadas; a versão do snapshot do personagem continua sendo a referência de compatibilidade do conjunto de catálogos.
+
+Auditoria normativa: SRD 5.2.1, Character Backgrounds p. 83 e Character Creation pp. 19–20; Feats pp. 87–88. As descrições dos quatro antecedentes, perícias, ferramentas, talentos, atributos e equipamentos foram conferidas com o texto oficial. Os efeitos de talentos e concessões por espécie/classe continuam fora do motor; F04-C não introduz tela nem inicia F04-D/E/F/G.

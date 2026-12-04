@@ -7,6 +7,88 @@
                         "name":  "Acolyte",
                         "category":  "backgrounds",
                         "mechanics":  {
+                                          "creation": {
+                                            "abilityScores": [
+                                              "intelligence",
+                                              "wisdom",
+                                              "charisma"
+                                            ],
+                                            "skills": [
+                                              "insight",
+                                              "religion"
+                                            ],
+                                            "tools": [
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.calligraphers-supplies"
+                                              }
+                                            ],
+                                            "feat": {
+                                              "id": "feats.magic-initiate",
+                                              "choices": {
+                                                "spellList": "Cleric"
+                                              }
+                                            },
+                                            "equipmentOptions": [
+                                              {
+                                                "id": "A",
+                                                "items": [
+                                                  {
+                                                    "item": {
+                                                      "category": "tools",
+                                                      "id": "tools.calligraphers-supplies"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.book"
+                                                    },
+                                                    "quantity": 1,
+                                                    "notes": "Prayers"
+                                                  },
+                                                  {
+                                                    "options": [
+                                                      {
+                                                        "category": "equipment",
+                                                        "id": "equipment.holy-symbol-amulet"
+                                                      },
+                                                      {
+                                                        "category": "equipment",
+                                                        "id": "equipment.holy-symbol-emblem"
+                                                      },
+                                                      {
+                                                        "category": "equipment",
+                                                        "id": "equipment.holy-symbol-reliquary"
+                                                      }
+                                                    ],
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.parchment"
+                                                    },
+                                                    "quantity": 10
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.robe"
+                                                    },
+                                                    "quantity": 1
+                                                  }
+                                                ],
+                                                "gold": 8
+                                              },
+                                              {
+                                                "id": "B",
+                                                "items": [],
+                                                "gold": 50
+                                              }
+                                            ]
+                                          },
                                           "benefits":  [
                                                            {
                                                                "name":  "Ability Scores",
@@ -80,6 +162,74 @@
                         "name":  "Criminal",
                         "category":  "backgrounds",
                         "mechanics":  {
+                                          "creation": {
+                                            "abilityScores": [
+                                              "dexterity",
+                                              "constitution",
+                                              "intelligence"
+                                            ],
+                                            "skills": [
+                                              "sleightOfHand",
+                                              "stealth"
+                                            ],
+                                            "tools": [
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.thieves-tools"
+                                              }
+                                            ],
+                                            "feat": {
+                                              "id": "feats.alert"
+                                            },
+                                            "equipmentOptions": [
+                                              {
+                                                "id": "A",
+                                                "items": [
+                                                  {
+                                                    "item": {
+                                                      "category": "weapons",
+                                                      "id": "weapons.dagger"
+                                                    },
+                                                    "quantity": 2
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "tools",
+                                                      "id": "tools.thieves-tools"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.crowbar"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.pouch"
+                                                    },
+                                                    "quantity": 2
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.clothes-travelers"
+                                                    },
+                                                    "quantity": 1
+                                                  }
+                                                ],
+                                                "gold": 16
+                                              },
+                                              {
+                                                "id": "B",
+                                                "items": [],
+                                                "gold": 50
+                                              }
+                                            ]
+                                          },
                                           "benefits":  [
                                                            {
                                                                "name":  "Ability Scores",
@@ -150,6 +300,78 @@
                         "name":  "Sage",
                         "category":  "backgrounds",
                         "mechanics":  {
+                                          "creation": {
+                                            "abilityScores": [
+                                              "constitution",
+                                              "intelligence",
+                                              "wisdom"
+                                            ],
+                                            "skills": [
+                                              "arcana",
+                                              "history"
+                                            ],
+                                            "tools": [
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.calligraphers-supplies"
+                                              }
+                                            ],
+                                            "feat": {
+                                              "id": "feats.magic-initiate",
+                                              "choices": {
+                                                "spellList": "Wizard"
+                                              }
+                                            },
+                                            "equipmentOptions": [
+                                              {
+                                                "id": "A",
+                                                "items": [
+                                                  {
+                                                    "item": {
+                                                      "category": "weapons",
+                                                      "id": "weapons.quarterstaff"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "tools",
+                                                      "id": "tools.calligraphers-supplies"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.book"
+                                                    },
+                                                    "quantity": 1,
+                                                    "notes": "History"
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.parchment"
+                                                    },
+                                                    "quantity": 8
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.robe"
+                                                    },
+                                                    "quantity": 1
+                                                  }
+                                                ],
+                                                "gold": 8
+                                              },
+                                              {
+                                                "id": "B",
+                                                "items": [],
+                                                "gold": 50
+                                              }
+                                            ]
+                                          },
                                           "benefits":  [
                                                            {
                                                                "name":  "Ability Scores",
@@ -220,6 +442,93 @@
                         "name":  "Soldier",
                         "category":  "backgrounds",
                         "mechanics":  {
+                                          "creation": {
+                                            "abilityScores": [
+                                              "strength",
+                                              "dexterity",
+                                              "constitution"
+                                            ],
+                                            "skills": [
+                                              "athletics",
+                                              "intimidation"
+                                            ],
+                                            "tools": [
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.gaming-set-dice"
+                                              },
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.gaming-set-dragonchess"
+                                              },
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.gaming-set-playing-cards"
+                                              },
+                                              {
+                                                "category": "tools",
+                                                "id": "tools.gaming-set-three-dragon-ante"
+                                              }
+                                            ],
+                                            "feat": {
+                                              "id": "feats.savage-attacker"
+                                            },
+                                            "equipmentOptions": [
+                                              {
+                                                "id": "A",
+                                                "items": [
+                                                  {
+                                                    "item": {
+                                                      "category": "weapons",
+                                                      "id": "weapons.spear"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "weapons",
+                                                      "id": "weapons.shortbow"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.arrows-20"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.quiver"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "tools",
+                                                      "id": "tools.healers-kit"
+                                                    },
+                                                    "quantity": 1
+                                                  },
+                                                  {
+                                                    "item": {
+                                                      "category": "equipment",
+                                                      "id": "equipment.clothes-travelers"
+                                                    },
+                                                    "quantity": 1
+                                                  }
+                                                ],
+                                                "gold": 14
+                                              },
+                                              {
+                                                "id": "B",
+                                                "items": [],
+                                                "gold": 50
+                                              }
+                                            ]
+                                          },
                                           "benefits":  [
                                                            {
                                                                "name":  "Ability Scores",

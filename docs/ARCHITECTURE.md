@@ -105,3 +105,9 @@ Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md).
 ## F04-B — referências de classe e espécie
 
 `src/engine/characters/class-species.ts` é uma regra TypeScript pura. Deriva opções de classe/espécie/subclasse dos catálogos carregados por `CatalogDataService`, usa `toEngineClassReference` do adaptador F03 e `effectiveAbilityScore` do motor F03-A. `validateCharacter` aplica validação estrutural a rascunhos; `validatePlayableCharacter` exige espécie/classe, limite de nível, subclassificação no marco SRD e elegibilidade de multiclasse. Concessões e características não são executadas nesta etapa.
+
+## F04-C — escolhas de origem
+
+`src/engine/characters/origins.ts` é TypeScript puro e projeta `mechanics.creation` dos quatro registros de antecedente F03-G em aumentos F03-A, concessões F03-B, talentos de origem e pacotes de equipamento referenciados por ID. `replaceCharacterBackground` remove apenas concessões cuja fonte identifica o antecedente anterior; outros grants permanecem. Idiomas e talentos usam referências de catálogo existentes com proveniência opcional validada pelo agregado `CharacterRecord`.
+
+Talentos expõem categoria, pré-requisitos, repetibilidade e benefícios pendentes. O consumidor valida pré-requisitos de nível, atributos e nomes de features presentes na progressão catalogada. Nenhum efeito de talento, aumento de atributo, benefício por classe/espécie, escolha de ferramenta ou pacote de equipamento é aplicado ao inventário nesta etapa. O registro `languageCategory` diferencia Standard/Rare no catálogo; seleção inicial e concessões adicionais mantêm suas fontes, sem entradas repetidas pelo mesmo idioma.

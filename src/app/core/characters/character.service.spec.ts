@@ -11,7 +11,8 @@ const manifest = { formatVersion: 1, sourceVersion: 'SRD 5.2.1', catalogs: {} };
 const catalog = (category: string, ids: string[]) => ({ formatVersion: 1, category: category as never,
   records: ids.map((id) => ({ id, name: id, category: category as never,
     mechanics: category === 'classes' ? { saving_throws: [{ name: 'Strength' }, { name: 'Dexterity' }] }
-      : category === 'feats' ? { type: 'Origin' } : {},
+      : category === 'feats' ? { type: 'Origin' }
+        : category === 'languages' ? { languageCategory: 'standard' } : {},
     source: { documentId: 'srd-2024', reference: 'official' }, relationships: [], execution: 'pending' as const })) });
 const catalogIndex: CharacterCatalogIndex = { manifest, catalogs: new Map([
   ['species', catalog('species', ['species.human'])], ['classes', catalog('classes', ['classes.fighter'])],
@@ -101,6 +102,18 @@ describe('CharacterService (F04-A)', () => {
     const [record] = await service.list();
     expect(record).toMatchObject({ id: 'legacy', status: 'draft', note: 'preserved' });
     expect(storage.get<{ formatVersion: number }>(characterStoreKeyForAccount(account.nickname, account.createdAt))?.formatVersion).toBe(1);
+  });
+
+  it('persists background, feat, and language catalog references with grant provenance', async () => {
+    const draft = await service.createDraft('Mira');
+    const saved = await service.update(draft.id, {
+      background: { id: 'backgrounds.acolyte', category: 'backgrounds' },
+      feats: [{ id: 'feats.alert', category: 'feats', sources: [{ id: 'background:backgrounds.acolyte', name: 'Acolyte' }] }],
+      languages: ['common', 'elvish', 'dwarvish'].map((id) => ({ id: `languages.${id}`, category: 'languages' as const,
+        initialChoice: true, sources: [{ id: 'origin:initial-languages', name: 'Idiomas iniciais' }] })),
+    });
+    expect((await service.getById(draft.id))?.feats).toEqual(saved.feats);
+    expect((await service.getById(draft.id))?.languages).toEqual(saved.languages);
   });
 
   it('does not let an incomplete draft become playable without explicit validation', async () => {
