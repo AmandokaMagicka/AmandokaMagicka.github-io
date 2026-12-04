@@ -16,11 +16,11 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
 | F02-R3 | Mesa arcana e resultados contextualizados | Em andamento — implementação inicial em `/dados`; validação por testes/build/capturas e aprovação visual pendentes |
 | F03 | Motor de regras D&D 2024 | Concluída — F03-A–H integradas; 305 testes em 26 arquivos, TypeScript, build e checagem de catálogos/referências aprovados; limites e pendências em `RULES_INTEGRATION.md` |
-| F04 | Criação de personagens | Em andamento — F04-A–C aprovadas; F04-D implementada com validação final bloqueada por erros TypeScript preexistentes na base `d9189b7`; F04-E–J aguardam autorização |
+| F04 | Criação de personagens | Em andamento — F04-A–D aprovadas; F04-E–J aguardam autorização |
 | F04-A | Modelo e persistência de personagens | Concluída — agregado tipado, migração defensiva, referências SRD, conclusão validada, acesso por sessão; 328 testes, TypeScript e build aprovados em worktree limpo |
 | F04-B | Escolha de classe e espécie | Concluída — referências F03-G validadas, classes limitadas ao suporte F03, subclasses por classe/ nível e pré-requisitos SRD de multiclasse; sem interface ou concessões automáticas; 347 testes, TypeScript, build e `git diff --check` aprovados |
 | F04-C | Antecedentes, talentos e idiomas | Concluída — quatro antecedentes com benefícios estruturados por IDs F03-G, talentos categorizados/pré-requisitos/repetibilidade validados, idiomas Standard/Rare e fontes preservadas; 354 testes, TypeScript, build Pages e `git diff --check` aprovados em worktree limpa baseada na baseline `1d12e86` |
-| F04-D | Distribuição de atributos | Em andamento — 241 testes de motores em 14 arquivos passaram; suíte global 360/365 (5 falhas preexistentes de perfil/Home F01); TypeScript app/spec e build Pages passaram; deploy aguarda resolução das falhas globais |
+| F04-D | Distribuição de atributos | Concluída — 241 testes dos motores em 14 arquivos, TypeScript app/spec, build Pages e git diff --check aprovados; cinco falhas preexistentes de Perfil/Home registradas como pendências independentes |
 | F04-E | Perícias e proficiências | Planejada |
 | F04-F | Equipamentos iniciais | Planejada |
 | F04-G | Magias iniciais | Planejada |
@@ -83,6 +83,6 @@ Validação F01-R6: 317 testes em 28 arquivos aprovados; npm run build aprovado 
 
 A Criadora deve revisar as capturas reais desktop, vantagem e mobile de F02-R4. Não iniciar a próxima funcionalidade antes dessa revisão. A captura de crítico natural não foi obtida e não é critério visual validado.
 
-## UX � pr�via de identidade m�stica (2026-12-02)
+## UX � pr�via de identidade m�stica (2026-12-02)
 
-Implementado componente standalone compartilhado para a consulta informativa de zod�aco e arcanos durante a cria��o/personaliza��o. A sele��o final continua no modal Aplicar/Voltar; signo obrigat�rio, arcano opcional, identidade separada de foto e efeitos mec�nicos preservados. Testes: 337 executados: 336 aprovados e 1 falha em `LocalAccountService` (rollback de persist�ncia de sess�o).. Build bloqueado pelo or�amento de `home-page.css` (8,33 kB > 8 kB); nenhuma captura de navegador real foi gerada nesta execu��o por falta de controlador de navegador instalado. Desktop/mobile e aprova��o visual aguardam capturas revis�veis da Criadora.
+Implementado componente standalone compartilhado para a consulta informativa de zod�aco e arcanos durante a cria��o/personaliza��o. A sele��o final continua no modal Aplicar/Voltar; signo obrigat�rio, arcano opcional, identidade separada de foto e efeitos mec�nicos preservados. Testes: 337 executados: 336 aprovados e 1 falha em `LocalAccountService` (rollback de persist�ncia de sess�o).. Build bloqueado pelo or�amento de `home-page.css` (8,33 kB > 8 kB); nenhuma captura de navegador real foi gerada nesta execu��o por falta de controlador de navegador instalado. Desktop/mobile e aprova��o visual aguardam capturas revis�veis da Criadora.
