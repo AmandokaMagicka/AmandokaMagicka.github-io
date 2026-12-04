@@ -98,7 +98,26 @@ export interface CharacterNarrative {
   ideals: string;
   bonds: string;
   flaws: string;
+  objectives?: string;
+  motivations?: string;
   notes: string;
+}
+
+export type CharacterAlignment = 'lawful-good' | 'neutral-good' | 'chaotic-good'
+  | 'lawful-neutral' | 'true-neutral' | 'chaotic-neutral'
+  | 'lawful-evil' | 'neutral-evil' | 'chaotic-evil' | 'unaligned';
+
+/** Biographical identity is separate from the local account that owns the character. */
+export interface CharacterIdentity {
+  nickname?: string;
+  age?: number;
+  gender?: string;
+  /** Centimeters. */
+  height?: number;
+  /** Kilograms. */
+  weight?: number;
+  appearance?: string;
+  alignment?: CharacterAlignment;
 }
 
 /** Setup inputs for the F03-D CA calculator. The resulting AC is never persisted. */
@@ -139,6 +158,8 @@ export interface CharacterRecord {
   spellSelections?: CharacterSpell[];
   resources: RecoverableResource[];
   narrative: CharacterNarrative;
+  /** Optional for records predating F04-H. New drafts start with an editable identity block. */
+  identity?: CharacterIdentity;
   appearanceRef?: string;
   campaignId?: string;
   catalogSnapshot: CharacterCatalogSnapshot;
@@ -171,7 +192,8 @@ export function createCharacterDraft(id: string, name: string, now: string, mani
     id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [], proficiencyChoices: [],
     feats: [], languages: [], conditions: createConditionState(id), inventory: [], currency: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 },
     currencyGrants: [], startingEquipment: { awarded: false }, equipment: {}, spells: [], spellSelections: [], resources: [],
-    narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', notes: '' },
+    narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', objectives: '', motivations: '', notes: '' },
+    identity: {},
     catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
   };
 }
@@ -240,12 +262,14 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
       || !Array.isArray(value['feats']) || !Array.isArray(value['languages']) || !Array.isArray(value['inventory'])
       || !isRecord(value['equipment']) || !Array.isArray(value['spells']) || !Array.isArray(value['resources'])
       || !isRecord(value['conditions']) || !isRecord(value['narrative']) || !isRecord(value['catalogSnapshot'])
+      || value['identity'] !== undefined && !isRecord(value['identity'])
       || !Number.isInteger(value['catalogSnapshot']['formatVersion']) || !validText(value['catalogSnapshot']['sourceVersion'])
       || !validDate(value['createdAt']) || !validDate(value['updatedAt']) || Date.parse(value['updatedAt'] as string) < Date.parse(value['createdAt'] as string)) {
     throw invalid('Registro de personagem inválido.');
   }
 
   const character = value as unknown as CharacterRecord;
+  validateCharacterIdentity(character, false);
   if (character.classProgression.some((entry) => !isRecord(entry) || !validText(entry['classId']) || !Number.isSafeInteger(entry['levels'])
       || (entry['levels'] as number) < 1 || (entry['levels'] as number) > 20
       || (entry['subclassId'] !== undefined && !validText(entry['subclassId'])))
@@ -343,6 +367,7 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
 }
 
 export function validatePlayableCharacter(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  validateCharacterIdentity(character, true);
   validateRequiredFeatSpells(character, index);
   if (character.species && ['species.elf','species.gnome','species.tiefling'].includes(character.species.id)
     && (!character.species.choices?.lineage || !character.species.choices.spellAbility)) {
@@ -477,8 +502,31 @@ function validateCharacterState(character: CharacterRecord): void {
       })) throw invalid('Recurso recuperável inválido.');
   }
   const narrative = character.narrative;
-  if (!['backstory', 'personality', 'ideals', 'bonds', 'flaws', 'notes'].every((field) => typeof narrative[field as keyof CharacterNarrative] === 'string')) throw invalid('Informações narrativas inválidas.');
+  if (!['backstory', 'personality', 'ideals', 'bonds', 'flaws', 'objectives', 'motivations', 'notes'].every((field) => {
+    const value = narrative[field as keyof CharacterNarrative];
+    return value === undefined && ['objectives', 'motivations'].includes(field) || typeof value === 'string';
+  })) throw invalid('Informações narrativas inválidas.');
   if (character.appearanceRef !== undefined && (!validText(character.appearanceRef) || /^data:image\//i.test(character.appearanceRef))) throw invalid('Referência de aparência inválida.');
+}
+
+function validateCharacterIdentity(character: CharacterRecord, requireComplete: boolean): void {
+  const identity = character.identity;
+  if (identity === undefined) return; // Completed records from before F04-H remain valid.
+  const textFields = ['nickname', 'gender', 'appearance'] as const;
+  if (textFields.some((field) => identity[field] !== undefined
+      && (typeof identity[field] !== 'string' || identity[field]!.length > (field === 'appearance' ? 5000 : 100)))
+    || identity.age !== undefined && (!Number.isSafeInteger(identity.age) || identity.age < 1 || identity.age > 1000)
+    || identity.height !== undefined && (!Number.isFinite(identity.height) || identity.height <= 0 || identity.height > 1000)
+    || identity.weight !== undefined && (!Number.isFinite(identity.weight) || identity.weight <= 0 || identity.weight > 1000)
+    || identity.alignment !== undefined && !['lawful-good', 'neutral-good', 'chaotic-good', 'lawful-neutral', 'true-neutral',
+      'chaotic-neutral', 'lawful-evil', 'neutral-evil', 'chaotic-evil', 'unaligned'].includes(identity.alignment)) {
+    throw invalid('Identidade narrativa inválida.');
+  }
+  if (requireComplete && (!identity.age || !identity.height || !identity.weight || !validText(identity.appearance) || !identity.alignment
+    || !['backstory', 'personality', 'ideals', 'bonds', 'flaws', 'objectives', 'motivations']
+      .every((field) => validText(character.narrative[field as keyof CharacterNarrative])))) {
+    throw new CharacterValidationError('Rascunho incompleto: preencha idade, altura, peso, aparência, alinhamento e história narrativa.', 'incomplete');
+  }
 }
 
 function validateCharacterFeatChoices(character: CharacterRecord, index: CharacterCatalogIndex, allowIncomplete: boolean): void {

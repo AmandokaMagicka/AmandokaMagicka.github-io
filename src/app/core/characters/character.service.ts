@@ -58,6 +58,9 @@ export class CharacterService {
     if (character.createdAt !== previous.createdAt || character.status !== previous.status) {
       throw new CharacterServiceError('Identidade e estado só podem mudar pelos fluxos próprios do serviço.', 'invalid-transition');
     }
+    if (previous.identity !== undefined && character.identity === undefined) {
+      throw new CharacterServiceError('A identidade narrativa do rascunho não pode ser removida.', 'invalid-transition');
+    }
     if (previous.status !== 'draft' && previous.startingEquipment?.awarded
       && JSON.stringify(character.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
       throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
@@ -88,6 +91,9 @@ export class CharacterService {
     const position = store.records.findIndex((record) => record.id === id);
     if (position < 0) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
     const previous = store.records[position];
+    if (isPlainRecord(changes) && previous.identity !== undefined && Object.hasOwn(changes, 'identity') && changes.identity === undefined) {
+      throw new CharacterServiceError('A identidade narrativa do rascunho não pode ser removida.', 'invalid-transition');
+    }
     if (!isPlainRecord(changes) || Object.hasOwn(changes, 'id') || Object.hasOwn(changes, 'createdAt')
       || (changes.status !== undefined && changes.status !== previous.status)
       || (previous.status === 'in-adventure' && changes.status !== undefined)) {

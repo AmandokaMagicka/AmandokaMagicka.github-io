@@ -102,6 +102,20 @@ describe('CharacterService (F04-A)', () => {
     expect((await service.createDraft('Tarin')).id).not.toBe(created.id);
   });
 
+  it('edits and persists narrative identity on a draft without conflating it with the account nickname', async () => {
+    const draft = await service.createDraft('Amandoka');
+    const saved = await service.update(draft.id, {
+      identity: { nickname: 'Faísca', age: 31, height: 168, weight: 62, appearance: 'Capa azul e cicatriz no queixo.', alignment: 'neutral-good' },
+      narrative: { ...draft.narrative, backstory: 'Cresceu entre navegantes.', personality: 'Observadora.', ideals: 'Lealdade.',
+        bonds: 'A tripulação.', flaws: 'Desconfia de nobres.', objectives: 'Reencontrar a irmã.', motivations: 'Reparar uma antiga injustiça.' },
+    });
+    expect(saved.name).toBe('Amandoka');
+    expect(saved.identity).toMatchObject({ nickname: 'Faísca', age: 31, height: 168, weight: 62 });
+    expect((await service.getById(draft.id))?.narrative.objectives).toBe('Reencontrar a irmã.');
+    expect(account.nickname).toBe('Ada');
+    await expect(service.update(draft.id, { identity: undefined })).rejects.toThrow('identidade narrativa');
+  });
+
   it('persists a random ability pool and restores the same results without rerolling', async () => {
     const draft = await service.createDraft('Mira');
     const selected = selectCharacterAbilityDistributionMethod(draft, 'random-generation');
@@ -265,6 +279,9 @@ describe('CharacterService (F04-A)', () => {
       hitPoints: createHitPointTrack('fighter', 1),
       armorClassSetup: { base: { kind: 'unarmored' }, modifiers: [] },
       movement: { walk: 30 },
+      identity: { age: 28, height: 170, weight: 70, appearance: 'Uma pessoa de olhar atento.', alignment: 'true-neutral' },
+      narrative: { ...draft.narrative, backstory: 'Nasceu numa vila costeira.', personality: 'Reservada.', ideals: 'Equilíbrio.',
+        bonds: 'Sua família.', flaws: 'Teimosa.', objectives: 'Proteger a vila.', motivations: 'Honrar uma promessa.' },
     };
     await service.save(ready);
     const completed = await service.complete(draft.id);

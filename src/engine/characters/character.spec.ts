@@ -51,6 +51,8 @@ function playableDraft(): CharacterRecord {
     // Exercise a persisted pre-F04-F record: legacy records have no claim marker.
     startingEquipment: undefined,
     inventory: [{ item: { category: 'equipment', id: 'equipment.adventurers-pack' }, quantity: 1 }],
+    // This helper is used to validate pre-F04-H completed records.
+    identity: undefined,
     hitPoints: createHitPointTrack('fighter', 1),
     armorClassSetup: { base: { kind: 'unarmored' }, modifiers: [] },
     movement: { walk: 30 },
@@ -65,6 +67,26 @@ describe('F04-A character domain model', () => {
     expect(isCharacterPlayable(draft, index)).toBe(false);
     expect(() => validateCharacter(draft, index, true)).toThrow('distribuição de atributos');
     expect(validateCharacter(draft, index).status).toBe('draft');
+  });
+
+  it('models editable narrative identity, validates its fields, and requires it for new character completion', () => {
+    const draft = createCharacterDraft('identity-1', 'Amandoka', '2026-12-02T12:00:00.000Z', manifest);
+    expect(draft.identity).toEqual({});
+    expect(draft.narrative).toMatchObject({ objectives: '', motivations: '' });
+    expect(validateCharacter(draft, index).identity).toEqual({});
+    expect(() => validateCharacter({ ...draft, identity: { age: 0 } }, index)).toThrow('Identidade narrativa inválida');
+    expect(() => validateCharacter({ ...draft, identity: { alignment: 'heroic' } }, index)).toThrow('Identidade narrativa inválida');
+    expect(() => validateCharacter({ ...playableDraft(), identity: {}, status: 'complete' }, index, true))
+      .toThrow('preencha idade, altura, peso');
+
+    const complete = {
+      ...playableDraft(), status: 'complete' as const,
+      identity: { nickname: 'Luz', age: 28, gender: 'não-binário', height: 172, weight: 68,
+        appearance: 'Cabelos prateados e olhos verdes.', alignment: 'chaotic-good' as const },
+      narrative: { backstory: 'Veio do arquipélago.', personality: 'Curiosa.', ideals: 'Liberdade.', bonds: 'Sua tripulação.',
+        flaws: 'Impulsiva.', objectives: 'Encontrar o mapa.', motivations: 'Proteger seu povo.', notes: '' },
+    };
+    expect(validateCharacter(complete, index, true).identity?.nickname).toBe('Luz');
   });
 
   it('validates a completed record against catalog references and existing engines', () => {

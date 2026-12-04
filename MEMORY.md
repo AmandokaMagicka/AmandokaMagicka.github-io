@@ -281,6 +281,12 @@ Características de classe auditadas contra o SRD 5.2.1: Wizard Spell Mastery/Si
 
 Escopo exclui interface de seleção, execução de magias em campanhas, combate/efeitos mágicos, concentração e animações. Validação da entrega: 432 testes em 40 arquivos, TypeScript app/spec, build Pages e `git diff --check` aprovados. F04-H não iniciada.
 
+## F04-H — nome, identidade e história (2026-12-04)
+
+`CharacterRecord.name` identifica o personagem, separado da conta. `identity` representa apelido opcional, idade, gênero opcional, altura (cm), peso (kg), aparência e alinhamento; `narrative` inclui história pessoal, personalidade, ideais, vínculos, defeitos, objetivos e motivações. `CharacterService.update` permite edição no rascunho, mantém persistência isolada por conta e não altera o perfil nem a política de nickname reservado. Os dados narrativos não têm efeitos mecânicos.
+
+A validação limita idade a inteiro de 1–1000, altura/peso a valores positivos até 1000, apelido/gênero a 100 caracteres, aparência a 5000 caracteres e alinhamento aos dez valores enumerados. Personagens novos não concluem sem idade, altura, peso, aparência, alinhamento e os campos narrativos obrigatórios. Registros anteriores sem `identity` e sem os novos campos de objetivos/motivações permanecem legíveis e concluídos. F04-H não inclui interface, miniaturas nem geração automática de histórias. Validação: 434/434 testes em 40 arquivos, TypeScript app/spec, build Pages e `git diff --check` aprovados. F04-I não iniciada.
+
 
 ## P03 — modal de edição de perfil (2026-12-04; aprovada visualmente, não publicada)
 RF-04 implementado em modal sobre a página: seis seções independentes; nickname/descrição com salvar e cancelar; fotos e símbolos reaproveitam seus fluxos confirmáveis existentes; arcano opcional removível; signo permanece obrigatório. LocalProfileService.updateDetails persiste campos seletivos, verifica sessão ativa, valida nicknames reservados/descrição e conserva dados em erro de armazenamento. Foco inicial, contenção de Tab, Escape e foco de retorno verificados.
