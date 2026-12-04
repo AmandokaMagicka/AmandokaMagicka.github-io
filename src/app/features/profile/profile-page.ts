@@ -49,9 +49,9 @@ type SymbolOption = { id: ProfileAvatar; name: string; symbol: string };
         <section class="profile-card" aria-label="Perfil atual">
           @if (coverPreviewUrl) { <img class="cover-photo" [src]="coverPreviewUrl" alt="Imagem de capa do perfil" /> } @else { <div class="cover-placeholder" aria-label="Capa temática padrão"><span aria-hidden="true">✦</span></div> }
           @if (imageSource === 'custom' && imagePreviewUrl) { <img class="avatar avatar-large custom-avatar" [src]="imagePreviewUrl" alt="Foto de perfil" /> } @else { <span class="avatar avatar-large" data-avatar="neutral" aria-hidden="true">◉</span> }
-          <div class="profile-summary"><p class="eyebrow">AVENTUREIRO LOCAL</p><h2>{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <span class="creator-badge" aria-label="Título exclusivo: Criadora">♛ Criadora</span> }</h2><p>{{ imageSource === 'custom' ? 'Foto personalizada' : 'Retrato neutro' }}</p><button type="button" class="edit-profile-button" (click)="editProfile()">Editar perfil</button><small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small></div>
-          <section class="top-statistics" aria-label="Resumo de atividade"><p class="eyebrow">JORNADA</p><div class="top-statistics-grid"><div><small>Na plataforma</small><strong>{{ formatDuration(usage.stats().platformMs) }}</strong></div><div><small>Em campanhas</small><strong>{{ formatDuration(usage.stats().campaignPlayedMs) }}</strong></div><div><small>Campanhas iniciadas</small><strong>{{ usage.stats().campaignsStarted }}</strong></div><div><small>Concluídas</small><strong>{{ usage.stats().campaignsCompleted }}</strong></div><div><small>Personagens</small><strong>{{ usage.stats().charactersCreated }}</strong></div><div><small>Conquistas</small><strong>{{ usage.stats().achievementsUnlocked }}</strong></div></div></section>
+          <div class="profile-summary"><p class="eyebrow">AVENTUREIRO LOCAL</p><h2>{{ profile.username }} @if (profile.creatorIdentity === 'creator') { <span class="creator-badge" aria-label="Título exclusivo: Criadora">♛ Criadora</span> }</h2><p>Uma jornada de fantasia sombria, guiada pelos pr�prios s�mbolos.</p><button type="button" class="edit-profile-button" (click)="editProfile()">Editar perfil</button><small>Criado em {{ profile.createdAt | date:'dd/MM/yyyy' }}</small></div>
         </section>
+        <section class="top-statistics" aria-label="Resumo de atividade"><p class="eyebrow">JORNADA</p><div class="top-statistics-grid"><div><small>Na plataforma</small><strong>{{ formatDuration(usage.stats().platformMs) }}</strong></div><div><small>Em campanhas</small><strong>{{ formatDuration(usage.stats().campaignPlayedMs) }}</strong></div><div><small>Campanhas iniciadas</small><strong>{{ usage.stats().campaignsStarted }}</strong></div><div><small>Conclu�das</small><strong>{{ usage.stats().campaignsCompleted }}</strong></div><div><small>Personagens</small><strong>{{ usage.stats().charactersCreated }}</strong></div><div><small>Conquistas</small><strong>{{ usage.stats().achievementsUnlocked }}</strong></div></div></section>
         <section class="legacy-panel mystical-profile" aria-labelledby="mystical-profile-title"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h2 id="mystical-profile-title">Símbolos da jornada</h2><p class="subtle">Uma leitura simbólica dos temas e da energia que acompanham este aventureiro.</p>
           @if (!profile.zodiacId) { <p class="error" role="status">Perfil incompleto: escolha um signo do zodíaco para finalizar sua identidade mística.</p> }
           <div class="mystical-grid">
@@ -289,7 +289,7 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   async save(): Promise<void> {
     this.clearErrors();
-    const allowReservedNickname = (this.profile?.creatorIdentity === 'creator' || this.accounts.activeNickname?.trim() === 'Amandoka')
+    const allowReservedNickname = (this.profile?.creatorIdentity === 'creator')
       && this.normalizeName(this.username) === this.normalizeName(this.profile?.username ?? this.username);
     const nickname = validateNickname(this.username, { allowReservedCreator: allowReservedNickname });
     const imageSelection: ProfileImageSelection = this.imageSource === 'custom'
@@ -553,7 +553,7 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   nextStep(): void {
     if (this.creationStep === 1) {
-      const nickname = validateNickname(this.username, { allowReservedCreator: (this.profile?.creatorIdentity === 'creator' || this.accounts.activeNickname?.trim() === 'Amandoka') && this.normalizeName(this.username) === this.normalizeName(this.profile?.username ?? this.username) });
+      const nickname = validateNickname(this.username, { allowReservedCreator: (this.profile?.creatorIdentity === 'creator') && this.normalizeName(this.username) === this.normalizeName(this.profile?.username ?? this.username) });
       if (!nickname.valid) { this.errors = { ...this.errors, username: nickname.error === 'reserved' ? 'Esse nickname é reservado e não pode ser usado.' : 'Use um nome entre 2 e 24 caracteres.' }; return; }
     }
     if (this.creationStep === 2 && this.imageSource === 'custom' && !this.selectedImage && !this.savedImageRef) { this.errors.customImage = 'Envie uma foto ou escolha o retrato neutro para continuar.'; return; }
