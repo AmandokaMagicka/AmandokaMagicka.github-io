@@ -91,13 +91,13 @@ export class ArcaneDiceTableComponent implements OnDestroy {
       themeColor: '#56376e',
       scale: 9,
       enableShadows: window.innerWidth > 700,
-      gravity: 3,
-      friction: 0.95,
-      restitution: 0,
-      linearDamping: 0.85,
-      angularDamping: 0.85,
-      throwForce: 2,
-      spinForce: 2,
+      gravity: 4.5,
+      friction: 0.72,
+      restitution: 0.32,
+      linearDamping: 0.42,
+      angularDamping: 0.48,
+      throwForce: 5,
+      spinForce: 6,
     });
   }
 

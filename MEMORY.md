@@ -233,3 +233,8 @@ CSS da página Seu Legado foi enxugado removendo escopos redundantes dos estilos 
 CSS budget correction: removed caption styling for a caption absent from the template, folded final identity illustration values into shared base rules, and removed tarot sizing declarations overridden later in the cascade. Legacy CSS source is now 8,214 bytes; Angular's production output reports 7.73 kB (below the 8 kB hard cap), with the same rendered composition and all nine image assets loaded in Edge. Validation: `npm.cmd test -- --watch=false --isolate=false` — 365 tests in 33 files passed. `npm.cmd run build` — exit 0; existing initial bundle (578.03 kB / 500 kB) and home-page CSS (7.83 kB / 4 kB) remain warnings. Legacy CSS warning is 7.73 kB / 8 kB. `git diff --check` passed (line-ending notices only). Edge desktop capture: `artifacts/legacy-budget-verified.png`. Profile redesign remains as previously recorded; Creator approval on the live site remains pending.
 
 PublicaÃ§Ã£o Pages confirmada: commit 4e5164b â€” GitHub Actions run 47349587548, conclusÃ£o SUCCESS (2026-12-04). RevisÃ£o visual da Criadora pendente; aguardar aprovaÃ§Ã£o antes de outra funcionalidade.
+
+## Fluxo permanente de alterações visuais (2026-12-04)
+
+Concluir integralmente a implementação autorizada, executar testes e validações, apresentar capturas reais para aprovação visual da Criadora, fazer ajustes solicitados e publicar no GitHub Pages somente após aprovação expressa. Só então iniciar a próxima funcionalidade. A necessidade de aprovação visual não interrompe a implementação em andamento.
+

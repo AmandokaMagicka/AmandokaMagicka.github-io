@@ -5,3 +5,5 @@
 .zodiac-art{display:grid;grid-template-columns:repeat(2,minmax(0,210px));justify-content:center;align-items:center;gap:clamp(1rem,4vw,2.5rem);width:100%}.zodiac-art>img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border:0;box-shadow:none;transform:none}app-tarot-card.legacy-feature-card{display:block;width:100%;aspect-ratio:5/8;flex:none}app-tarot-card.legacy-feature-card .tarot-card{height:100%}
 @media(max-width:760px){app-tarot-card.legacy-feature-card{width:100%}}
 @media(max-width:360px){.zodiac-art{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}}
+
+app-tarot-card.legacy-feature-card{aspect-ratio:7/12!important}.collection-cards app-tarot-card{aspect-ratio:7/12}.collection-cards app-tarot-card .tarot-card{aspect-ratio:7/12}

@@ -36,12 +36,12 @@ import { LocalProfileService } from '../../core/profile/local-profile.service';
       <div class="discovery-grid">
         @if (accounts.signedIn) {
         <a class="discovery-card identity-card" [routerLink]="'/perfil'" [attr.aria-label]="hasCompletedProfile ? 'Sua identidade mística. Explore sua identidade, personalize seu perfil e acompanhe seu legado. Meu perfil' : 'Complete sua identidade. Personalize seu perfil e escolha os símbolos que representam você. Completar perfil'">
-          <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
+          <div class="tarot-fan" aria-label="Leque de arcanos: O Sol, A Estrela, A Sacerdotisa, A Imperatriz e A Lua">@for (card of fanCards; track card.number) { <app-tarot-card class="fan-card" [class.fan-center]="card.number === 'II'" [style.--fan-index]="$index" [art]="card" /> }</div>
           <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>{{ hasCompletedProfile ? 'Sua identidade mística' : 'Complete sua identidade' }}</h3><p>{{ hasCompletedProfile ? 'Explore sua identidade, personalize seu perfil e acompanhe seu legado.' : 'Personalize seu perfil e escolha os símbolos que representam você.' }}</p><span class="card-link">{{ hasCompletedProfile ? 'Meu perfil' : 'Completar perfil' }} <span aria-hidden="true">↗</span></span></div>
         </a>
         } @else {
         <button class="discovery-card identity-card identity-card-action" type="button" (click)="openRegistration()" aria-label="Sua identidade mística. Descubra os símbolos que representam sua identidade e comece a construir seu legado. Criar minha conta">
-          <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
+          <div class="tarot-fan" aria-label="Leque de arcanos: O Sol, A Estrela, A Sacerdotisa, A Imperatriz e A Lua">@for (card of fanCards; track card.number) { <app-tarot-card class="fan-card" [class.fan-center]="card.number === 'II'" [style.--fan-index]="$index" [art]="card" /> }</div>
           <span class="card-copy"><span class="eyebrow">IDENTIDADE MÍSTICA</span><span class="card-title">Sua identidade mística</span><span class="card-description">Descubra os símbolos que representam sua identidade e comece a construir seu legado.</span><span class="card-link">Criar minha conta <span aria-hidden="true">↗</span></span></span>
         </button>
         }
@@ -64,5 +64,11 @@ export class HomePage {
   private readonly profiles = inject(LocalProfileService);
   get hasCompletedProfile(): boolean { this.profiles.revision(); return this.accounts.signedIn && !!this.profiles.profile?.zodiacId; }
   openRegistration(): void { document.dispatchEvent(new CustomEvent('amandoka-register')); }
-  readonly homeArcana = { src: 'assets/mystic/arcana-high-priestess-sample.png', alt: 'Gravura mística da Sacerdotisa entre dois pilares', caption: 'A Sacerdotisa', number: 'II' };
+  readonly fanCards = [
+    { src: 'assets/mystic/arcana-sun-sample.png', alt: 'Gravura mística do Sol radiante sobre um jardim', caption: 'O Sol', number: 'XIX' },
+    { src: 'assets/mystic/arcana-star-sample.png', alt: 'Gravura mística de uma mulher sob a estrela da noite', caption: 'A Estrela', number: 'XVII' },
+    { src: 'assets/mystic/arcana-high-priestess-sample.png', alt: 'Gravura mística da Sacerdotisa entre dois pilares', caption: 'A Sacerdotisa', number: 'II' },
+    { src: 'assets/mystic/arcana-empress-sample.png', alt: 'Gravura mística da Imperatriz em seu jardim', caption: 'A Imperatriz', number: 'III' },
+    { src: 'assets/mystic/arcana-moon-sample.png', alt: 'Gravura mística de uma lua sobre duas torres e um caminho', caption: 'A Lua', number: 'XVIII' },
+  ];
 }

@@ -33,3 +33,5 @@ A exceÃ§Ã£o autorizada para WebGL Ã© `@3d-dice/dice-box`, exclusivamente na mesa
 
 - Node portÃ¡til desta mÃ¡quina: C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64 (Node 26, alinhado ao major do workflow Pages). No PowerShell, configure o PATH do processo: `$env:Path = 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64;' + $env:Path`.
 - No PowerShell, use `npm.cmd` diretamente (por exemplo, `& 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64\npm.cmd' test -- --watch=false`) porque a polÃ­tica pode bloquear o shim `npm.ps1`.
+
+- Fluxo obrigatório para alterações visuais: concluir integralmente a implementação autorizada; executar testes e validações solicitados; apresentar capturas reais; aguardar aprovação visual da Criadora; realizar os ajustes solicitados; publicar no GitHub Pages somente após aprovação expressa; então prosseguir para a próxima funcionalidade. A aprovação não interrompe implementação em andamento.
