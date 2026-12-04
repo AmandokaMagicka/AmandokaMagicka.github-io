@@ -3,7 +3,7 @@ import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfile, ProfileImageSelection, validateProfile } from './local-profile';
 import { PROFILE_AVATAR_CATALOG } from './profile-avatars';
 import { LocalAccountService } from './local-account.service';
-import { isReservedCreatorNickname, normalizeNickname } from './reserved-nickname';
+import { isReservedCreatorNickname, normalizeNickname, validateNickname } from './reserved-nickname';
 
 const PROFILE_STORAGE_KEY = 'amandoka-magicka.local-profile';
 const PROFILE_SESSION_KEY = 'amandoka-magicka.local-profile-session';
@@ -103,13 +103,62 @@ export class LocalProfileService {
     return updated;
   }
 
+  updateAvatarPhoto(imageRef: string | null, position: string, replace = true): LocalProfile | null {
+    const current = this.profile;
+    if (!current || !isPhotoPosition(position)) return null;
+    const updated: LocalProfile = { ...current, avatarPosition: position };
+    if (replace) {
+      updated.avatar = 'neutral';
+      updated.avatarSource = imageRef ? 'custom' : 'preset';
+      if (imageRef) updated.customImageRef = imageRef;
+      else delete updated.customImageRef;
+      if (!imageRef) updated.avatarPosition = '50% 50%';
+    }
+    try { this.storage.set(this.profileStorageKey(), updated); }
+    catch { return null; }
+    this.revision.update((value) => value + 1);
+    return updated;
+  }
+
+  updateCoverPhoto(imageRef: string | null, position: string, replace = true): LocalProfile | null {
+    const current = this.profile;
+    if (!current || !isPhotoPosition(position)) return null;
+    const updated: LocalProfile = {
+      ...current,
+      coverImageRef: replace ? imageRef : current.coverImageRef ?? null,
+      coverPosition: replace && !imageRef ? '50% 50%' : position,
+    };
+    try { this.storage.set(this.profileStorageKey(), updated); }
+    catch { return null; }
+    this.revision.update((value) => value + 1);
+    return updated;
+  }
+
   updatePersonalization(changes: Pick<LocalProfile, 'zodiacId' | 'arcanaId' | 'coverImageRef'>): LocalProfile | null {
     const current = this.profile;
     if (!current) return null;
     if (changes.zodiacId !== undefined && changes.zodiacId !== current.zodiacId
       && !/^zodiac-(aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces)$/.test(changes.zodiacId ?? '')) return null;
     const updated: LocalProfile = { ...current, ...changes, profileVersion: 2 };
-    this.storage.set(this.profileStorageKey(), updated);
+    try { this.storage.set(this.profileStorageKey(), updated); }
+    catch { return null; }
+    this.revision.update((value) => value + 1);
+    return updated;
+  }
+
+  updateDetails(changes: Partial<Pick<LocalProfile, 'username' | 'description'>>): LocalProfile | null {
+    const current = this.profile;
+    if (!this.active || !current || Object.keys(changes).length === 0) return null;
+    if (changes.username !== undefined) {
+      const allowReservedCreator = current.creatorIdentity === 'creator'
+        && normalizeNickname(changes.username) === normalizeNickname(current.username);
+      if (!validateNickname(changes.username, { allowReservedCreator }).valid) return null;
+    }
+    if (changes.description !== undefined
+      && (typeof changes.description !== 'string' || [...changes.description].length > 280)) return null;
+    const updated: LocalProfile = { ...current, ...changes };
+    try { this.storage.set(this.profileStorageKey(), updated); }
+    catch { return null; }
     this.revision.update((value) => value + 1);
     return updated;
   }
@@ -164,4 +213,8 @@ export class LocalProfileService {
     return nickname ? PROFILE_SESSION_KEY + '.' + normalizeNickname(nickname) : PROFILE_SESSION_KEY;
   }
 
+}
+
+function isPhotoPosition(value: string): boolean {
+  return /^(100|[1-9]?\d)%\s+(100|[1-9]?\d)%$/.test(value);
 }

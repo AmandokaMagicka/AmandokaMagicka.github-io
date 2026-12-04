@@ -260,3 +260,36 @@ The requested Home CSS unblock is already present in independent commit `f048af6
 A Criadora aprovou visualmente o cabeçalho da P01. O ajuste final separa a capa da faixa de informações, mantém o retrato com sobreposição aproximada de 20%, posiciona o botão de edição no canto inferior direito, trata nicknames longos em desktop/mobile e corrige o rótulo “Concluídas”. Capturas locais: `artifacts/p01-layout-desktop.png` e `artifacts/p01-layout-mobile.png`. Validação observada: 382 testes em 36 arquivos; build de produção aprovado (bundle inicial 597,46 kB, aviso 650 kB, erro 1 MB); `git diff --check` sem erros. Commit e deploy serão registrados nesta execução.
 
 P02 foi autorizada para iniciar após deploy e verificação de P01. Seguir RF-02/RF-03 com persistência IndexedDB existente, ações proprietárias e preservação de cancelamento/dados; aguardar aprovação das novas capturas antes de P03.
+
+## P02 — fotos e redesign mobile (2026-12-04; aprovada visualmente, não publicada)
+
+Após aprovação e publicação da P01, os controles de foto foram adicionados ao cabeçalho local. Eles reusam `ProfileImageService`/IndexedDB, aceitam PNG/JPEG/WebP até 5 MB e oferecem seleção, substituição, enquadramento ajustável, cancelamento, confirmação, remoção da capa e restauração do avatar neutro. As posições de enquadramento são campos opcionais e independentes; perfil antigo usa centro. A remoção da imagem antiga só ocorre depois de salvar a nova referência. Capturas atuais com perfil fictício criado pelo formulário e imagens estáticas locais: `artifacts/p02-mobile-approved-desktop.png` e `artifacts/p02-mobile-approved-mobile.png`; editores em `artifacts/p02-isolated-cover-editor.png` e `artifacts/p02-isolated-avatar-editor.png`. Mobile: retrato 136 px com sobreposição de 68 px; zero overflow em larguras 390 e 320 px. “Visualizar como” oculta câmeras e ações de edição; menu Mais oferece edição de fotos e configurações. Suíte 385/385 em 36 arquivos; build aprovado, bundle inicial 616,06 kB (limites: aviso 650 kB e erro 1 MB). A Criadora aprovou visualmente P02 e autorizou a P03. P02 não foi publicada.
+
+## Organização do ambiente (2026-12-04)
+
+- Diretório único de desenvolvimento: `D:\Dev\amanda\AmandokaMagicka`.
+- Worktrees e cópias paralelas só podem ser criadas com autorização explícita da Criadora.
+- Dependências e configurações centralizadas; uma funcionalidade por vez; Git para versionamento.
+- Inspecionar alterações, commits e funcionalidades antes de integrar ou remover worktrees; integrar somente trabalho validado, preservar o necessário e nunca excluir à força.
+- Inventário em 2026-12-04 encontrou worktrees adicionais `AmandokaMagicka-f03-h`, `-f04-g`, `-f04a-validation`, `-f04c-validation`, `-f04d`, `-f04d-integration`, `-f04e` e `-f04f`. Não removidas: branches/commits exclusivos não foram validados contra o principal nesta etapa. `f03-h` está adiantada e limpa; demais ainda precisam inspeção individual de status e conteúdo antes de remoção segura.
+
+
+## P03 — modal de edição de perfil (2026-12-04; aprovada visualmente, não publicada)
+RF-04 implementado em modal sobre a página: seis seções independentes; nickname/descrição com salvar e cancelar; fotos e símbolos reaproveitam seus fluxos confirmáveis existentes; arcano opcional removível; signo permanece obrigatório. LocalProfileService.updateDetails persiste campos seletivos, verifica sessão ativa, valida nicknames reservados/descrição e conserva dados em erro de armazenamento. Foco inicial, contenção de Tab, Escape e foco de retorno verificados.
+Capturas Edge: artifacts/p03-edit-modal-desktop.png e artifacts/p03-edit-modal-mobile.png. Validação browser: perfil fictício, seis seções, reservado, salvar/cancelar detalhes, símbolos, fotos, acesso ?mode=edit, sem overflow em 320 px. Testes: 391/391 em 36 arquivos. Build aprovado, bundle inicial 631,92 kB (warning 650 kB; error 1 MB). A Criadora aprovou visualmente; não publicar sem autorização expressa.
+
+## P04 — separação da personalização inicial (2026-12-04; aprovada visualmente, não publicada)
+
+RF-05 usa o `zodiacId` obrigatório existente como marcador de conclusão e deixa o formulário inicial disponível somente quando a conta não tem perfil salvo. O acesso direto a `?mode=create` preserva perfis existentes: perfil ativo volta à visualização; perfil salvo inativo recebe caminho de retomada; perfil legado incompleto permanece intacto e acessível pela edição no perfil. Nenhuma migração, regra de autenticação ou persistência foi modificada. Novos perfis conservam o fluxo de criação existente.
+
+Edge local confirmou conta nova no formulário e perfil legado incompleto em `?mode=create` sem formulário, com dados preservados. Capturas reais desktop/mobile: artifacts/p04-creation-desktop.png, artifacts/p04-creation-mobile.png, artifacts/p04-existing-profile-desktop.png e artifacts/p04-existing-profile-mobile.png. Suíte completa: 395/395 em 36 arquivos; build de produção aprovado, bundle inicial 632,03 kB (limite de aviso 650 kB, erro 1 MB); git diff --check sem erros, apenas avisos de conversão LF/CRLF. Aprovação visual registrada; não publicada.
+
+## P05 — grade e prévias dos arcanos (2026-12-04; aprovada visualmente pela Criadora, não publicada)
+
+Foram criados 22 SVGs próprios e distintos em `public/assets/mystic/arcana-icons`, associados aos IDs dos Arcanos Maiores. A grade usa ícones dourados circulares, com nomes completos e quebra responsiva; somente as miniaturas da grade foram substituídas. Cartas integrais, numeração, descrições e metadados foram preservados no preview e nas demais áreas. A prévia aberta atualiza imediatamente ao mudar de arcano. O hover não altera a escolha persistida e Aplicar mantém o clique explícito.
+
+Capturas reais Edge: artifacts/p05-arcana-grid-desktop.png, artifacts/p05-arcana-grid-mobile.png, artifacts/p05-arcana-grid-mobile-lower.png e artifacts/p05-arcana-preview-desktop.png. Edge confirmou 22/22 assets carregados, sem texto cortado nem overflow em 390 px, preview integral e aplicação da escolha. Suíte completa: 399/399 em 36 arquivos; build aprovado com bundle inicial de 632,55 kB (limites 650 kB/1 MB). P05 aprovada visualmente; sem publicação ou commit nesta etapa.
+
+## P06 — catálogo zodiacal (2026-12-04; implementação validada, aprovação visual pendente)
+
+Criadas as oito ilustrações zodiacais ausentes em PNG quadrado 1024×1024, mantendo as quatro imagens existentes e os 12 ícones SVG. Cada imagem carregou no Edge sob o signo correto; nenhuma falha de rede ou erro de página. Mobile em 390 px sem overflow. Capturas: `artifacts/p06-zodiac-desktop.png`, `artifacts/p06-zodiac-mobile.png`, `artifacts/p06-zodiac-contact-sheet.png`. Suíte completa 403/403 em 37 arquivos; build aprovado com 633,74 kB iniciais e os 12 PNGs no output. `git diff --check` passou, com avisos LF/CRLF. P06 aguarda revisão visual; P07, commit e publicação não realizados.

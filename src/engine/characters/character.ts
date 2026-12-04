@@ -15,6 +15,7 @@ import { CharacterOriginError, getAvailableClassFeatureNames, validateFeatSelect
 import { CharacterAbilityDistributionError, validateCharacterAbilityDistribution } from './ability-distribution';
 import { CharacterProficiencyError, validateCharacterProficiencyChoices } from './proficiencies';
 import { StartingEquipmentError, validateCharacterStartingEquipment } from './starting-equipment';
+import { SpellSelectionError, validateSpellSelectionRules } from './spell-selection';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -54,6 +55,14 @@ export interface ClassProgression {
   classId: string;
   levels: number;
   subclassId?: string;
+}
+
+/** A persisted spell known by a character, with its rules source and casting ability. */
+export interface CharacterSpell {
+  spell: CharacterCatalogReference;
+  kind: 'cantrip' | 'prepared' | 'spellbook' | 'feature';
+  source: { id: string; name: string };
+  ability: AbilityName;
 }
 
 export interface CharacterInventoryItem {
@@ -120,6 +129,8 @@ export interface CharacterRecord {
   startingEquipment?: CharacterStartingEquipment;
   equipment: Partial<Record<'armor' | 'shield' | 'mainHand' | 'offHand', CharacterCatalogReference>>;
   spells: CharacterCatalogReference[];
+  /** Optional for v1 compatibility; legacy spell references remain readable. */
+  spellSelections?: CharacterSpell[];
   resources: RecoverableResource[];
   narrative: CharacterNarrative;
   appearanceRef?: string;
@@ -153,7 +164,7 @@ export function createCharacterDraft(id: string, name: string, now: string, mani
   return {
     id, name: name.trim(), status: 'draft', experience: 0, classProgression: [], selectedSkills: [], proficiencies: [], proficiencyChoices: [],
     feats: [], languages: [], conditions: createConditionState(id), inventory: [], currency: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 },
-    currencyGrants: [], startingEquipment: { awarded: false }, equipment: {}, spells: [], resources: [],
+    currencyGrants: [], startingEquipment: { awarded: false }, equipment: {}, spells: [], spellSelections: [], resources: [],
     narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', notes: '' },
     catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
   };
@@ -167,6 +178,34 @@ export function getCharacterLevel(character: Pick<CharacterRecord, 'classProgres
 export function getCharacterProficiencyBonus(character: Pick<CharacterRecord, 'classProgression'>): number | null {
   const level = getCharacterLevel(character);
   return level > 0 && level <= 20 ? characterProficiencyBonus(level) : null;
+}
+
+export interface CharacterSpellcastingStats {
+  source: { id: string; name: string };
+  ability: AbilityName;
+  abilityModifier: number;
+  saveDC: number;
+  attackBonus: number;
+}
+
+/** Derived per source so racial/feat/class magic may use different casting abilities. */
+export function getCharacterSpellcastingStats(character: Pick<CharacterRecord, 'classProgression' | 'abilities' | 'spellSelections'>): CharacterSpellcastingStats[] {
+  if (!character.abilities) return [];
+  const proficiencyBonus = getCharacterProficiencyBonus(character);
+  if (proficiencyBonus === null) return [];
+  const sources = new Map<string, CharacterSpell>();
+  for (const spell of character.spellSelections ?? []) {
+    const existing = sources.get(spell.source.id);
+    if (existing && existing.ability !== spell.ability) {
+      throw new CharacterValidationError(`A fonte ${spell.source.name} possui atributos de conjuração conflitantes.`, 'invalid-record');
+    }
+    sources.set(spell.source.id, spell);
+  }
+  return [...sources.values()].map(({ source, ability }) => {
+    const abilityModifier = calculateAbilityModifier(effectiveAbilityScore(character.abilities![ability]));
+    return { source: { ...source }, ability, abilityModifier, saveDC: 8 + proficiencyBonus + abilityModifier,
+      attackBonus: proficiencyBonus + abilityModifier };
+  });
 }
 
 export function getCharacterHitDice(character: Pick<CharacterRecord, 'hitPoints'>) {
@@ -211,6 +250,14 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
     || character.species !== undefined && (!validCatalogRef(character.species) || character.species.category !== 'species')
     || character.background !== undefined && (!validCatalogRef(character.background) || character.background.category !== 'backgrounds')
     || new Set(character.selectedSkills).size !== character.selectedSkills.length) throw invalid('Escolhas de catálogo inválidas.');
+  if (character.spellSelections !== undefined && (!Array.isArray(character.spellSelections)
+    || character.spellSelections.some((selection) => !isRecord(selection) || !validCatalogRef(selection['spell'])
+      || selection['spell']['category'] !== 'spells' || !['cantrip', 'prepared', 'spellbook', 'feature'].includes(selection['kind'] as string)
+      || !isRecord(selection['source']) || !validText(selection['source']['id']) || !validText(selection['source']['name'])
+      || !(ABILITY_NAMES as readonly unknown[]).includes(selection['ability']))
+    || new Set(character.spellSelections.map((selection) => `${selection.spell.id}|${selection.source.id}`)).size !== character.spellSelections.length)) {
+    throw invalid('Seleções de magia inválidas.');
+  }
   for (const reference of [...character.feats, ...character.languages]) {
     if (reference.sources !== undefined && (!Array.isArray(reference.sources) || reference.sources.some((source) =>
       !isRecord(source) || !validText(source['id']) || !validText(source['name']))
@@ -231,6 +278,14 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
   if (character.status === 'in-adventure' && !validId(character.campaignId)) throw invalid('Personagem em aventura exige uma campanha vinculada.');
   if (character.status !== 'in-adventure' && character.campaignId !== undefined) throw invalid('Campanha só pode ser vinculada ao estado em aventura.');
   validateReferences(character, index);
+  if (character.spellSelections?.length) {
+    try { validateSpellSelectionRules(character.spellSelections, character.classProgression,
+      index.catalogs.get('spells')?.records ?? [], requireComplete || character.status !== 'draft'); }
+    catch (error) {
+      if (error instanceof SpellSelectionError) throw new CharacterValidationError(error.message, error.code === 'incomplete' ? 'incomplete' : 'invalid-record');
+      throw error;
+    }
+  }
   validateCharacterState(character);
   try {
     validateCharacterAbilityDistribution(character, index, requireComplete || character.status !== 'draft');

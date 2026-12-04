@@ -5,8 +5,9 @@ import { LocalStorageService } from '../../core/storage/local-storage.service';
 import { PROFILE_IMAGE_REPOSITORY, ProfileImageRepository } from '../../core/profile/profile-image.service';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { of } from 'rxjs';
-import { MAJOR_ARCANA_AVATARS } from '../../core/profile/profile-avatars';
+import { MAJOR_ARCANA_AVATARS, ZODIAC_AVATARS } from '../../core/profile/profile-avatars';
+import { LocalAccountService } from '../../core/profile/local-account.service';
+import { BehaviorSubject } from 'rxjs';
 
 class TestImageRepository implements ProfileImageRepository {
   readonly values = new Map<string, Blob>();
@@ -17,13 +18,15 @@ class TestImageRepository implements ProfileImageRepository {
 
 describe('ProfilePage', () => {
   let imageRepository: TestImageRepository;
+  let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   beforeEach(async () => {
     localStorage.clear();
     imageRepository = new TestImageRepository();
+    queryParams = new BehaviorSubject(convertToParamMap({}));
     await TestBed.configureTestingModule({
       imports: [ProfilePage],
       providers: [
-        { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({})) } },
+        { provide: ActivatedRoute, useValue: { queryParamMap: queryParams.asObservable() } },
         { provide: Router, useValue: { navigate: vi.fn() } },
         { provide: Location, useValue: { back: vi.fn() } },
         { provide: PROFILE_IMAGE_REPOSITORY, useValue: imageRepository },
@@ -37,6 +40,60 @@ describe('ProfilePage', () => {
     expect(illustrations).toHaveLength(22);
     expect(illustrations.every((art) => art !== null && art.src.endsWith('.png') && art.number)).toBe(true);
     expect(illustrations.map((art) => art?.number)).toEqual(['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']);
+  });
+
+  it('provides a mapped medallion illustration for every zodiac sign', () => {
+    const page = TestBed.createComponent(ProfilePage).componentInstance;
+    const illustrations = ZODIAC_AVATARS.map(({ id }) => page.sampleArt(id));
+
+    expect(illustrations).toHaveLength(12);
+    expect(illustrations.every((art) => art !== null)).toBe(true);
+    expect(illustrations.map((art) => art?.src.split('/').pop())).toEqual([
+      'zodiac-aries-sample.png', 'zodiac-taurus-sample.png', 'zodiac-gemini-sample.png', 'zodiac-cancer-sample.png',
+      'zodiac-leo-sample.png', 'zodiac-virgo-sample.png', 'zodiac-libra-sample.png', 'zodiac-scorpio-sample.png',
+      'zodiac-sagittarius-sample.png', 'zodiac-capricorn-sample.png', 'zodiac-aquarius-sample.png', 'zodiac-pisces-sample.png',
+    ]);
+    expect(illustrations.every((art) => art?.alt.includes('gravura astral') && art.caption.startsWith('Amostra artística'))).toBe(true);
+  });
+
+  it('maps all 22 Major Arcana selections to their own SVG icons', () => {
+    const page = TestBed.createComponent(ProfilePage).componentInstance;
+    const icons = MAJOR_ARCANA_AVATARS.map(({ id }) => page.arcanaIcon(id));
+
+    expect(icons).toHaveLength(22);
+    expect(new Set(icons).size).toBe(22);
+    expect(icons.every((src) => src.startsWith('assets/mystic/arcana-icons/') && src.endsWith('.svg'))).toBe(true);
+    expect(page.arcanaIcon('zodiac-leo')).toBe('');
+  });
+
+  it('uses the dedicated SVG icons only in the arcana grid and keeps the full card preview', () => {
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.componentInstance.pendingSymbols.arcanaId = 'arcana-fool';
+    fixture.componentInstance.openSymbol('arcana');
+    fixture.detectChanges();
+
+    const grid = fixture.nativeElement.querySelector('.symbol-grid') as HTMLElement;
+    const icons = [...grid.querySelectorAll<HTMLImageElement>('.arcana-symbol-icon')];
+    expect(icons).toHaveLength(22);
+    expect(new Set(icons.map(({ src }) => src)).size).toBe(22);
+    expect(grid.querySelector('app-tarot-card')).toBeNull();
+    expect(grid.textContent).toContain('A Sacerdotisa');
+    expect(grid.textContent).toContain('A Roda da Fortuna');
+
+    expect(fixture.nativeElement.querySelector('app-tarot-card.sample-art')).not.toBeNull();
+  });
+
+  it('updates an already open arcana preview immediately without selecting the hovered card', () => {
+    const page = TestBed.createComponent(ProfilePage).componentInstance;
+    const [first, second] = page.symbolOptions('arcana');
+    page.symbolModal = { kind: 'arcana', item: first };
+    page.previewItem = first;
+
+    page.schedulePreview(second);
+
+    expect(page.previewItem?.id).toBe(second.id);
+    expect(page.symbolModal.item?.id).toBe(first.id);
+    page.hidePreview();
   });
 
   it('validates the username and creates a profile through the form', async () => {
@@ -69,6 +126,75 @@ describe('ProfilePage', () => {
     expect(TestBed.inject(LocalProfileService).profile?.zodiacId).toBe('zodiac-leo');
   });
 
+  it('keeps direct creation access on the profile when a saved profile is active', () => {
+    TestBed.inject(LocalStorageService).set('amandoka-magicka.local-profile', {
+      username: 'Morgana', avatar: 'neutral', createdAt: '2025-04-03T12:00:00.000Z',
+    });
+    const profiles = TestBed.inject(LocalProfileService);
+    profiles.activate();
+    vi.spyOn(TestBed.inject(LocalAccountService), 'signedIn', 'get').mockReturnValue(true);
+
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.detectChanges();
+    queryParams.next(convertToParamMap({ mode: 'create' }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.mode).toBe('view');
+    expect(fixture.componentInstance.profile?.username).toBe('Morgana');
+    expect(fixture.nativeElement.textContent).toContain('Perfil incompleto');
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('Personalização do perfil');
+  });
+
+  it('does not reopen initial personalization for a completed profile', () => {
+    TestBed.inject(LocalStorageService).set('amandoka-magicka.local-profile', {
+      username: 'Morgana', avatar: 'neutral', createdAt: '2025-04-03T12:00:00.000Z',
+      profileVersion: 2, avatarSource: 'preset', creatorIdentity: null, zodiacId: 'zodiac-leo',
+    });
+    const profiles = TestBed.inject(LocalProfileService);
+    profiles.activate();
+    vi.spyOn(TestBed.inject(LocalAccountService), 'signedIn', 'get').mockReturnValue(true);
+    queryParams.next(convertToParamMap({ mode: 'create' }));
+
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.mode).toBe('view');
+    expect(fixture.nativeElement.querySelector('.profile-card')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.creation-progress')).toBeNull();
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+  });
+
+  it('offers profile resumption instead of the initial form for a saved inactive profile', async () => {
+    TestBed.inject(LocalStorageService).set('amandoka-magicka.local-profile', {
+      username: 'Morgana', avatar: 'neutral', createdAt: '2025-04-03T12:00:00.000Z',
+    });
+    vi.spyOn(TestBed.inject(LocalAccountService), 'signedIn', 'get').mockReturnValue(true);
+    queryParams.next(convertToParamMap({ mode: 'create' }));
+
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.mode).toBe('login');
+    expect(fixture.nativeElement.textContent).toContain('Retome o perfil salvo neste navegador');
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+  });
+
+  it('keeps the four-step initial flow for a signed-in account with no saved profile', () => {
+    vi.spyOn(TestBed.inject(LocalAccountService), 'signedIn', 'get').mockReturnValue(true);
+
+    const fixture = TestBed.createComponent(ProfilePage);
+    fixture.detectChanges();
+    queryParams.next(convertToParamMap({ mode: 'create' }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.mode).toBe('create');
+    expect(fixture.componentInstance.creationSteps).toHaveLength(4);
+    expect(fixture.nativeElement.querySelector('.creation-progress')).not.toBeNull();
+    expect(TestBed.inject(LocalProfileService).profile).toBeNull();
+  });
+
   it('deactivates without deleting the saved local profile', () => {
     const service = TestBed.inject(LocalProfileService);
     const saved = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
@@ -77,6 +203,42 @@ describe('ProfilePage', () => {
     expect(service.profile).toEqual(saved);
     expect(localStorage.getItem('amandoka-magicka.local-profile')).toContain('Morgana');
     expect(service.activate()).toEqual(saved);
+  });
+
+  it('opens the six-section editor over the current profile without navigating', () => {
+    const fixture = TestBed.createComponent(ProfilePage);
+    const service = TestBed.inject(LocalProfileService);
+    service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    fixture.componentInstance.profile = service.profile;
+    fixture.detectChanges();
+
+    const trigger = fixture.nativeElement.querySelector('.edit-profile-button') as HTMLButtonElement;
+    expect(trigger).not.toBeNull();
+    trigger.click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.canEditProfile).toBe(true);
+    expect(fixture.componentInstance.profileEditOpen).toBe(true);
+    expect(fixture.componentInstance.mode).toBe('view');
+    expect(fixture.componentInstance.profile).not.toBeNull();
+    expect(fixture.componentInstance.activeTab).toBe('overview');
+    expect(fixture.nativeElement.querySelector('[role="dialog"][aria-labelledby="profile-edit-title"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelectorAll('.profile-edit-section')).toHaveLength(6);
+    expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
+  });
+
+  it('does not open profile editing without an active owner session', () => {
+    const fixture = TestBed.createComponent(ProfilePage);
+    const service = TestBed.inject(LocalProfileService);
+    service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    fixture.componentInstance.profile = service.profile;
+    service.deactivate();
+    fixture.detectChanges();
+
+    fixture.componentInstance.editProfile();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="dialog"][aria-labelledby="profile-edit-title"]')).toBeNull();
   });
 
   it('requires confirmation before deleting the profile', () => {

@@ -1,37 +1,143 @@
-# Instruções para agentes
+# AGENTS.md — Amandoka Magicka
 
-- Leia `MEMORY.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` e `docs/DESIGN.md` antes de alterar a aplicação.
-- Trabalhe somente na funcionalidade autorizada pelo usuário. Ao concluir uma funcionalidade, pare e aguarde aprovação antes de iniciar a seguinte.
-- Mantenha Angular standalone, TypeScript estrito e serviços de regras independentes da apresentação.
-- Não invente URLs de dados públicos. `PUBLIC_DATA_BASE_URL` permanece sem configuração até existir uma origem aprovada.
-- Preserve conteúdo existente e evite dependências e abstrações sem necessidade demonstrada.
-- Execute testes e build apenas quando solicitados para a tarefa atual e registre resultados observáveis na documentação.
-- Não marque critérios como concluídos sem evidências de validação.
-- Amandoka é a Criadora e autoridade final do projeto. A identidade dela e a identidade oficial do Amandoka Magicka são permanentemente reservadas; preserve a política de proteção em todas as funcionalidades futuras. Nenhuma alteração nessa política pode ocorrer sem autorização explícita da Criadora.
-- Diretriz permanente de UX: a criação, edição, personalização e visualização de perfis devem usar padrões familiares de redes sociais e plataformas de jogos, com identidade medieval sombria original; referências de UX não autorizam funcionalidades sociais.
+## 1. Diretrizes gerais
 
-- Permanent F01-R4 rule: keep implementation grounded in the existing stack (Angular, TypeScript, HTML, CSS, SVG, and static image assets). Do not introduce WebGL, engines, unjustified UI/animation libraries, runtime AI, or hundreds of nodes to imitate complex art.
+Amandoka Magicka é um projeto de RPG digital. Amandoka é a Criadora e autoridade final do projeto.
 
-- Visual redesign work must preserve all existing profile, creator identity, privacy, rules, dice, and persistence behavior. Generated imagery is static project art only; do not add runtime image generation.
-- Do not represent missing zodiac or tarot illustrations with Unicode glyphs or generic geometric artwork. Keep selections available and document missing deliverables with target dimensions and use.
-- Do not claim visual comparison with an approved reference unless the actual reference asset is available. Keep visual redesign pending until the Creator approves real browser captures.
+- Respeite os requisitos e as decisões aprovadas pela Criadora.
+- Priorize simplicidade, funcionalidade, consistência e facilidade de manutenção.
+- Preserve funcionalidades existentes, dados e decisões consolidadas.
+- Trabalhe exclusivamente no escopo autorizado.
+- Não invente requisitos, informações ou resultados.
 
-- F01-R5 MesaQuest-inspired visual pass: use the publicly visible MesaQuest layout only as a usability reference; do not copy its brand, writing, code, or art. The target site was visually inspected in Edge at desktop width on 2026-12-02. Keep the actual approved Amandoka mockups available before claiming comparison with them, and wait for the Creator's review of new application captures before starting another feature.
-- The home must present only implemented destinations and must not imply campaigns are playable. Keep profile, creator protection, privacy, persistence, rules, dice, and account settings behavior intact during visual work.
+## 2. Ambiente de desenvolvimento
 
-- Nenhum sistema de progressão individual, conquista, recompensa ou contabilização de tempo poderá funcionar sem uma sessão ativa vinculada a uma conta.
+Diretório único do projeto:
 
-## F02-R4 — dados físicos 3D
-A exceção autorizada para WebGL é `@3d-dice/dice-box`, exclusivamente na mesa de `/dados`. Carregue a biblioteca sob demanda, use somente faces retornadas pelos dados físicos como entrada da resolução pura e mantenha o motor sem dependência de apresentação. Os arquivos de tema são estáticos e locais; derive o caminho de assets da URL base do documento para suportar GitHub Pages. Preserve resultados/histórico e espere a revisão da Criadora das capturas antes de iniciar outra funcionalidade.
+`D:\Dev\amanda\AmandokaMagicka`
 
-- Diretriz permanente de continuidade: altera��es preexistentes no workspace n�o impedem a execu��o de uma tarefa autorizada. Inspecione o diff, preserve o trabalho existente e integre mudan�as sem sobrescrever conte�do alheio ao escopo.
+- Utilize exclusivamente o diretório principal.
+- Não crie worktrees, clones ou cópias paralelas sem autorização explícita.
+- Centralize código, dependências, configurações e documentação.
+- Preserve alterações locais preexistentes.
+- Não utilize operações destrutivas sem autorização.
+- Utilize Git para versionamento.
 
-- Investigue falhas recuper�veis do ambiente e tente recuperar ferramentas j� instaladas.
-- Execute verifica��es independentes separadamente, para que uma falha n�o impe�a as demais.
-- N�o declare uma tarefa conclu�da sem valida��o observ�vel dos crit�rios solicitados.
-- Documente impedimentos t�cnicos com precis�o, incluindo o comando, o resultado e o que n�o p�de ser validado.
+O Node.js portátil está disponível em:
 
-- Node portátil desta máquina: C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64 (Node 26, alinhado ao major do workflow Pages). No PowerShell, configure o PATH do processo: `$env:Path = 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64;' + $env:Path`.
-- No PowerShell, use `npm.cmd` diretamente (por exemplo, `& 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64\npm.cmd' test -- --watch=false`) porque a política pode bloquear o shim `npm.ps1`.
+`%LOCALAPPDATA%\AmandokaMagicka\node-v26.14.0-win-x64`
 
-- Fluxo obrigat�rio para altera��es visuais: concluir integralmente a implementa��o autorizada; executar testes e valida��es solicitados; apresentar capturas reais; aguardar aprova��o visual da Criadora; realizar os ajustes solicitados; publicar no GitHub Pages somente ap�s aprova��o expressa; ent�o prosseguir para a pr�xima funcionalidade. A aprova��o n�o interrompe implementa��o em andamento.
+Quando necessário, configure o PATH da sessão PowerShell:
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\AmandokaMagicka\node-v26.14.0-win-x64;$env:Path"
+```
+
+Utilize `npm.cmd` no PowerShell e consulte os scripts definidos no `package.json`.
+
+## 3. Autonomia de execução
+
+- Execute integralmente a tarefa autorizada, sem solicitar confirmações intermediárias.
+- Inspecione o código existente antes de modificá-lo.
+- Investigue e resolva problemas técnicos recuperáveis.
+- Quando uma abordagem falhar, identifique a causa e tente uma alternativa adequada.
+- Não encerre tarefas após etapas de planejamento, preparação ou diagnóstico quando ainda houver trabalho executável.
+- Não transforme dificuldades operacionais em bloqueios artificiais.
+- Não realize refatorações, auditorias ou correções não relacionadas à tarefa.
+- Prossiga com as etapas independentes quando uma operação estiver bloqueada.
+
+Solicite intervenção somente quando faltar uma decisão essencial, autorização ou recurso indispensável, ou quando prosseguir representar risco relevante à integridade do projeto.
+
+A autonomia não autoriza ampliar o escopo nem ignorar restrições de segurança.
+
+### Continuidade obrigatória da execução
+
+- A existência de alterações locais preexistentes, a quantidade de arquivos envolvidos, a complexidade da implementação e a necessidade de inspeções adicionais não constituem, por si só, impedimentos para a execução.
+- Não encerre uma tarefa enquanto existirem ações executáveis dentro do escopo autorizado.
+- Falhas recuperáveis de ferramentas ou comandos devem ser investigadas e contornadas por alternativas disponíveis.
+- Não solicite novamente autorização para executar uma tarefa já autorizada.
+- Não substitua a execução por diagnósticos, pedidos de desculpas, justificativas ou promessas de continuidade.
+- O encerramento da tarefa somente é permitido após sua conclusão ou diante de um impedimento técnico real, devidamente demonstrado, que impossibilite qualquer progresso adicional.
+
+## 4. Padrões técnicos
+
+- Respeite a arquitetura, as tecnologias e os padrões estabelecidos no projeto.
+- Reutilize componentes, serviços e módulos existentes.
+- Mantenha as regras de negócio independentes da apresentação.
+- Evite duplicação de código, abstrações prematuras e dependências desnecessárias.
+- Não introduza tecnologias ou alterações arquiteturais relevantes sem autorização.
+- Preserve a compatibilidade com o ambiente de publicação.
+- Utilize fontes confiáveis para requisitos técnicos e regras externas.
+- Não invente dados, referências, URLs ou comportamentos.
+
+Consulte a documentação técnica pertinente à tarefa.
+
+## 5. Identidade, segurança e experiência do usuário
+
+- Preserve a identidade reservada da Criadora e a identidade oficial do Amandoka Magicka.
+- Respeite as políticas estabelecidas de segurança, privacidade, autenticação, autorização e persistência.
+- Não exponha informações privadas, credenciais ou dados sensíveis.
+- Preserve o isolamento de dados entre contas.
+- Respeite os requisitos de sessão para funcionalidades individuais.
+- Mantenha a identidade visual e os padrões de experiência do usuário aprovados.
+- Utilize referências externas sem copiar marcas, código, textos ou artes.
+- Não apresente funcionalidades indisponíveis como implementadas.
+- Alterações visuais devem preservar o comportamento funcional existente.
+
+Mudanças nas políticas de identidade, segurança ou privacidade exigem autorização explícita da Criadora.
+
+## 6. Validação e qualidade
+
+Execute as verificações pertinentes à tarefa, respeitando as restrições expressas pela Criadora.
+
+Comandos usuais:
+
+```powershell
+npm.cmd test -- --watch=false
+npm.cmd run build:pages
+git diff --check
+```
+
+- Priorize testes relacionados à implementação.
+- Corrija regressões introduzidas pela tarefa.
+- Diferencie problemas preexistentes de novos problemas.
+- Não amplie o escopo para corrigir falhas não relacionadas.
+- Não publique alterações com erros de compilação ou regressões que comprometam a entrega.
+- Utilize capturas reais do navegador para validar alterações visuais.
+- Não declare resultados ou verificações que não foram efetivamente obtidos.
+
+## 7. Documentação
+
+Consulte os documentos conforme a necessidade da tarefa:
+
+- `MEMORY.md` — contexto, decisões e estado atual.
+- `docs/ROADMAP.md` — planejamento e progresso.
+- `docs/ARCHITECTURE.md` — arquitetura e especificações técnicas.
+- `docs/DESIGN.md` — identidade visual e padrões de interface.
+
+Consulte documentos especializados quando necessário.
+
+Todos os documentos devem utilizar UTF-8.
+
+Mantenha a documentação pertinente atualizada, sem duplicar informações desnecessariamente.
+
+O AGENTS.md contém exclusivamente instruções permanentes para agentes. Especificações de funcionalidades, histórico, decisões técnicas detalhadas e resultados de validação pertencem aos documentos correspondentes.
+
+## 8. Aprovação e publicação
+
+- Conclua integralmente a implementação e suas validações antes de solicitar aprovação.
+- Alterações visuais exigem aprovação expressa antes da publicação.
+- Execute commits, integrações, pushes e publicações conforme a autorização recebida.
+- Não inclua alterações alheias ao escopo autorizado.
+- Não publique trabalho pendente de aprovação.
+- Considere que pushes na branch main acionam a publicação no GitHub Pages.
+
+Ao concluir uma tarefa, informe objetivamente as alterações realizadas, os resultados das validações e eventuais pendências.
+
+Caso exista um impedimento real, informe sua causa, as alternativas tentadas e a intervenção necessária.
+
+Não inicie outra funcionalidade sem autorização.
+
+## Princípio fundamental
+
+Um projeto. Um diretório. Uma funcionalidade por vez. Autonomia dentro do escopo autorizado.

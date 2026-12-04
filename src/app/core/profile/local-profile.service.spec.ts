@@ -22,6 +22,62 @@ describe('LocalProfileService', () => {
     expect(service.save('Morgana Vale', 'neutral', undefined, { zodiacId: 'zodiac-leo' }).createdAt).toBe(created.createdAt);
   });
 
+  it('updates, repositions, and removes only the avatar photo while preserving profile identity', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo', arcanaId: 'arcana-sun' });
+    const withPhoto = service.updateAvatarPhoto('image-avatar-1', '82% 24%');
+    expect(withPhoto).toMatchObject({ username: original.username, zodiacId: original.zodiacId, arcanaId: original.arcanaId, avatarSource: 'custom', customImageRef: 'image-avatar-1', avatarPosition: '82% 24%' });
+    expect(service.updateAvatarPhoto('image-avatar-1', '30% 70%', false)?.avatarPosition).toBe('30% 70%');
+    expect(service.updateAvatarPhoto(null, '50% 50%')).toMatchObject({ avatar: 'neutral', avatarSource: 'preset', avatarPosition: '50% 50%' });
+    expect(service.profile?.customImageRef).toBeUndefined();
+    expect(service.profile?.coverImageRef).toBe(original.coverImageRef);
+  });
+
+  it('updates nickname or description independently and preserves unrelated profile data', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo', arcanaId: 'arcana-sun' });
+    const renamed = service.updateDetails({ username: 'Morgana Vale' });
+    expect(renamed).toMatchObject({ username: 'Morgana Vale', zodiacId: original.zodiacId, arcanaId: original.arcanaId, createdAt: original.createdAt });
+    expect(service.updateDetails({ description: 'Uma nova jornada.' })).toMatchObject({ username: 'Morgana Vale', description: 'Uma nova jornada.', zodiacId: original.zodiacId, arcanaId: original.arcanaId });
+  });
+
+  it('rejects reserved nicknames and oversized descriptions without changing stored details', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    expect(service.updateDetails({ username: 'Amandoka' })).toBeNull();
+    expect(service.updateDetails({ description: 'x'.repeat(281) })).toBeNull();
+    expect(service.profile).toEqual(original);
+  });
+
+  it('requires an active profile session before updating profile details', () => {
+    service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    service.deactivate();
+    expect(service.updateDetails({ description: 'Unauthorized edit' })).toBeNull();
+    expect(service.profile?.description).toBeUndefined();
+  });
+
+  it('keeps existing details when profile storage fails', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    const originalSet = storage.set.bind(storage);
+    vi.spyOn(storage, 'set').mockImplementation((key, payload) => {
+      if (key === 'amandoka-magicka.local-profile') throw new Error('storage unavailable');
+      originalSet(key, payload);
+    });
+    expect(service.updateDetails({ description: 'Não deve persistir.' })).toBeNull();
+    expect(service.profile).toEqual(original);
+  });
+
+  it('updates, repositions, and removes the cover without changing the avatar or symbols', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo', arcanaId: 'arcana-sun' });
+    expect(service.updateCoverPhoto('image-cover-1', '15% 60%')).toMatchObject({ coverImageRef: 'image-cover-1', coverPosition: '15% 60%', zodiacId: original.zodiacId, arcanaId: original.arcanaId });
+    expect(service.updateCoverPhoto('image-cover-1', '65% 10%', false)?.coverPosition).toBe('65% 10%');
+    expect(service.updateCoverPhoto(null, '50% 50%')).toMatchObject({ coverImageRef: null, coverPosition: '50% 50%', avatar: original.avatar });
+  });
+
+  it('rejects out-of-range photo positions without changing persisted data', () => {
+    const original = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
+    expect(service.updateAvatarPhoto('image-avatar-1', '101% 50%')).toBeNull();
+    expect(service.updateCoverPhoto('image-cover-1', '-1% 50%')).toBeNull();
+    expect(service.profile).toEqual(original);
+  });
+
   it('restores an active local session across reloads and keeps a saved profile inactive after logout', () => {
     const saved = service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-leo' });
     expect(new LocalProfileService(storage).activeProfile).toEqual(saved);

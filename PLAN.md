@@ -6,7 +6,7 @@
 |---|---|
 | Projeto | Amandoka Magicka |
 | Documento de origem | SPEC — Redesign de Perfil e Seletores Místicos, v1.0 |
-| Status | Planejado — execução não iniciada |
+| Status | P04 visually approved; P05 implemented and validated, awaiting visual approval; P00/P01 complete |
 | Tipo | UI/UX, perfil e personalização |
 | Feature / branch | Definir conforme o Roadmap e o estado real do repositório |
 
@@ -50,6 +50,8 @@ A SPEC é a fonte de requisitos; este plano define a sequência de execução. E
 
 ### P01 — Redesign do cabeçalho
 
+**Status:** visually approved and deployed on 2026-12-04; commit `45e0a96`; Pages workflow `47380192673` succeeded.
+
 **Requisito:** RF-01. **Dependência:** P00.
 
 - [ ] Reduzir a altura da capa e aplicar degradê inferior escuro, sem alterar a arte original.
@@ -65,58 +67,66 @@ A SPEC é a fonte de requisitos; este plano define a sequência de execução. E
 
 ### P02 — Edição de foto de perfil e capa
 
+**Status:** desktop header preserved; mobile redesign and photo management implemented; visually approved by the Creator; not published.
+
 **Requisitos:** RF-02, RF-03, RN-01, RN-05, RN-06, RN-08. **Dependência:** P01.
 
-- [ ] Adicionar controles SVG de câmera nos locais definidos pela SPEC; ocultá-los para visitantes.
-- [ ] Implementar menus de adicionar, substituir, reposicionar/enquadrar e remover, conforme o tipo de foto.
-- [ ] Substituir a exposição do input nativo de arquivo por controles personalizados, mantendo a seleção de arquivos funcional e acessível.
-- [ ] Implementar prévia temporária: retangular no caso da capa, circular no caso do retrato.
-- [ ] Permitir ajuste antes da confirmação e preservar a opção de retrato neutro.
-- [ ] Reutilizar a persistência existente; atualizar somente o campo alterado e os metadados necessários.
-- [ ] Em cancelamento ou falha de gravação, manter os dados anteriores; não apresentar sucesso falso.
-- [ ] Liberar recursos temporários de imagem quando não forem mais usados, caso sejam criados.
+- [x] Adicionar controles SVG de câmera nos locais definidos pela SPEC; ocultá-los para visitantes.
+- [x] Implementar menus de adicionar, substituir, reposicionar/enquadrar e remover, conforme o tipo de foto.
+- [x] Substituir a exposição do input nativo de arquivo por controles personalizados, mantendo a seleção de arquivos funcional e acessível.
+- [x] Implementar prévia temporária: retangular no caso da capa, circular no caso do retrato.
+- [x] Permitir ajuste antes da confirmação e preservar a opção de retrato neutro.
+- [x] Reutilizar a persistência existente; atualizar somente o campo alterado e os metadados necessários.
+- [x] Em cancelamento ou falha de gravação, manter os dados anteriores; não apresentar sucesso falso.
+- [x] Liberar recursos temporários de imagem quando não forem mais usados, caso sejam criados.
 
 **Validação:** adicionar, substituir, reposicionar, remover, restaurar retrato neutro, cancelar, recarregar a página, falha de persistência e tentativa de edição como visitante. Confirmar que outras informações permanecem intactas.
 
 ### P03 — Modal de edição independente
 
+**Status:** aprovada visualmente; não publicada.
+
 **Requisitos:** RF-04, RN-01 a RN-06, RN-08. **Dependências:** P01, P02.
 
-- [ ] Abrir o modal sobre o perfil ao clicar em Editar perfil, sem redirecionar para a personalização inicial.
-- [ ] Apresentar seis seções com valores atuais: foto de perfil, foto de capa, nickname, descrição, signo e arcano.
-- [ ] Reutilizar os editores de imagem da P02 e os seletores existentes; integrar as melhorias das etapas seguintes.
-- [ ] Adicionar ações de edição discretas, com lápis ou câmera SVG conforme a função.
-- [ ] Implementar estado temporário por edição, confirmação e cancelamento independentes.
-- [ ] Preservar as validações de nickname, incluindo os reservados, signo obrigatório e arcano opcional.
-- [ ] Permitir limpar o arcano sem apagar o signo nem outros campos.
-- [ ] Atualizar o conteúdo exibido após gravação bem-sucedida, sem exigir passagem pelas demais seções.
-- [ ] Garantir foco, navegação por teclado, fechamento e retorno ao perfil sem gravar alterações canceladas.
+- [x] Abrir o modal sobre o perfil ao clicar em Editar perfil, sem redirecionar para a personalização inicial.
+- [x] Apresentar seis seções com valores atuais: foto de perfil, foto de capa, nickname, descrição, signo e arcano.
+- [x] Reutilizar os editores de imagem da P02 e os seletores existentes; integrar as melhorias das etapas seguintes.
+- [x] Adicionar ações de edição discretas, com lápis ou câmera SVG conforme a função.
+- [x] Implementar estado temporário por edição, confirmação e cancelamento independentes.
+- [x] Preservar as validações de nickname, incluindo os reservados, signo obrigatório e arcano opcional.
+- [x] Permitir limpar o arcano sem apagar o signo nem outros campos.
+- [x] Atualizar o conteúdo exibido após gravação bem-sucedida, sem exigir passagem pelas demais seções.
+- [x] Garantir foco, navegação por teclado, fechamento e retorno ao perfil sem gravar alterações canceladas.
 
-**Validação:** editar cada uma das seis seções isoladamente; testar nickname inválido/reservado, signo ausente, remoção do arcano, cancelamento, falha de persistência e tentativa de edição como visitante.
+**Validação observada:** Edge local com perfil fictício: seis seções, nickname reservado rejeitado e nickname válido salvo, descrição cancelada/salva, signo com Voltar/Aplicar, remoção isolada do arcano, edição de avatar com cancelar/salvar, foco circular por Tab/Shift+Tab, Escape, retorno do foco e acesso direto a `?mode=edit` abrindo o modal sem formulário. A largura 320 px não tem overflow. Suíte: 391/391 em 36 arquivos; build de produção aprovado (631,92 kB; aviso 650 kB; erro 1 MB); `git diff --check` sem erros além dos avisos LF/CRLF. Capturas Edge: `artifacts/p03-edit-modal-desktop.png` e `artifacts/p03-edit-modal-mobile.png`. A Criadora aprovou visualmente a P03. Não publicada.
 
 ### P04 — Separação da personalização inicial
 
+**Status:** aprovada visualmente; não publicada.
+
 **Requisito:** RF-05. **Dependência:** P03.
 
-- [ ] Manter o formulário existente de quatro etapas para novos perfis ainda não concluídos.
-- [ ] Reutilizar o mecanismo atual de identificação da conclusão da personalização.
-- [ ] Garantir que perfis já concluídos usem a edição direta ou o modal.
-- [ ] Ajustar os pontos de entrada necessários, incluindo acesso direto ao formulário, sem bloquear usuários legítimos ainda em personalização.
-- [ ] Evitar reinicialização de perfis existentes ou migrações desnecessárias.
+- [x] Manter o formulário existente de quatro etapas para novos perfis ainda não concluídos.
+- [x] Reutilizar o mecanismo atual de identificação da conclusão da personalização (`zodiacId`).
+- [x] Garantir que perfis já concluídos usem a edição direta ou o modal.
+- [x] Ajustar os pontos de entrada, inclusive `?mode=create`: perfil existente ativo volta à visualização; perfil salvo inativo oferece retomada; conta sem perfil continua no fluxo inicial.
+- [x] Evitar reinicialização de perfis existentes ou migrações desnecessárias.
 
-**Validação:** perfil novo, perfil incompleto, perfil concluído, perfil legado, recarga da página e acesso direto aos fluxos. Confirmar preservação dos dados e das quatro etapas iniciais.
+**Validação observada:** acesso direto com perfil novo, perfil legado incompleto ativo e inativo e perfil concluído; dados legados preservados, sem formulário inicial para perfil existente; Edge local sem erros de página. Capturas reais: `artifacts/p04-creation-desktop.png`, `artifacts/p04-creation-mobile.png`, `artifacts/p04-existing-profile-desktop.png` e `artifacts/p04-existing-profile-mobile.png`. Suíte: 395 testes em 36 arquivos; build de produção aprovado (632,03 kB inicial; aviso 650 kB; erro 1 MB); `git diff --check` sem erros, apenas avisos LF/CRLF. A Criadora aprovou visualmente P04; P04 não publicada.
 
 ### P05 — Grade dos arcanos maiores
 
+**Status:** implementação e validação concluídas; aprovação visual pendente.
+
 **Requisitos:** RF-06, RF-07, RN-03, RN-07. **Dependências:** P00; integrar com P03/P04.
 
-- [ ] Criar ou reutilizar os 22 SVGs conforme o catálogo simbólico abaixo, associando-os aos IDs existentes.
-- [ ] Padronizar dimensões, espessura, moldura circular, cor dourada e espaçamento pelo seletor zodiacal aprovado.
-- [ ] Exibir nomes completos, com quebra de linha quando necessária, sem truncamento.
-- [ ] Substituir as miniaturas exclusivamente na grade de seleção.
-- [ ] Preservar o formato físico, artes originais, numeração, arquétipo, palavras-chave e significado das cartas completas.
-- [ ] Preservar a apresentação das cartas completas no perfil, Home, Seu Legado e prévias.
-- [ ] Preservar a seleção opcional e os valores persistidos; hover não altera seleção.
+- [x] Criar 22 SVGs próprios, associados aos IDs existentes.
+- [x] Padronizar dimensões, espessura, moldura circular, cor dourada e espaçamento com o seletor zodiacal.
+- [x] Exibir nomes completos com quebra de linha, sem truncamento.
+- [x] Substituir as miniaturas exclusivamente na grade de seleção.
+- [x] Preservar formato físico, artes originais, numeração, arquétipo, palavras-chave e significado das cartas completas.
+- [x] Preservar a apresentação das cartas completas nas demais áreas e prévias.
+- [x] Preservar seleção opcional e valores persistidos; hover não altera seleção e prévia aberta muda imediatamente.
 
 | Arcano | SVG representativo |
 |---|---|
@@ -143,25 +153,20 @@ A SPEC é a fonte de requisitos; este plano define a sequência de execução. E
 | O Julgamento | Trombeta |
 | O Mundo | Coroa de louros |
 
-**Validação:** 22 arcanos distintos, correspondência correta entre ícone e carta, nenhum emoji, nenhum nome cortado, seleção e remoção funcionais, cartas completas inalteradas nas demais áreas. Não alterar a numeração já adotada pelo projeto.
+**Validação observada:** Edge carregou 22/22 SVGs; seleção explícita e Aplicar mantiveram o valor escolhido; hover não selecionou; prévia aberta mudou de O Mago para O Louco imediatamente e preservou ilustração, numeração, arquétipo, significado e palavras-chave. Sem rótulos cortados ou overflow a 390 px. Capturas reais: `artifacts/p05-arcana-grid-desktop.png`, `artifacts/p05-arcana-grid-mobile.png`, `artifacts/p05-arcana-grid-mobile-lower.png`, `artifacts/p05-arcana-preview-desktop.png`. Suíte completa: 399 testes em 36 arquivos; build aprovado com bundle inicial de 632,55 kB (aviso 650 kB; erro 1 MB). Aprovação visual da P05 registrada; não publicada.
 
 ### P06 — Completar o catálogo zodiacal
 
-**Requisito:** RF-08. **Dependência:** P00; pode avançar em paralelo com P05.
+**Requisito:** RF-08. **Status:** implementada e validada; aprovação visual pendente.
 
-- [ ] Listar Áries, Touro, Gêmeos, Câncer, Leão, Virgem, Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes com seus respectivos assets.
-- [ ] Completar somente as ilustrações ausentes, tomando o medalhão de Escorpião como referência artística.
-- [ ] Preservar ilustrações e ícones já aprovados; não substituir arquivos aprovados para uniformização arbitrária.
-- [ ] Manter acabamento dourado, ametista e estética mística, medieval e ocultista.
-- [ ] Submeter as novas ilustrações à aprovação visual da Criadora.
-- [ ] Corrigir caminhos e capitalização dos nomes dos arquivos para compatibilidade com GitHub Pages e seu base path.
-- [ ] Remover avisos de ilustração pendente somente após a efetiva disponibilização dos assets correspondentes; não declarar aprovação inexistente.
-- [ ] Preservar elemento, período, palavras-chave, significado e botões Aplicar/Voltar.
+- [x] 12 signos associados individualmente aos assets do catálogo.
+- [x] Criadas as oito ilustrações ausentes (1024×1024); as quatro existentes e os 12 SVGs foram preservados.
+- [x] Arte original em acabamento dourado, ametista e medieval/ocultista, baseada no medalhão de Escorpião.
+- [x] Removidos avisos obsoletos de ilustração pendente para os signos com arte; períodos e metadados existentes preservados.
+- [x] Verificados URLs estáticos e cópia dos 12 assets no build de produção para a raiz do Pages.
+- [ ] Revisão e aprovação visual da Criadora.
 
-**Validação:** 12 medalhões carregados, associação correta signo–imagem, ausência de arquivos quebrados e avisos obsoletos; verificação dos assets no build e no ambiente Pages autorizado.
-
-**Gate artístico:** a ausência de uma referência ou de uma arte necessária deve ser registrada. Não substituir a arte aprovada por placeholders definitivos.
-
+**Validação observada:** Edge carregou 12/12 imagens (cada uma associada ao signo correto), 12/12 emblemas SVG, sem falhas de rede, erros de página ou overflow em viewport móvel de 390 px. As oito novas imagens têm 1024×1024; as quatro artes anteriores permaneceram com dimensões e conteúdo originais. Capturas reais: `artifacts/p06-zodiac-desktop.png`, `artifacts/p06-zodiac-mobile.png`, `artifacts/p06-zodiac-contact-sheet.png`. Suíte focal 19/19; suíte completa 403/403 em 37 arquivos. Build de produção aprovado (bundle inicial 633,74 kB, chunks estáticos presentes); `git diff --check` sem erros, apenas avisos LF/CRLF. A aprovação visual permanece pendente; não iniciar P07 nem publicar.
 ### P07 — Correção das prévias flutuantes
 
 **Requisitos:** RF-07, RF-09, RN-07, RNF-02. **Dependências:** P05, P06.
@@ -263,13 +268,13 @@ Usar o framework de testes já presente. Priorizar testes unitários e de compon
 
 | Etapa | Status | Commit / evidência |
 |---|---|---|
-| P00 | Pendente | — |
-| P01 | Pendente | — |
-| P02 | Pendente | — |
-| P03 | Pendente | — |
-| P04 | Pendente | — |
-| P05 | Pendente | — |
-| P06 | Pendente | — |
+| P00 | Complete | diagnosis and baseline in `docs/PROFILE.md` |
+| P01 | Visually approved / published | commit `45e0a96`; Pages workflow `47380192673` |
+| P02 | Visually approved; not published | desktop/mobile captures recorded in `docs/PROFILE.md` |
+| P03 | Aprovada visualmente; não publicada | `artifacts/p03-edit-modal-desktop.png`, `artifacts/p03-edit-modal-mobile.png`; 391 testes e build aprovados |
+| P04 | Aprovada visualmente; não publicada | Capturas de criação/perfil existente em desktop/mobile; 395 testes e build aprovados |
+| P05 | Visualmente aprovada pela Criadora; não publicada | Capturas reais do seletor/preview, 399 testes e build aprovados |
+| P06 | Implementada e validada; aprovação visual pendente | Capturas zodiacais desktop/mobile e catálogo completo; 403 testes e build aprovados |
 | P07 | Pendente | — |
 | P08 | Pendente | — |
 

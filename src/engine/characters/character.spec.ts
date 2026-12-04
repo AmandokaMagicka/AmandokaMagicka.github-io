@@ -2,7 +2,7 @@ import { createAbilityScoreSet } from '../rules/abilities';
 import { createConditionState } from '../rules/conditions';
 import { createHitPointTrack } from '../rules/hit-points-armor';
 import { CharacterCatalogIndex, CharacterRecord, createCharacterDraft, getCharacterArmorClass, getCharacterHitDice,
-  getCharacterLevel, getCharacterSpecializations, isCatalogSnapshotCompatible, isCharacterPlayable, validateCharacter } from './character';
+  getCharacterLevel, getCharacterSpecializations, getCharacterSpellcastingStats, isCatalogSnapshotCompatible, isCharacterPlayable, validateCharacter } from './character';
 import { migrateCharacterStore, CharacterStoreError } from './character-store';
 
 const manifest = { formatVersion: 1, sourceVersion: 'SRD 5.2.1', catalogs: {} };
@@ -12,6 +12,7 @@ const index: CharacterCatalogIndex = {
     ['species', file('species', ['species.human'])], ['classes', file('classes', ['classes.fighter'])],
     ['backgrounds', file('backgrounds', ['backgrounds.acolyte'])], ['feats', file('feats', ['feats.alert'])],
     ['equipment', file('equipment', ['equipment.adventurers-pack'])],
+    ['spells', file('spells', ['spells.light', 'spells.cure-wounds', 'spells.detect-magic', 'spells.dancing-lights'])],
     ['languages', file('languages', ['languages.common', 'languages.elvish', 'languages.dwarvish'])],
   ]),
 };
@@ -21,6 +22,7 @@ function file(category: string, ids: string[]) {
   return { formatVersion: 1, category: category as never,
     records: ids.map((id) => ({ id, name: id, category: category as never,
       mechanics: category === 'classes' ? { saving_throws: [{ name: 'Strength' }, { name: 'Dexterity' }] }
+        : category === 'spells' ? { level: id === 'spells.light' || id === 'spells.dancing-lights' ? 0 : 1 }
         : category === 'feats' ? { type: 'Origin' } : {},
       source: { documentId: 'srd-2024', reference: 'official' }, relationships: [], execution: 'pending' as const })) };
 }
@@ -82,6 +84,33 @@ describe('F04-A character domain model', () => {
     expect(getCharacterSpecializations(draft)).toEqual(['arcana']);
     expect(isCatalogSnapshotCompatible(draft, manifest)).toBe(true);
     expect(isCatalogSnapshotCompatible(draft, { ...manifest, sourceVersion: 'SRD future' })).toBe(false);
+  });
+
+  it('persists distinct spell kinds with source and casting ability, while accepting legacy records', () => {
+    const draft = playableDraft();
+    const spells = [
+      { id: 'spells.light', category: 'spells' as const },
+      { id: 'spells.cure-wounds', category: 'spells' as const },
+      { id: 'spells.detect-magic', category: 'spells' as const },
+      { id: 'spells.dancing-lights', category: 'spells' as const },
+    ];
+    const selections = [
+      { spell: spells[0], kind: 'cantrip' as const, source: { id: 'feature:cleric', name: 'Clérigo' }, ability: 'wisdom' as const },
+      { spell: spells[1], kind: 'prepared' as const, source: { id: 'feature:cleric', name: 'Clérigo' }, ability: 'wisdom' as const },
+      { spell: spells[2], kind: 'feature' as const, source: { id: 'feat:magic-initiate', name: 'Iniciado em Magia' }, ability: 'intelligence' as const },
+      { spell: spells[3], kind: 'feature' as const, source: { id: 'species:elf', name: 'Linhagem élfica' }, ability: 'charisma' as const },
+    ];
+    expect(validateCharacter({ ...draft, spells, spellSelections: selections }, index).spellSelections).toEqual(selections);
+    expect(getCharacterSpellcastingStats({ ...draft, spellSelections: selections })).toEqual([
+      { source: { id: 'feature:cleric', name: 'Clérigo' }, ability: 'wisdom', abilityModifier: 0, saveDC: 10, attackBonus: 2 },
+      { source: { id: 'feat:magic-initiate', name: 'Iniciado em Magia' }, ability: 'intelligence', abilityModifier: 1, saveDC: 11, attackBonus: 3 },
+      { source: { id: 'species:elf', name: 'Linhagem élfica' }, ability: 'charisma', abilityModifier: -1, saveDC: 9, attackBonus: 1 },
+    ]);
+    const improved = { ...draft, abilities: createAbilityScoreSet({ strength: 15, dexterity: 14, constitution: 13, intelligence: 16, wisdom: 10, charisma: 8 }), spellSelections: selections };
+    expect(getCharacterSpellcastingStats(improved)[1].attackBonus).toBe(5);
+    expect(validateCharacter({ ...draft, spells }, index).spellSelections).toEqual([]);
+    expect(() => validateCharacter({ ...draft, spells, spellSelections: [{ ...selections[0], ability: 'luck' }] }, index)).toThrow('Seleções de magia inválidas');
+    expect(() => validateCharacter({ ...draft, spells, spellSelections: [selections[0], selections[0]] }, index)).toThrow('Seleções de magia inválidas');
   });
 
   it('migrates legacy records without discarding unknown narrative fields and rejects unknown formats', () => {

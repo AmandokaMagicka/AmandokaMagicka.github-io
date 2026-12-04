@@ -90,3 +90,32 @@ Implementado componente standalone compartilhado para a consulta informativa de 
 ## Perfil — P01 aprovada (2026-12-04)
 
 O cabeçalho RF-01 foi aprovado visualmente pela Criadora. A implementação separa a capa da área informativa, usa retrato parcialmente sobreposto (aprox. 20%), mantém título, nickname, descrição e data alinhados à esquerda e ação “Editar perfil” no canto inferior direito. O layout suporta nickname longo em desktop e mobile. Capturas: `artifacts/p01-layout-desktop.png`, `artifacts/p01-layout-mobile.png`. Testes: 382/382; build aprovado; revisão de diff sem erros. P02 — fotos de perfil e capa — autorizada após publicação e verificação da P01.
+
+### P02 — Gerenciamento das fotos (aprovada visualmente; não publicada)
+
+Implementados controles de câmera para capa e retrato no cabeçalho; upload e substituição por arquivo validado; enquadramento temporário em prévia retangular/circular com eixos ajustáveis; confirmação/cancelamento; remoção da capa e retorno ao retrato neutro. Persistência é seletiva: salvar a nova imagem no IndexedDB, confirmar referência/enquadramento no perfil e descartar a anterior após sucesso. Falha de gravação conserva o dado antigo. Perfis sem os metadados opcionais preservam enquadramento central. Capturas da composição atual: `artifacts/p02-mobile-approved-desktop.png` e `artifacts/p02-mobile-approved-mobile.png`; editores: `artifacts/p02-isolated-cover-editor.png` e `artifacts/p02-isolated-avatar-editor.png`. O redesign mobile centraliza o retrato com sobreposição de 50%, dados do jogador e ações; o layout desktop P01 foi mantido. Em 390 px, 364 px de área de capa no contêiner, avatar de 136 px com 68 px de sobreposição e sem overflow; em 320 px também não há overflow. Menu de ações e modo de visualização testados no Edge. Suíte: 385/385 em 36 arquivos; build de produção aprovado (bundle inicial 616,06 kB, aviso 650 kB, erro 1 MB). A Criadora aprovou visualmente a composição mobile e autorizou o início da P03. P02 ainda não foi publicada.
+
+
+### P03 — Modal de edição independente (aprovada visualmente; não publicada)
+
+Modal na página atual com seis seções: perfil/capa, nickname, descrição, signo e arcano. Rascunhos independentes para nickname e descrição, validação de nickname reservado, limite de descrição, reutilização dos editores de fotos e seletores místicos, cancelamento por Voltar e remoção opcional do arcano. Persistência seletiva e bloqueio quando não há sessão ativa; armazenamento com falha mantém dados anteriores. Navegação por teclado e foco de retorno conferidos.
+
+Capturas: artifacts/p03-edit-modal-desktop.png e artifacts/p03-edit-modal-mobile.png. Validação Edge inclui fluxo de edição, cancelamentos, imagens, seletor e rota de edição sem formulário; overflow mobile ausente a 320 px. 391/391 testes; build aprovado com 631,92 kB inicial. A Criadora aprovou visualmente a P03. Não publicada.
+
+### P04 — Separação da personalização inicial (aprovada visualmente; não publicada)
+
+RF-05 mantém o formulário atual para novas contas sem perfil salvo. O acesso direto a `?mode=create` agora verifica o perfil persistido antes de mostrar o formulário: um perfil existente e ativo permanece na página de perfil; um perfil existente e inativo recebe a opção de retomada; apenas uma conta sem perfil segue para a personalização inicial. A detecção usa o `zodiacId` obrigatório como marcador já existente, sem migração e sem alteração de autenticação ou persistência. Perfis legados incompletos preservam dados e usam o caminho de edição do perfil.
+
+Capturas Edge reais com estados isolados: `artifacts/p04-creation-desktop.png`, `artifacts/p04-creation-mobile.png`, `artifacts/p04-existing-profile-desktop.png` e `artifacts/p04-existing-profile-mobile.png`. O navegador confirmou ausência de formulário inicial para um perfil legado incompleto em `?mode=create`, presença do formulário para conta nova e ausência de erros de página. Suíte completa: 395/395 em 36 arquivos; build de produção aprovado (632,03 kB inicial, aviso 650 kB, erro 1 MB); `git diff --check` sem erros, apenas avisos LF/CRLF. P04 aprovada visualmente pela Criadora; não publicada.
+
+### P05 — Grade dos arcanos maiores (visualmente aprovada pela Criadora; não publicada)
+
+A grade de seleção usa 22 SVGs próprios, associados individualmente aos IDs existentes. Os ícones dourados têm dimensões e molduras circulares uniformes; os nomes permanecem completos e quebram linha. A mudança se limita à grade: cartas ilustradas completas, numeração e metadados permanecem no perfil e no preview. Com um preview de arcano aberto, a troca do cursor atualiza o conteúdo sem atraso e não modifica a seleção; Aplicar e Voltar mantêm seus comportamentos.
+
+Capturas reais Edge com perfil de teste: `artifacts/p05-arcana-grid-desktop.png` (grade completa, 22 itens), `artifacts/p05-arcana-grid-mobile.png`, `artifacts/p05-arcana-grid-mobile-lower.png` e `artifacts/p05-arcana-preview-desktop.png`. Edge confirmou 22/22 SVGs carregados, zero nomes cortados, scrollWidth de 390 px e aplicação explícita sem seleção por hover. A prévia preservou a carta completa, número, arquétipo, significado e palavras-chave; ao alternar O Mago → O Louco, atualizou imediatamente. Suíte: 399/399 em 36 arquivos; build de produção aprovado (bundle inicial 632,55 kB; aviso 650 kB; erro 1 MB). Aprovação visual da P05 registrada; não publicada.
+
+### P06 — Catálogo zodiacal (implementada e validada; aguardando aprovação visual)
+
+Foram produzidas as oito ilustrações ausentes de signos (Touro, Gêmeos, Câncer, Leão, Virgem, Sagitário, Capricórnio e Aquário), cada uma em PNG 1024×1024, mantendo a moldura de medalhão astral em ouro, ametista e obsidiana. Os quatro PNGs zodiacais existentes e os 12 emblemas SVG foram preservados. O seletor associa cada arte ao ID correspondente e não exibe mais a mensagem obsoleta de ilustração pendente para esses signos. Períodos, elemento, palavras-chave, significados e botões existentes foram mantidos.
+
+Capturas reais Edge: `artifacts/p06-zodiac-desktop.png` e `artifacts/p06-zodiac-mobile.png`; catálogo completo em `artifacts/p06-zodiac-contact-sheet.png`. O navegador carregou os 12 PNGs e os 12 SVGs sem falhas, e a viewport mobile de 390 px não apresenta overflow. Testes: 403/403 em 37 arquivos; build de produção aprovado com bundle inicial de 633,74 kB e os 12 PNGs copiados ao output para Pages na raiz. `git diff --check` aprovado, com avisos apenas de normalização LF/CRLF. Aprovação visual pendente; P07 e publicação aguardam aprovação.

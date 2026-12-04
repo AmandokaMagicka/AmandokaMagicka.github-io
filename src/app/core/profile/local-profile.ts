@@ -3,6 +3,7 @@ import { validateNickname } from './reserved-nickname';
 
 export interface LocalProfile {
   username: string;
+  description?: string;
   avatar: string;
   createdAt: string;
   profileVersion?: 2;
@@ -12,6 +13,8 @@ export interface LocalProfile {
   zodiacId?: string | null;
   arcanaId?: string | null;
   coverImageRef?: string | null;
+  avatarPosition?: string;
+  coverPosition?: string;
 }
 
 export type ProfileImageSelection =
