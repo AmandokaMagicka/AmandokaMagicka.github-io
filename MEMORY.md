@@ -273,6 +273,14 @@ Após aprovação e publicação da P01, os controles de foto foram adicionados 
 - Inspecionar alterações, commits e funcionalidades antes de integrar ou remover worktrees; integrar somente trabalho validado, preservar o necessário e nunca excluir à força.
 - Inventário em 2026-12-04 encontrou worktrees adicionais `AmandokaMagicka-f03-h`, `-f04-g`, `-f04a-validation`, `-f04c-validation`, `-f04d`, `-f04d-integration`, `-f04e` e `-f04f`. Não removidas: branches/commits exclusivos não foram validados contra o principal nesta etapa. `f03-h` está adiantada e limpa; demais ainda precisam inspeção individual de status e conteúdo antes de remoção segura.
 
+## F04-G — magias iniciais (2026-12-04)
+
+Implementação em `src/engine/characters`: `spell-selection.ts` valida catálogo, listas/círculos por classe, preparação/grimório e escolhas especiais; `spell-slots.ts` calcula espaços convencionais e Magia de Pacto separados, inclusive multiclasse; `special-spells.ts` deriva concessões, usos gratuitos e características SRD; `spell-reconciliation.ts` integra concessões/espaços/recursos ao `CharacterService`. `CharacterRecord.spellSelections` preserva origem, atributo de conjuração e compatibilidade com registros antigos. Recursos mágicos usam F03-F; Wild Companion referencia o recurso compartilhado de Wild Shape e a reconciliação conserva usos gastos ao ampliar limites.
+
+Características de classe auditadas contra o SRD 5.2.1: Wizard Spell Mastery/Signature Spells; Warlock Mystic Arcanum/Contact Patron; Bard Magical Secrets/Words of Creation; College of Lore Magical Discoveries; Druid Druidic/Wild Companion/Primal Order; Cleric Divine Order; Paladin’s Smite/Faithful Steed/Blessed Warrior; Ranger Favored Enemy/Druidic Warrior. Também são compostas as concessões existentes de subclasses, espécies e talentos. Referências e responsabilidades em `docs/SPELLCASTING.md`; arquitetura em `docs/ARCHITECTURE.md`; agregado em `docs/CHARACTERS.md`.
+
+Escopo exclui interface de seleção, execução de magias em campanhas, combate/efeitos mágicos, concentração e animações. Validação da entrega: 432 testes em 40 arquivos, TypeScript app/spec, build Pages e `git diff --check` aprovados. F04-H não iniciada.
+
 
 ## P03 — modal de edição de perfil (2026-12-04; aprovada visualmente, não publicada)
 RF-04 implementado em modal sobre a página: seis seções independentes; nickname/descrição com salvar e cancelar; fotos e símbolos reaproveitam seus fluxos confirmáveis existentes; arcano opcional removível; signo permanece obrigatório. LocalProfileService.updateDetails persiste campos seletivos, verifica sessão ativa, valida nicknames reservados/descrição e conserva dados em erro de armazenamento. Foco inicial, contenção de Tab, Escape e foco de retorno verificados.

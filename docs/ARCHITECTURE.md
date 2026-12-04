@@ -123,3 +123,9 @@ O motor de personagem mantém escolhas de proficiência separadas das concessõe
 ## F04-F — equipamento inicial
 
 `src/engine/characters/starting-equipment.ts` modela os pacotes de classe inicial e antecedente sobre os catálogos existentes. A seleção grava itens, quantidades, moedas e proveniência; reconciliar uma mudança de origem em um rascunho remove apenas concessões iniciais obsoletas. Classes adicionadas por multiclasse não dão pacote, e personagens concluídos não recebem outro pacote por alterações posteriores. Inventário inicial, espaços equipados, carga, armadura/escudo, treinamento, impedimentos, propriedades de armas e proficiência de ferramenta são projeções puras. Regras, catálogos e limites estão em [EQUIPMENT.md](EQUIPMENT.md).
+
+## F04-G — conjuração
+
+`src/engine/characters/spell-selection.ts`, `spell-slots.ts`, `special-spells.ts` e `spell-reconciliation.ts` mantêm regras em TypeScript puro, reutilizam os catálogos de magias e `RecoverableResource` de F03-F, e não importam Angular. `CharacterService` compõe a reconciliação antes de validar e persistir; referências de escolha guardam fonte e atributo, e recursos preservam gastos entre atualizações. Espaços convencionais e Pact Magic têm identidades distintas, e a progressão multiclasse não altera os círculos que cada classe aprende.
+
+A descrição dos contratos, características cobertas, regras SRD e limites de execução está em [SPELLCASTING.md](SPELLCASTING.md). Esta etapa não inclui telas de seleção ou conjuração durante campanhas.

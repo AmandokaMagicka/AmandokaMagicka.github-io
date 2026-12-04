@@ -4,6 +4,7 @@ import { CharacterCatalogIndex, CharacterRecord, CharacterStoreV1, CHARACTER_STO
 import { migrateCharacterStore } from '../../../engine/characters/character-store';
 import { reconcileCharacterProficiencies } from '../../../engine/characters/proficiencies';
 import { reconcileCharacterStartingEquipment } from '../../../engine/characters/starting-equipment';
+import { reconcileCharacterSpellState } from '../../../engine/characters/spell-reconciliation';
 import { CatalogDataService } from '../services/catalog-data.service';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalAccountService } from '../profile/local-account.service';
@@ -61,8 +62,8 @@ export class CharacterService {
       && JSON.stringify(character.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
       throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterStartingEquipment(
-      reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index), index, previous.status !== 'draft');
+    const updated = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
+      reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index), index), index, previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
     return clone(updated);
@@ -96,7 +97,7 @@ export class CharacterService {
       && JSON.stringify(changes.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
       throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterStartingEquipment(reconcileCharacterProficiencies({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index), index,
+    const updated = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(reconcileCharacterProficiencies({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index), index), index,
       previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
@@ -109,8 +110,8 @@ export class CharacterService {
     const position = store.records.findIndex((record) => record.id === id);
     if (position < 0) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
     if (store.records[position].status !== 'draft') throw new CharacterServiceError('Somente rascunhos podem ser concluídos.', 'invalid-transition');
-    const completed = validateCharacter(reconcileCharacterStartingEquipment(
-      reconcileCharacterProficiencies({ ...clone(store.records[position]), status: 'complete', updatedAt: this.now() }, index), index), index, true);
+    const completed = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
+      reconcileCharacterProficiencies({ ...clone(store.records[position]), status: 'complete', updatedAt: this.now() }, index), index), index), index, true);
     store.records[position] = completed;
     this.writeStore(store);
     return clone(completed);

@@ -10,16 +10,30 @@ import { rollCharacterAbilityScores, selectCharacterAbilityDistributionMethod } 
 
 const manifest = { formatVersion: 1, sourceVersion: 'SRD 5.2.1', catalogs: {} };
 const catalog = (category: string, ids: string[]) => ({ formatVersion: 1, category: category as never,
-  records: ids.map((id) => ({ id, name: id, category: category as never,
+  records: ids.map((id) => ({ id, name: ({'classes.wizard':'Wizard','classes.warlock':'Warlock','classes.druid':'Druid','classes.bard':'Bard','classes.ranger':'Ranger'} as Record<string,string>)[id] ?? id, category: category as never,
     mechanics: category === 'classes' ? { saving_throws: [{ name: 'Strength' }, { name: 'Dexterity' }] }
       : category === 'feats' ? { type: 'Origin' }
         : category === 'languages' ? { languageCategory: 'standard' } : {},
     source: { documentId: 'srd-2024', reference: 'official' }, relationships: [], execution: 'pending' as const })) });
 const catalogIndex: CharacterCatalogIndex = { manifest, catalogs: new Map([
-  ['species', catalog('species', ['species.human'])], ['classes', catalog('classes', ['classes.fighter'])],
-  ['backgrounds', catalog('backgrounds', ['backgrounds.acolyte'])], ['feats', catalog('feats', ['feats.alert'])],
+  ['species', catalog('species', ['species.human'])], ['classes', catalog('classes', ['classes.fighter','classes.wizard','classes.warlock','classes.druid','classes.bard','classes.ranger'])],
+  ['backgrounds', catalog('backgrounds', ['backgrounds.acolyte'])], ['feats', catalog('feats', ['feats.alert','feats.magic-initiate'])],
   ['equipment', catalog('equipment', ['equipment.adventurers-pack'])],
   ['languages', catalog('languages', ['languages.common', 'languages.elvish', 'languages.dwarvish'])],
+  ['spells', { ...catalog('spells', ['spells.light', 'spells.mage-hand', 'spells.shield','spells.mastery-low','spells.mastery-high','spells.circle-of-death','spells.contact-other-plane','spells.speak-with-animals','spells.find-familiar','spells.hunters-mark','spells.power-word-heal','spells.power-word-kill']), records: [
+    { id:'spells.light', name:'Light', category:'spells', mechanics:{ level:0, classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.mage-hand', name:'Mage Hand', category:'spells', mechanics:{ level:0, classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.shield', name:'Shield', category:'spells', mechanics:{ level:1, classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.mastery-low', name:'Shield', category:'spells', mechanics:{ level:1, casting_time:'action', classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.mastery-high', name:'Invisibility', category:'spells', mechanics:{ level:2, casting_time:'action', classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.circle-of-death', name:'Circle of Death', category:'spells', mechanics:{ level:6, classes:[{name:'Warlock'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.contact-other-plane', name:'Contact Other Plane', category:'spells', mechanics:{ level:5, classes:[{name:'Warlock'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.speak-with-animals', name:'Speak with Animals', category:'spells', mechanics:{ level:1, classes:[{name:'Druid'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.find-familiar', name:'Find Familiar', category:'spells', mechanics:{ level:1, classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.hunters-mark', name:'Hunter’s Mark', category:'spells', mechanics:{ level:1, classes:[{name:'Ranger'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.power-word-heal', name:'Power Word Heal', category:'spells', mechanics:{ level:9, classes:[{name:'Bard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+    { id:'spells.power-word-kill', name:'Power Word Kill', category:'spells', mechanics:{ level:9, classes:[{name:'Bard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
+  ] } as unknown as ReturnType<typeof catalog>],
 ]) };
 
 describe('CharacterService (F04-A)', () => {
@@ -134,6 +148,86 @@ describe('CharacterService (F04-A)', () => {
     });
     expect((await service.getById(draft.id))?.feats).toEqual(saved.feats);
     expect((await service.getById(draft.id))?.languages).toEqual(saved.languages);
+  });
+
+  it('persists spell grants and slot resources, preserves spent counts, and removes grants when their feat is removed', async () => {
+    const draft = await service.createDraft('Mira');
+    const saved = await service.update(draft.id, {
+      classProgression: [{ classId:'classes.wizard', levels:1 }],
+      feats: [{ id:'feats.magic-initiate', category:'feats', choices:{ spellList:'Wizard' } }],
+      spellSelections: [
+        { spell:{id:'spells.light',category:'spells'}, kind:'feature', source:{id:'grant:feat:magic-initiate',name:'Magic Initiate'}, ability:'intelligence', spellList:'Wizard' },
+        { spell:{id:'spells.mage-hand',category:'spells'}, kind:'feature', source:{id:'grant:feat:magic-initiate',name:'Magic Initiate'}, ability:'intelligence', spellList:'Wizard' },
+        { spell:{id:'spells.shield',category:'spells'}, kind:'feature', source:{id:'grant:feat:magic-initiate',name:'Magic Initiate'}, ability:'intelligence', spellList:'Wizard', alwaysPrepared:true,
+          freeCasting:{maximum:1,current:1,recovery:'longRest',canUseSpellSlots:true} },
+      ],
+    });
+    expect(saved.resources.find(resource=>resource.id==='spell-slot:standard:1')).toMatchObject({ maximum:2,current:2 });
+    const free = saved.resources.find(resource=>resource.id.startsWith('spell-free:'))!;
+    const spent = await service.update(draft.id, { resources:saved.resources.map(resource=>resource.id===free.id ? {...resource,current:0}:resource) });
+    expect((await service.getById(draft.id))?.spellSelections?.find(item=>item.spell.id==='spells.shield')?.freeCasting?.current).toBe(0);
+    expect(spent.resources.find(resource=>resource.id===free.id)?.current).toBe(0);
+    const changed = await service.update(draft.id, { feats:[] });
+    expect(changed.spellSelections).toEqual([]);
+    expect(changed.resources.some(resource=>resource.id.startsWith('spell-free:'))).toBe(false);
+    expect(changed.resources.find(resource=>resource.id==='spell-slot:standard:1')?.current).toBe(2);
+  });
+
+  it('integrates Wizard Spell Mastery choices and removes the grant when the Wizard level drops below 18', async () => {
+    const draft = await service.createDraft('Mira');
+    const updated = await service.update(draft.id, { classProgression:[{classId:'classes.wizard',levels:18}], spellSelections:[
+      {spell:{id:'spells.mastery-low',category:'spells'},kind:'spellbook',source:{id:'class:classes.wizard',name:'Wizard'},ability:'intelligence',classFeatureChoice:'spell-mastery'},
+      {spell:{id:'spells.mastery-high',category:'spells'},kind:'spellbook',source:{id:'class:classes.wizard',name:'Wizard'},ability:'intelligence',classFeatureChoice:'spell-mastery'},
+    ] });
+    expect(updated.spellSelections?.filter(item=>item.source.id==='grant:class:classes.wizard:spell-mastery')).toHaveLength(2);
+    expect(updated.resources.some(resource=>resource.id.startsWith('spell-free:grant:class:classes.wizard:spell-mastery'))).toBe(false);
+    const lowered=await service.update(draft.id,{classProgression:[{classId:'classes.wizard',levels:17}]});
+    expect(lowered.spellSelections?.some(item=>item.source.id==='grant:class:classes.wizard:spell-mastery')).toBe(false);
+    expect(lowered.spellSelections?.some(item=>item.classFeatureChoice==='spell-mastery')).toBe(false);
+  });
+
+  it('integrates Mystic Arcanum grants and free-use resources, then reconciles them when Warlock levels drop', async () => {
+    const draft=await service.createDraft('Mira');
+    const updated=await service.update(draft.id,{classProgression:[{classId:'classes.warlock',levels:11}],spellSelections:[
+      {spell:{id:'spells.circle-of-death',category:'spells'},kind:'feature',source:{id:'class:classes.warlock',name:'Warlock'},ability:'charisma',classFeatureChoice:'mystic-arcanum-6'},
+    ]});
+    expect(updated.spellSelections?.some(item=>item.source.id==='grant:class:classes.warlock:mystic-arcanum-6')).toBe(true);
+    expect(updated.resources.find(item=>item.id==='spell-free:grant:class:classes.warlock:mystic-arcanum-6:spells.circle-of-death')).toMatchObject({maximum:1,current:1,recovery:{longRest:'all'}});
+    expect(updated.spellSelections?.find(item=>item.source.id==='grant:class:classes.warlock:contact-patron')).toMatchObject({
+      spell:{id:'spells.contact-other-plane'},alwaysPrepared:true,freeCasting:{maximum:1,current:1,recovery:'longRest',canUseSpellSlots:true},
+    });
+    expect(updated.resources.some(item=>item.id==='spell-free:grant:class:classes.warlock:contact-patron:spells.contact-other-plane')).toBe(true);
+    const lowered=await service.update(draft.id,{classProgression:[{classId:'classes.warlock',levels:10}]});
+    expect(lowered.spellSelections?.some(item=>item.classFeatureChoice==='mystic-arcanum-6')).toBe(false);
+    expect(lowered.spellSelections?.some(item=>item.source.id==='grant:class:classes.warlock:mystic-arcanum-6')).toBe(false);
+  });
+
+  it('reconciles automatic Druidic and Words of Creation grants through the character service', async () => {
+    const draft=await service.createDraft('Mira');
+    const druid=await service.update(draft.id,{classProgression:[{classId:'classes.druid',levels:2}]});
+    expect(druid.spellSelections?.find(item=>item.source.id==='grant:class:classes.druid:druidic')).toMatchObject({
+      spell:{id:'spells.speak-with-animals'},ability:'wisdom',alwaysPrepared:true,
+    });
+    expect(druid.spellSelections?.find(item=>item.source.id==='grant:class:classes.druid:wild-companion')).toMatchObject({
+      spell:{id:'spells.find-familiar'},freeCasting:{maximum:2,current:2,recovery:'shared',canUseSpellSlots:true,resourceId:'class-resource:classes.druid:wild-shape'},
+    });
+    expect(druid.resources.find(item=>item.id==='class-resource:classes.druid:wild-shape')).toMatchObject({maximum:2,current:2,recovery:{shortRest:1,longRest:'all'}});
+    expect(druid.resources.some(item=>item.id.startsWith('spell-free:grant:class:classes.druid:wild-companion'))).toBe(false);
+    const bard=await service.update(draft.id,{classProgression:[{classId:'classes.bard',levels:20}]});
+    expect(bard.spellSelections?.filter(item=>item.source.id==='grant:class:classes.bard:words-of-creation').map(item=>item.spell.id))
+      .toEqual(['spells.power-word-heal','spells.power-word-kill']);
+    expect(bard.spellSelections?.some(item=>item.source.id==='grant:class:classes.druid:druidic')).toBe(false);
+    expect(bard.resources.some(item=>item.id==='class-resource:classes.druid:wild-shape')).toBe(false);
+  });
+
+  it('preserves spent shared Wild Shape uses while increasing the maximum from level gains', async () => {
+    const draft=await service.createDraft('Mira');
+    const initial=await service.update(draft.id,{classProgression:[{classId:'classes.druid',levels:2}]});
+    const spent=await service.update(draft.id,{resources:initial.resources.map(item=>item.id==='class-resource:classes.druid:wild-shape'?{...item,current:1}:item)});
+    const advanced=await service.update(draft.id,{classProgression:[{classId:'classes.druid',levels:6}]});
+    expect(advanced.resources.find(item=>item.id==='class-resource:classes.druid:wild-shape')).toMatchObject({maximum:3,current:2});
+    expect(advanced.spellSelections?.find(item=>item.source.id==='grant:class:classes.druid:wild-companion')?.freeCasting).toMatchObject({maximum:3,current:2});
+    expect(spent.resources.find(item=>item.id==='class-resource:classes.druid:wild-shape')?.current).toBe(1);
   });
 
   it('does not let an incomplete draft become playable without explicit validation', async () => {

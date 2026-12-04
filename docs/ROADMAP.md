@@ -16,14 +16,14 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F02-R1 | ReformulaÃ§Ã£o da interface de rolagem | Em andamento â€” suÃ­te e build bloqueados por erros TypeScript preexistentes em `profile-page.ts`; detalhes em `DICE_ENGINE.md` |
 | F02-R3 | Mesa arcana e resultados contextualizados | Em andamento — implementação inicial em `/dados`; validação por testes/build/capturas e aprovação visual pendentes |
 | F03 | Motor de regras D&D 2024 | Concluída — F03-A–H integradas; 305 testes em 26 arquivos, TypeScript, build e checagem de catálogos/referências aprovados; limites e pendências em `RULES_INTEGRATION.md` |
-| F04 | Criação de personagens | Em andamento — F04-A–F integradas; F04-G–J aguardam autorização |
+| F04 | Criação de personagens | Em andamento — F04-A–G integradas; F04-H–J aguardam autorização |
 | F04-A | Modelo e persistência de personagens | Concluída — agregado tipado, migração defensiva, referências SRD, conclusão validada, acesso por sessão; 328 testes, TypeScript e build aprovados em worktree limpo |
 | F04-B | Escolha de classe e espécie | Concluída — referências F03-G validadas, classes limitadas ao suporte F03, subclasses por classe/ nível e pré-requisitos SRD de multiclasse; sem interface ou concessões automáticas; 347 testes, TypeScript, build e `git diff --check` aprovados |
 | F04-C | Antecedentes, talentos e idiomas | Concluída — quatro antecedentes com benefícios estruturados por IDs F03-G, talentos categorizados/pré-requisitos/repetibilidade validados, idiomas Standard/Rare e fontes preservadas; 354 testes, TypeScript, build Pages e `git diff --check` aprovados em worktree limpa baseada na baseline `1d12e86` |
 | F04-D | Distribuição de atributos | Concluída — 241 testes dos motores em 14 arquivos, TypeScript app/spec, build Pages e git diff --check aprovados; cinco falhas preexistentes de Perfil/Home registradas como pendências independentes |
 | F04-E | Perícias e proficiências | Concluída — motor integrado; 369/369 testes, 245 testes de motores, TypeScript app/spec, build Pages e diff-check aprovados; deploy confirmado no run 47350162759 (SUCCESS); commit e78aff8 |
 | F04-F | Equipamentos iniciais | Concluída e publicada — 382 testes, TypeScript, build Pages e diff-check aprovados; Actions Pages SUCCESS e site/bundles em HTTP 200; bloqueio CSS da Home resolvido separadamente em `f048af6` (7,81 kB < teto de 8 kB); detalhes em `CHARACTERS.md` |
-| F04-G | Magias iniciais | Planejada |
+| F04-G | Magias iniciais | Concluída — seleção, atributos, espaços convencionais/Pacto, multiclasse, características especiais, descansos, persistência/reconciliação; 432 testes em 40 arquivos, TypeScript app/spec, build Pages e `git diff --check` aprovados; limites em `SPELLCASTING.md` |
 | F04-H | Nome, identidade e história | Planejada |
 | F04-I | Interface integrada | Planejada |
 | F04-J | Validação final | Planejada |

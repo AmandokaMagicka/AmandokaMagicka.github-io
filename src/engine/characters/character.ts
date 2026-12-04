@@ -31,7 +31,7 @@ export interface CharacterCatalogReference {
   /** Optional grant provenance for feat and language choices; IDs remain catalog references. */
   sources?: Array<{ id: string; name: string }>;
   initialChoice?: boolean;
-  choices?: { spellList?: 'Cleric' | 'Druid' | 'Wizard' };
+  choices?: { spellList?: 'Cleric' | 'Druid' | 'Wizard'; lineage?: string; spellAbility?: AbilityName };
 }
 
 export interface CharacterCatalogSnapshot {
@@ -61,8 +61,14 @@ export interface ClassProgression {
 export interface CharacterSpell {
   spell: CharacterCatalogReference;
   kind: 'cantrip' | 'prepared' | 'spellbook' | 'feature';
+  classFeatureChoice?: 'spell-mastery' | 'signature-spell' | 'mystic-arcanum-6' | 'mystic-arcanum-7' | 'mystic-arcanum-8' | 'mystic-arcanum-9'
+    | 'magical-secrets' | 'magical-discovery' | 'blessed-warrior' | 'druidic-warrior'
+    | 'divine-order-thaumaturge' | 'primal-order-magician';
   source: { id: string; name: string };
   ability: AbilityName;
+  spellList?: string;
+  alwaysPrepared?: boolean;
+  freeCasting?: { maximum: number; current: number; recovery: 'shortRest' | 'longRest' | 'shortOrLongRest' | 'never' | 'shared'; canUseSpellSlots: boolean; unlimited?: boolean; resourceId?: string };
 }
 
 export interface CharacterInventoryItem {
@@ -250,11 +256,27 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
     || character.species !== undefined && (!validCatalogRef(character.species) || character.species.category !== 'species')
     || character.background !== undefined && (!validCatalogRef(character.background) || character.background.category !== 'backgrounds')
     || new Set(character.selectedSkills).size !== character.selectedSkills.length) throw invalid('Escolhas de catálogo inválidas.');
+  if (character.species?.choices && (character.species.choices.lineage !== undefined && !validText(character.species.choices.lineage)
+    || character.species.choices.spellAbility !== undefined && !(ABILITY_NAMES as readonly string[]).includes(character.species.choices.spellAbility))) throw invalid('Escolhas mágicas de espécie inválidas.');
   if (character.spellSelections !== undefined && (!Array.isArray(character.spellSelections)
     || character.spellSelections.some((selection) => !isRecord(selection) || !validCatalogRef(selection['spell'])
       || selection['spell']['category'] !== 'spells' || !['cantrip', 'prepared', 'spellbook', 'feature'].includes(selection['kind'] as string)
       || !isRecord(selection['source']) || !validText(selection['source']['id']) || !validText(selection['source']['name'])
-      || !(ABILITY_NAMES as readonly unknown[]).includes(selection['ability']))
+      || !(ABILITY_NAMES as readonly unknown[]).includes(selection['ability'])
+      || selection['classFeatureChoice'] !== undefined && !['spell-mastery','signature-spell','mystic-arcanum-6','mystic-arcanum-7','mystic-arcanum-8','mystic-arcanum-9','magical-secrets','magical-discovery','blessed-warrior','druidic-warrior','divine-order-thaumaturge','primal-order-magician'].includes(selection['classFeatureChoice'] as string)
+      || selection['alwaysPrepared'] !== undefined && typeof selection['alwaysPrepared'] !== 'boolean'
+      || selection['spellList'] !== undefined && !validText(selection['spellList'])
+      || selection['freeCasting'] !== undefined && (!isRecord(selection['freeCasting'])
+        || !Number.isSafeInteger(selection['freeCasting']['maximum']) || (selection['freeCasting']['maximum'] as number) < 0
+        || !Number.isSafeInteger(selection['freeCasting']['current']) || (selection['freeCasting']['current'] as number) < 0
+        || (selection['freeCasting']['current'] as number) > (selection['freeCasting']['maximum'] as number)
+        || !['shortRest','longRest','shortOrLongRest','never','shared'].includes(selection['freeCasting']['recovery'] as string)
+        || selection['freeCasting']['resourceId'] !== undefined && (!validText(selection['freeCasting']['resourceId']) || selection['freeCasting']['recovery'] !== 'shared')
+        || selection['freeCasting']['recovery'] === 'shared' && selection['freeCasting']['resourceId'] === undefined
+        || selection['freeCasting']['unlimited'] !== undefined && typeof selection['freeCasting']['unlimited'] !== 'boolean'
+        || selection['freeCasting']['unlimited'] === true && ((selection['freeCasting']['maximum'] as number) !== 0 || (selection['freeCasting']['current'] as number) !== 0)
+        || selection['freeCasting']['unlimited'] !== true && (selection['freeCasting']['maximum'] as number) < 1
+        || typeof selection['freeCasting']['canUseSpellSlots'] !== 'boolean'))
     || new Set(character.spellSelections.map((selection) => `${selection.spell.id}|${selection.source.id}`)).size !== character.spellSelections.length)) {
     throw invalid('Seleções de magia inválidas.');
   }
@@ -280,7 +302,7 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
   validateReferences(character, index);
   if (character.spellSelections?.length) {
     try { validateSpellSelectionRules(character.spellSelections, character.classProgression,
-      index.catalogs.get('spells')?.records ?? [], requireComplete || character.status !== 'draft'); }
+      index.catalogs.get('spells')?.records ?? [], requireComplete || character.status !== 'draft', index.catalogs.get('classes')?.records ?? []); }
     catch (error) {
       if (error instanceof SpellSelectionError) throw new CharacterValidationError(error.message, error.code === 'incomplete' ? 'incomplete' : 'invalid-record');
       throw error;
@@ -321,6 +343,11 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
 }
 
 export function validatePlayableCharacter(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  validateRequiredFeatSpells(character, index);
+  if (character.species && ['species.elf','species.gnome','species.tiefling'].includes(character.species.id)
+    && (!character.species.choices?.lineage || !character.species.choices.spellAbility)) {
+    throw new CharacterValidationError('Escolha a linhagem e o atributo de conjuração da espécie.', 'incomplete');
+  }
   const classSpeciesIssue = validateClassSpeciesChoices(character, index, true);
   if (classSpeciesIssue) {
     const message = classSpeciesIssue.code === 'incomplete'
@@ -390,6 +417,25 @@ export function validatePlayableCharacter(character: CharacterRecord, index: Cha
   if (!character.movement || Object.entries(character.movement).some(([key, speed]) => key !== 'walk' && !['climb', 'fly', 'swim', 'burrow'].includes(key)
     || !Number.isSafeInteger(speed) || (speed as number) < 0) || !Number.isSafeInteger(character.movement.walk) || character.movement.walk < 0) {
     throw invalid('Deslocamento inválido.');
+  }
+}
+
+function validateRequiredFeatSpells(character: CharacterRecord, index: CharacterCatalogIndex): void {
+  for (const feat of character.feats.filter(item => item.id === 'feats.magic-initiate')) {
+    const list = feat.choices?.spellList;
+    if (!list) throw new CharacterValidationError('Magic Initiate exige lista de magia válida.', 'incomplete');
+    const sourceId = 'grant:feat:magic-initiate';
+    const spells = (character.spellSelections ?? []).filter(item => (item.source.id === sourceId || item.source.id.startsWith(`${sourceId}:`)) && item.spellList === list);
+    if (spells.length !== 3) throw new CharacterValidationError(`Magic Initiate (${list}) exige dois truques e uma magia de 1º círculo.`, 'incomplete');
+    const levels = spells.map(selection => index.catalogs.get('spells')?.records.find(record => record.id === selection.spell.id)?.mechanics['level']);
+    if (levels.filter(level => level === 0).length !== 2 || levels.filter(level => level === 1).length !== 1
+      || spells.some(selection => !selection.alwaysPrepared && levels[spells.indexOf(selection)] === 1)
+      || spells.some(selection => selection.ability !== spells[0].ability)) {
+      throw new CharacterValidationError(`Escolhas de magia de Magic Initiate (${list}) estão incompletas ou incompatíveis.`, 'incomplete');
+    }
+    const grantedSpell = spells.find((selection, position) => levels[position] === 1)!;
+    if (!grantedSpell.freeCasting || grantedSpell.freeCasting.maximum !== 1 || grantedSpell.freeCasting.recovery !== 'longRest'
+      || !grantedSpell.freeCasting.canUseSpellSlots) throw new CharacterValidationError('A magia de 1º círculo de Magic Initiate exige uma conjuração gratuita por descanso longo e pode usar espaços.', 'incomplete');
   }
 }
 
