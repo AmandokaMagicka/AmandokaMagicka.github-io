@@ -1,5 +1,5 @@
 import { Component, ElementRef, HostListener, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LocalProfileService } from '../../core/profile/local-profile.service';
 import { LocalAccountService } from '../../core/profile/local-account.service';
@@ -25,14 +25,10 @@ type ProfilePhotoTarget = 'avatar' | 'cover';
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, FormsModule, TarotCardComponent, SymbolPreviewComponent, AchievementMedallionComponent],
+  imports: [DatePipe, FormsModule, TarotCardComponent, SymbolPreviewComponent, AchievementMedallionComponent],
   template: `
     <section class="profile-page" [class.mobile-preview-active]="mobilePreview">
-      <header class="page-heading">
-        <p class="eyebrow">SEU REFÚGIO</p>
-        <h1>Perfil local</h1>
-        <p>Uma identidade para acompanhar sua jornada neste dispositivo.</p>
-      </header>
+
 
       @if (mode === 'login') {
         <section class="editor"><p class="eyebrow">ACESSO LOCAL</p><h2>Entrar</h2><p>Retome o perfil salvo neste navegador. Nenhuma senha é solicitada.</p>
@@ -93,15 +89,16 @@ type ProfilePhotoTarget = 'avatar' | 'cover';
         <section class="legacy-panel mystical-profile" aria-labelledby="mystical-profile-title"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h2 id="mystical-profile-title">Símbolos da jornada</h2><p class="subtle">Uma leitura simbólica dos temas e da energia que acompanham este aventureiro.</p>
           @if (!profile.zodiacId) { <p class="error" role="status">Perfil incompleto: escolha um signo do zodíaco para finalizar sua identidade mística.</p> }
           <div class="mystical-grid">
-            @if (profile.zodiacId) { @let zodiac = symbolDetails(profile.zodiacId); <article class="mystical-symbol zodiac-symbol"><img [src]="zodiacIcon(profile.zodiacId)" alt="" /><div><p class="eyebrow">SIGNO · ELEMENTO {{ zodiac.archetype }}</p><h3>{{ symbolName(profile.zodiacId) }}</h3><p class="symbol-keywords">{{ zodiac.keywords }}</p><p>{{ zodiac.description }}</p></div></article> }
-            @if (profile.arcanaId) { @let arcana = symbolDetails(profile.arcanaId); @if (sampleArt(profile.arcanaId); as art) { <article class="mystical-symbol arcana-symbol"><app-tarot-card class="profile-arcana-card" [art]="art" [compact]="true" /><div><p class="eyebrow">ARCANO {{ arcanaNumber(profile.arcanaId) }} · {{ arcana.archetype }}</p><h3>{{ symbolName(profile.arcanaId) }}</h3><p class="symbol-keywords">{{ arcana.keywords }}</p><p>{{ arcana.description }}</p></div></article> } }
-            @else { <article class="mystical-symbol arcana-unselected"><span class="empty-card" aria-hidden="true">✧</span><div><p class="eyebrow">ARCANO MAIOR</p><h3>Ainda não escolhido</h3><p>Esta escolha opcional pode completar a leitura simbólica.</p></div></article> }
+            @if (profile.zodiacId) { @let zodiac = symbolDetails(profile.zodiacId); <article class="mystical-symbol zodiac-symbol"><button class="symbol-edit" type="button" aria-label="Editar signo" (click)="openSymbol('zodiac')">&#9998;</button><img [src]="zodiacIcon(profile.zodiacId)" alt="" /><div><p class="eyebrow">SIGNO · ELEMENTO {{ zodiac.archetype }}</p><h3>{{ symbolName(profile.zodiacId) }}</h3><p class="symbol-keywords">{{ zodiac.keywords }}</p><p>{{ zodiac.description }}</p></div></article> }
+            @if (profile.arcanaId) { @let arcana = symbolDetails(profile.arcanaId); @if (sampleArt(profile.arcanaId); as art) { <article class="mystical-symbol arcana-symbol"><button class="symbol-edit" type="button" aria-label="Editar arcano" (click)="openSymbol('arcana')">&#9998;</button><img class="profile-arcana-card" [src]="arcanaIcon(profile.arcanaId)" alt="" /><div><p class="eyebrow">ARCANO {{ arcanaNumber(profile.arcanaId) }} · {{ arcana.archetype }}</p><h3>{{ symbolName(profile.arcanaId) }}</h3><p class="symbol-keywords">{{ arcana.keywords }}</p><p>{{ arcana.description }}</p></div></article> } }
+            @else { <article class="mystical-symbol arcana-unselected"><button class="symbol-edit" type="button" aria-label="Editar arcano" (click)="openSymbol('arcana')">&#9998;</button><span class="empty-card" aria-hidden="true">✧</span><div><p class="eyebrow">ARCANO MAIOR</p><h3>Ainda não escolhido</h3><p>Esta escolha opcional pode completar a leitura simbólica.</p></div></article> }
           </div>
-          @if (mode === 'view') { <div class="symbol-actions"><button type="button" class="identity-choice" (click)="openSymbol('zodiac')">Alterar signo <strong>{{ symbolName(profile.zodiacId) || 'Escolher signo' }}</strong></button><button type="button" class="identity-choice" (click)="openSymbol('arcana')">{{ profile.arcanaId ? 'Alterar arcano' : 'Escolher arcano' }}</button></div> }
+
         </section>
+        @if (featuredAchievements.length) { <section class="legacy-panel"><h2>Conquistas desbloqueadas</h2><div class="achievement-grid">@for (achievement of featuredAchievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" /><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p><small>{{ rarityLabel(achievement.rarity) }}</small></div></article> }</div></section> }
         <section class="legacy-panel" aria-labelledby="profile-statistics-title"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2 id="profile-statistics-title">Detalhes da atividade</h2><div class="statistics-grid"><div><small>Sessão visível atual</small><strong>{{ formatDuration(usage.stats().currentSessionMs) }}</strong></div><div><small>Último acesso</small><strong>{{ usage.stats().lastAccessAt | date:'dd/MM/yyyy HH:mm' }}</strong></div><div><small>Atividade atual</small><strong>{{ usage.stats().isIdle ? 'Inativo' : 'Ativo' }}</strong></div></div>@if (usage.stats().campaignPlayedMs === 0) { <p class="subtle">O tempo de campanha será registrado quando as aventuras forem integradas.</p> }</section>        }
-        @if (activeTab === 'achievements') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Conquistas</h2><p class="subtle">Eventos reais de campanha ainda n&#227;o est&#227;o integrados; marcos de tempo consideram somente uso vis&#237;vel.</p><div class="achievement-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" /><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} &middot; Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} &middot; Bloqueada</small> }</div></article> }</div></section> }
-        @if (activeTab === 'collection') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Cole&#231;&#227;o de conquistas</h2><p class="subtle">Medalh&#245;es desbloqueados comp&#245;em sua cole&#231;&#227;o; os demais mostram a pe&#231;a que ainda poder&#225; conquistar.</p><div class="achievement-collection-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-collection-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" [large]="true" /><strong>{{ achievement.name }}</strong><small>{{ achievementUnlock(achievement.id) ? 'Desbloqueada' : 'Bloqueada' }}</small></article> }</div></section> }
+        @if (activeTab === 'achievements') { <section class="legacy-panel"><div class="achievement-grid">@for (achievement of orderedAchievements; track achievement.id; let i = $index) { @if (i > 0 && !achievementUnlock(achievement.id) && achievementUnlock(orderedAchievements[i - 1].id)) { <div class="achievement-divider">Conquistas bloqueadas</div> } <article class="achievement-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" /><div><strong>{{ achievement.name }}</strong><p>{{ achievement.description }}</p>@if (achievementUnlock(achievement.id); as unlocked) { <small>{{ rarityLabel(achievement.rarity) }} &middot; Desbloqueada em {{ unlocked.unlockedAt | date:'dd/MM/yyyy HH:mm' }}</small> } @else { <small>{{ rarityLabel(achievement.rarity) }} &middot; Bloqueada</small> }</div></article> }</div></section> }
+        @if (activeTab === 'collection') { <section class="legacy-panel"><div class="achievement-collection-grid">@for (achievement of achievements; track achievement.id) { <article class="achievement-collection-card" [attr.data-rarity]="achievement.rarity"><app-achievement-medallion [achievementId]="achievement.id" [name]="achievement.name" [rarity]="achievement.rarity" [locked]="!achievementUnlock(achievement.id)" [large]="true" /><strong>{{ achievement.name }}</strong><small>{{ achievementUnlock(achievement.id) ? 'Desbloqueada' : 'Bloqueada' }}</small></article> }</div></section> }
         @if (activeTab === 'history') { <section class="legacy-panel"><p class="eyebrow">LEGADO DO AVENTUREIRO</p><h2>Histórico de aventuras</h2><p class="subtle">Suas campanhas aparecerão aqui quando o sistema de aventuras estiver disponível.</p></section> }
         @if (activeTab === 'settings') {
           <section class="legacy-panel">
@@ -240,8 +237,11 @@ export class ProfilePage implements OnInit, OnDestroy {
   readonly visualPreferences = inject(VisualPreferencesService);
   readonly avatarGroups = PROFILE_AVATAR_GROUPS;
   readonly achievements = ALL_ACHIEVEMENTS;
+  get orderedAchievements() { return [...this.achievements].sort((a, b) => Number(!!this.achievementUnlock(b.id)) - Number(!!this.achievementUnlock(a.id))); }
+  get featuredAchievements() { const rarity = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic']; return this.achievements.filter(a => !!this.achievementUnlock(a.id)).sort((a, b) => rarity.indexOf(b.rarity) - rarity.indexOf(a.rarity)).slice(0, 5); }
   readonly tabs = [{ id: 'overview', label: 'Visão geral', icon: '⌂' }, { id: 'achievements', label: 'Conquistas', icon: '✧' }, { id: 'collection', label: 'Coleção', icon: '◇' }, { id: 'history', label: 'Histórico de aventuras', icon: '◷' }, { id: 'settings', label: 'Configurações', icon: '⚙' }] as const;
   activeTab: string = 'overview';
+  private previousBodyOverflow = '';
   profileEditOpen = false;
   profileEditSection: 'nickname' | 'description' | null = null;
   profileEditNickname = '';
@@ -341,12 +341,15 @@ export class ProfilePage implements OnInit, OnDestroy {
     this.profileEditTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.profileEditError = '';
     this.profileEditSection = null;
+    this.previousBodyOverflow = document.body.style.overflow;
     this.profileEditOpen = true;
+    document.body.style.overflow = 'hidden';
     setTimeout(() => this.profileEditClose?.nativeElement.focus());
   }
   closeProfileEditor(): void {
     this.cancelProfileEditSection();
     this.profileEditOpen = false;
+    document.body.style.overflow = this.previousBodyOverflow;
     this.profileEditError = '';
     this.profileEditTrigger?.focus();
     this.profileEditTrigger = null;
@@ -413,7 +416,7 @@ export class ProfilePage implements OnInit, OnDestroy {
   startCreation(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'create' } }); }
   startLogin(): void { void this.router.navigate(['/perfil'], { queryParams: { mode: 'login' } }); }
   cancelFlow(): void { this.location.back(); }
-  ngOnDestroy(): void { this.closePhotoEditor(); this.revokePreviewUrl(); this.revokeCoverPreviewUrl(); this.navigationSubscription?.unsubscribe(); if (this.demoTimer) clearTimeout(this.demoTimer); }
+  ngOnDestroy(): void { if (this.profileEditOpen) document.body.style.overflow = this.previousBodyOverflow; this.closePhotoEditor(); this.revokePreviewUrl(); this.revokeCoverPreviewUrl(); this.navigationSubscription?.unsubscribe(); if (this.demoTimer) clearTimeout(this.demoTimer); }
 
   private applyRouteState(): void {
     const params = this.router.parseUrl(this.router.url).queryParams;

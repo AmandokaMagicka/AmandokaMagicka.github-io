@@ -21,9 +21,7 @@
         <button class="notification-button" type="button" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>@if (notifications.current()) { <span class="notification-count" aria-label="1 notificação não lida">1</span> }</button>
         <div class="user-menu">
           <button id="user-menu-trigger" class="user-menu-trigger" type="button" aria-label="Abrir menu do usuário" [attr.aria-expanded]="userMenuOpen" aria-haspopup="true" (click)="toggleUserMenu()">
-            <img class="header-avatar" [src]="headerPhotoUrl() || 'assets/avatar-neutral.svg'" alt="Foto de perfil" />
-            
-            <span class="user-menu-chevron" aria-hidden="true">⌄</span>
+            <span class="header-nickname">{{ nickname }}</span>
           </button>
           @if (userMenuOpen) {
             <nav class="user-menu-panel" aria-label="Menu do usuário"><div class="account-menu-identity"><img [src]="headerPhotoUrl() || 'assets/avatar-neutral.svg'" alt=""/><span><strong>{{ nickname }}</strong>@if (profiles.activeProfile?.creatorIdentity === 'creator') { <small class="creator-header-badge">Criadora</small> }</span></div>

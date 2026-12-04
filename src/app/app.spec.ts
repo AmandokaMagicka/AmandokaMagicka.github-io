@@ -157,8 +157,9 @@ describe('App', () => {
     expect(rendered.querySelector('.guest-actions')).toBeNull();
     expect(rendered.querySelector('.notification-button')).not.toBeNull();
     expect(rendered.querySelector('.user-menu-trigger')?.textContent).not.toContain('Olá');
-    expect(rendered.querySelector('.user-menu-trigger')?.textContent).not.toContain('Morgana');
-    expect(rendered.querySelector<HTMLImageElement>('.header-avatar')?.getAttribute('src')).toBe('assets/avatar-neutral.svg');
+    expect(rendered.querySelector('.user-menu-trigger')?.textContent).toContain('Morgana');
+    expect(rendered.querySelector('.user-menu-trigger .header-avatar')).toBeNull();
+    expect(rendered.querySelector('.user-menu-trigger .user-menu-chevron')).toBeNull();
     rendered.querySelector<HTMLButtonElement>('.user-menu-trigger')?.click();
     fixture.detectChanges();
     expect(rendered.querySelector('.user-menu-panel')?.textContent).toContain('Morgana');
