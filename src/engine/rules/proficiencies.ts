@@ -117,6 +117,25 @@ export function calculateSkillModifier(
   };
 }
 
+/** Derives a saving-throw modifier from F03-A ability scores and F03-B grants. */
+export function calculateSavingThrowModifier(
+  scores: AbilityScoreSet,
+  ability: AbilityName,
+  proficiencyBonus: number,
+  grants: readonly ProficiencyGrant[],
+): { ability: AbilityName; abilityModifier: number; proficiencyModifier: number; total: number; proficient: boolean; sourceIds: string[] } {
+  validateGrants(grants);
+  validateBonus(proficiencyBonus);
+  if (!['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].includes(ability)) {
+    throw new ProficiencyRuleError('Atributo da salvaguarda inválido.');
+  }
+  const abilityModifier = calculateAbilityModifier(effectiveAbilityScore(scores[ability]));
+  const sources = grants.filter((grant) => grant.kind === 'saving-throw' && grant.target === ability);
+  const proficiencyModifier = sources.length > 0 ? proficiencyBonus : 0;
+  return { ability, abilityModifier, proficiencyModifier, total: abilityModifier + proficiencyModifier,
+    proficient: sources.length > 0, sourceIds: sources.map((grant) => grant.source.id) };
+}
+
 export function calculatePassivePerception(
   scores: AbilityScoreSet,
   proficiencyBonus: number,

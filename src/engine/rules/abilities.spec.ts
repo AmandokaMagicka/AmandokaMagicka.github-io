@@ -7,6 +7,7 @@ import {
   applyBackgroundAbilityIncreases,
   assignGeneratedAbilityScores,
   calculateAbilityModifier,
+  calculatePointBuyCost,
   createAbilityScoreSet,
   createPointBuyAbilityScores,
   effectiveAbilityScore,
@@ -21,6 +22,11 @@ function abilityValues(values: readonly number[]): AbilityValues {
 }
 
 describe('ability rules (F03-A)', () => {
+  it('reports SRD point-buy spent points independently of the budget validation', () => {
+    expect(calculatePointBuyCost(abilityValues([15, 15, 15, 8, 8, 8]))).toBe(27);
+    expect(calculatePointBuyCost(abilityValues([15, 14, 14, 14, 10, 8]))).toBe(32);
+    expect(() => calculatePointBuyCost(abilityValues([7, 15, 15, 8, 8, 8]))).toThrowError(AbilityRuleError);
+  });
   it.each([
     [3, -4], [4, -3], [5, -3], [6, -2], [7, -2], [8, -1], [9, -1],
     [10, 0], [11, 0], [12, 1], [13, 1], [14, 2], [15, 2], [16, 3],

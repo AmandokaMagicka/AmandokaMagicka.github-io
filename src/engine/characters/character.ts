@@ -1,5 +1,5 @@
 import {
-  AbilityName, AbilityScoreSet, ABILITY_NAMES, calculateAbilityModifier, effectiveAbilityScore,
+  AbilityName, AbilityScoreSet, BackgroundAbilityIncrease, ABILITY_NAMES, calculateAbilityModifier, effectiveAbilityScore,
 } from '../rules/abilities';
 import {
   ArmorClassRequest, ArmorClassResult, calculateArmorClass, recalculateHitPointsForConstitution,
@@ -12,11 +12,13 @@ import { CatalogCategory, CatalogFile, CatalogManifest } from '../catalog/catalo
 import { toEngineClassReference } from '../catalog/catalog-adapters';
 import { validateClassSpeciesChoices } from './class-species';
 import { CharacterOriginError, getAvailableClassFeatureNames, validateFeatSelection, validateLanguageSelections } from './origins';
+import { CharacterAbilityDistributionError, validateCharacterAbilityDistribution } from './ability-distribution';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
 
 export type CharacterStatus = 'draft' | 'complete' | 'in-adventure';
+export type CharacterAbilityDistributionMethod = 'standard-array' | 'point-buy' | 'random-generation';
 export type CharacterCatalogCategory = Extract<CatalogCategory,
   'species' | 'classes' | 'subclasses' | 'backgrounds' | 'feats' | 'languages' | 'equipment' | 'weapons' | 'armor' | 'shields' | 'tools' | 'spells'>;
 
@@ -32,6 +34,12 @@ export interface CharacterCatalogReference {
 export interface CharacterCatalogSnapshot {
   formatVersion: number;
   sourceVersion: string;
+}
+
+export interface CharacterAbilityDistribution {
+  method: CharacterAbilityDistributionMethod;
+  /** The once-generated 4d6-drop-lowest results; absent until explicitly rolled. */
+  generatedScores?: number[];
 }
 
 export interface ClassProgression {
@@ -67,6 +75,8 @@ export interface CharacterRecord {
   species?: CharacterCatalogReference;
   classProgression: ClassProgression[];
   background?: CharacterCatalogReference;
+  abilityDistribution?: CharacterAbilityDistribution;
+  backgroundAbilityIncrease?: BackgroundAbilityIncrease;
   abilities?: AbilityScoreSet;
   selectedSkills: SkillName[];
   proficiencies: ProficiencyGrant[];
@@ -191,6 +201,16 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
   if (character.status !== 'in-adventure' && character.campaignId !== undefined) throw invalid('Campanha só pode ser vinculada ao estado em aventura.');
   validateReferences(character, index);
   validateCharacterState(character);
+  try {
+    validateCharacterAbilityDistribution(character, index, requireComplete || character.status !== 'draft');
+  } catch (error) {
+    if (error instanceof CharacterAbilityDistributionError) {
+      throw new CharacterValidationError(error.message, error.code === 'incomplete' ? 'incomplete'
+        : 'invalid-record');
+    }
+    if (error instanceof Error) throw new CharacterValidationError(error.message, 'invalid-record');
+    throw new CharacterValidationError('Distribuição de atributos inválida.', 'invalid-record');
+  }
   validateCharacterFeatChoices(character, index, !requireComplete && character.status === 'draft');
   validateCharacterLanguageChoices(character, index);
   if (requireComplete || character.status !== 'draft') validatePlayableCharacter(character, index);

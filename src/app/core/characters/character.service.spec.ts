@@ -6,6 +6,7 @@ import { CatalogDataService } from '../services/catalog-data.service';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalAccountService } from '../profile/local-account.service';
 import { CHARACTER_CLOCK, CHARACTER_ID_GENERATOR, CharacterService, CharacterServiceError, characterStoreKeyForAccount } from './character.service';
+import { rollCharacterAbilityScores, selectCharacterAbilityDistributionMethod } from '../../../engine/characters/ability-distribution';
 
 const manifest = { formatVersion: 1, sourceVersion: 'SRD 5.2.1', catalogs: {} };
 const catalog = (category: string, ids: string[]) => ({ formatVersion: 1, category: category as never,
@@ -87,6 +88,25 @@ describe('CharacterService (F04-A)', () => {
     expect((await service.createDraft('Tarin')).id).not.toBe(created.id);
   });
 
+  it('persists a random ability pool and restores the same results without rerolling', async () => {
+    const draft = await service.createDraft('Mira');
+    const selected = selectCharacterAbilityDistributionMethod(draft, 'random-generation');
+    let calls = 0;
+    const rolled = rollCharacterAbilityScores(selected, () => { calls++; return 0.5; });
+    await service.update(draft.id, { abilityDistribution: rolled.abilityDistribution });
+    expect(calls).toBe(24);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [
+      LocalStorageService, { provide: LocalAccountService, useValue: { get signedIn() { return signedIn; }, get account() { return signedIn ? account : null; } } },
+      { provide: CatalogDataService, useValue: { loadBundle: async () => catalogIndex } },
+      { provide: CHARACTER_ID_GENERATOR, useValue: () => 'unused' }, { provide: CHARACTER_CLOCK, useValue: () => '2026-12-02T12:01:00.000Z' },
+    ] });
+    service = TestBed.inject(CharacterService);
+    const restored = await service.getById(draft.id);
+    expect(restored?.abilityDistribution).toEqual({ method: 'random-generation', generatedScores: [12, 12, 12, 12, 12, 12] });
+    expect(calls).toBe(24);
+  });
+
   it('rejects malformed stores and dangling catalog references without deleting saved data', async () => {
     const draft = await service.createDraft('Mira');
     const invalidRef = { ...draft, species: { category: 'species' as const, id: 'species.missing' } };
@@ -130,6 +150,7 @@ describe('CharacterService (F04-A)', () => {
       species: { category: 'species', id: 'species.human' },
       classProgression: [{ classId: 'classes.fighter', levels: 1 }],
       background: { category: 'backgrounds', id: 'backgrounds.acolyte' },
+      abilityDistribution: { method: 'standard-array' },
       abilities: createAbilityScoreSet({ strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 }),
       selectedSkills: ['athletics', 'perception'],
       proficiencies: [
