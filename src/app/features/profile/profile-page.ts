@@ -320,8 +320,8 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   async save(): Promise<void> {
     this.clearErrors();
-    const allowReservedNickname = this.profile?.creatorIdentity === 'creator'
-      && this.normalizeName(this.username) === this.normalizeName(this.profile.username);
+    const allowReservedNickname = (this.profile?.creatorIdentity === 'creator' || this.accounts.activeNickname?.trim() === 'Amandoka')
+      && this.normalizeName(this.username) === this.normalizeName(this.profile?.username ?? this.username);
     const nickname = validateNickname(this.username, { allowReservedCreator: allowReservedNickname });
     const imageSelection: ProfileImageSelection = this.imageSource === 'custom'
       ? { source: 'custom', imageRef: this.savedImageRef ?? '' }
@@ -583,7 +583,7 @@ export class ProfilePage implements OnInit, OnDestroy {
 
   nextStep(): void {
     if (this.creationStep === 1) {
-      const nickname = validateNickname(this.username, { allowReservedCreator: this.profile?.creatorIdentity === 'creator' && this.normalizeName(this.username) === this.normalizeName(this.profile.username) });
+      const nickname = validateNickname(this.username, { allowReservedCreator: (this.profile?.creatorIdentity === 'creator' || this.accounts.activeNickname?.trim() === 'Amandoka') && this.normalizeName(this.username) === this.normalizeName(this.profile?.username ?? this.username) });
       if (!nickname.valid) { this.errors = { ...this.errors, username: nickname.error === 'reserved' ? 'Esse nickname é reservado e não pode ser usado.' : 'Use um nome entre 2 e 24 caracteres.' }; return; }
     }
     if (this.creationStep === 2 && this.imageSource === 'custom' && !this.selectedImage && !this.savedImageRef) { this.errors.customImage = 'Envie uma foto ou escolha o retrato neutro para continuar.'; return; }

@@ -3,6 +3,7 @@ import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfile, ProfileImageSelection, validateProfile } from './local-profile';
 import { PROFILE_AVATAR_CATALOG } from './profile-avatars';
 import { LocalAccountService } from './local-account.service';
+import { normalizeNickname } from './reserved-nickname';
 
 const PROFILE_STORAGE_KEY = 'amandoka-magicka.local-profile';
 const PROFILE_SESSION_KEY = 'amandoka-magicka.local-profile-session';
@@ -53,6 +54,7 @@ export class LocalProfileService {
   save(username: string, avatar: string, image: ProfileImageSelection = { source: 'preset' }, identity: { zodiacId: string | null; arcanaId?: string | null } = { zodiacId: this.profile?.zodiacId ?? null, arcanaId: this.profile?.arcanaId ?? null }): LocalProfile {
     const current = this.profile;
     const errors = validateProfile(username, avatar, {
+      allowReservedNickname: this.accounts?.activeNickname?.trim() === 'Amandoka',
       imageSelection: image,
       zodiacId: identity.zodiacId,
       requireZodiac: true,
