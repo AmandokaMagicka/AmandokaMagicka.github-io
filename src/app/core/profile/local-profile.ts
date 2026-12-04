@@ -31,10 +31,10 @@ export type { ProfileAvatar } from './profile-avatars';
 export function validateProfile(
   username: string,
   avatar: string,
-  options: { imageSelection?: ProfileImageSelection; zodiacId?: string | null; requireZodiac?: boolean; allowLegacyAvatar?: boolean } = {},
+  options: { allowReservedNickname?: boolean; imageSelection?: ProfileImageSelection; zodiacId?: string | null; requireZodiac?: boolean; allowLegacyAvatar?: boolean } = {},
 ): ProfileValidationErrors {
   const errors: ProfileValidationErrors = {};
-  const nickname = validateNickname(username);
+  const nickname = validateNickname(username, { allowReservedCreator: options.allowReservedNickname });
   if (!nickname.valid) {
     errors.username = nickname.error === 'reserved'
       ? 'Esse nickname é reservado e não pode ser usado.'

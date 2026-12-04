@@ -4,7 +4,6 @@
 - Trabalhe somente na funcionalidade autorizada pelo usuário. Ao concluir uma funcionalidade, pare e aguarde aprovação antes de iniciar a seguinte.
 - Mantenha Angular standalone, TypeScript estrito e serviços de regras independentes da apresentação.
 - Não invente URLs de dados públicos. `PUBLIC_DATA_BASE_URL` permanece sem configuração até existir uma origem aprovada.
-- Não persista imagens nem credenciais no LocalStorage ou no frontend.
 - Preserve conteúdo existente e evite dependências e abstrações sem necessidade demonstrada.
 - Execute testes e build apenas quando solicitados para a tarefa atual e registre resultados observáveis na documentação.
 - Não marque critérios como concluídos sem evidências de validação.

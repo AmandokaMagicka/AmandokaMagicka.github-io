@@ -42,7 +42,7 @@ export function isReservedCreatorNickname(value: string): boolean {
 /** Supports future availability checks using a caller-provided set of known nicknames. */
 export function validateNickname(
   nickname: string,
-  options: { existingNicknames?: readonly string[] } = {},
+  options: { existingNicknames?: readonly string[]; allowReservedCreator?: boolean } = {},
 ): NicknameValidation {
   if (typeof nickname !== 'string' || nickname.trim().length === 0) return { valid: false, normalized: '', error: 'required' };
   const trimmed = nickname.trim();
@@ -50,7 +50,7 @@ export function validateNickname(
   if ([...trimmed].length < 2 || [...trimmed].length > 24 || normalized.length === 0) {
     return { valid: false, normalized, error: 'length' };
   }
-  if (isReservedCreatorNickname(trimmed)) return { valid: false, normalized, error: 'reserved' };
+  if (isReservedCreatorNickname(trimmed) && !options.allowReservedCreator) return { valid: false, normalized, error: 'reserved' };
   if (options.existingNicknames?.some((name) => normalizeNickname(name) === normalized)) {
     return { valid: false, normalized, error: 'taken' };
   }
