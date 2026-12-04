@@ -16,7 +16,7 @@ import { LocalProfileService } from '../../core/profile/local-profile.service';
         <h1 id="home-title">A sua jornada<br />começa <em>sob as estrelas.</em></h1>
         <p class="intro">@if (hasCompletedProfile) { Seu perfil está pronto para acompanhar sua jornada. Explore as ferramentas e role os dados sempre que precisar. } @else if (accounts.signedIn) { Sua conta está pronta. Complete sua identidade mística e tenha seus dados sempre à mão. } @else { Crie uma identidade mística, descubra símbolos do zodíaco e do tarô e tenha seus dados sempre à mão. }</p>
         <div class="hero-actions" [class.single-action]="hasCompletedProfile">
-          @if (!accounts.signedIn) { <button class="primary-link" type="button" (click)="openRegistration()">Criar minha conta <span aria-hidden="true">↗</span></button> }
+          @if (!accounts.signedIn) { <button class="primary-link" type="button" (click)="openRegistration()" aria-label="Sua identidade mística. Descubra os símbolos que representam sua identidade e comece a construir seu legado. Criar minha conta">Criar minha conta <span aria-hidden="true">↗</span></button> }
           @else if (!hasCompletedProfile) { <a class="primary-link" routerLink="/perfil">Completar meu perfil <span aria-hidden="true">↗</span></a> }
           <a class="quiet-link" routerLink="/dados"><span aria-hidden="true">◇</span> Rolar os dados</a>
         </div>
@@ -34,20 +34,15 @@ import { LocalProfileService } from '../../core/profile/local-profile.service';
     <section class="home-discover" aria-labelledby="discover-title">
       <header class="section-heading"><div><p class="eyebrow">ESCOLHA POR ONDE COMEÇAR</p><h2 id="discover-title">Seu espaço entre as estrelas</h2></div></header>
       <div class="discovery-grid">
-        @if (hasCompletedProfile) {
-        <article class="discovery-card identity-card identity-card-complete">
+        @if (accounts.signedIn) {
+        <a class="discovery-card identity-card" [routerLink]="'/perfil'" [attr.aria-label]="hasCompletedProfile ? 'Sua identidade mística. Explore sua identidade, personalize seu perfil e acompanhe seu legado. Meu perfil' : 'Complete sua identidade. Personalize seu perfil e escolha os símbolos que representam você. Completar perfil'">
           <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
-          <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>Sua identidade mística</h3><p>Seu perfil está pronto. Acesse-o pelo menu da sua conta no cabeçalho.</p></div>
-        </article>
-        } @else if (accounts.signedIn) {
-        <a class="discovery-card identity-card" routerLink="/perfil">
-          <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
-          <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>Complete seu perfil</h3><p>Finalize sua identidade mística e escolha os símbolos que acompanharão sua jornada.</p><span class="card-link">Continuar personalização <span aria-hidden="true">↗</span></span></div>
+          <div class="card-copy"><p class="eyebrow">IDENTIDADE MÍSTICA</p><h3>{{ hasCompletedProfile ? 'Sua identidade mística' : 'Complete sua identidade' }}</h3><p>{{ hasCompletedProfile ? 'Explore sua identidade, personalize seu perfil e acompanhe seu legado.' : 'Personalize seu perfil e escolha os símbolos que representam você.' }}</p><span class="card-link">{{ hasCompletedProfile ? 'Meu perfil' : 'Completar perfil' }} <span aria-hidden="true">↗</span></span></div>
         </a>
         } @else {
-        <button class="discovery-card identity-card identity-card-action" type="button" (click)="openRegistration()">
+        <button class="discovery-card identity-card identity-card-action" type="button" (click)="openRegistration()" aria-label="Sua identidade mística. Descubra os símbolos que representam sua identidade e comece a construir seu legado. Criar minha conta">
           <app-tarot-card class="home-tarot-card" style="width:min(100%,180px);margin:1rem auto" [art]="homeArcana" />
-          <span class="card-copy"><span class="eyebrow">IDENTIDADE MÍSTICA</span><span class="card-title">Crie seu perfil</span><span class="card-description">Escolha seu nickname, signo e, se desejar, um arcano para representar sua jornada.</span><span class="card-link">Criar minha conta <span aria-hidden="true">↗</span></span></span>
+          <span class="card-copy"><span class="eyebrow">IDENTIDADE MÍSTICA</span><span class="card-title">Sua identidade mística</span><span class="card-description">Descubra os símbolos que representam sua identidade e comece a construir seu legado.</span><span class="card-link">Criar minha conta <span aria-hidden="true">↗</span></span></span>
         </button>
         }
         <a class="discovery-card dice-card" routerLink="/dados">

@@ -53,3 +53,24 @@ Validação complementar em 2026-12-02: a suíte combinada mais recente executou
 `resolveDiceRollFromFaces(expression, mode, rolls)` valida quantidade, modalidade, faixa de faces e calcula conjuntos usados/descartados, face natural de d20 e modificador uma única vez. `rollDiceExpression` continua puro: gera suas amostras e delega ao mesmo resolvedor, sem segundo sorteio. A mesa solicita a Dice Box todos os dados dos conjuntos e usa os valores de `onDieComplete`, ordenados pelo identificador de rolagem. A API Dice Box não oferece resultado forçado; a rolagem instantânea, movimento reduzido, WebGL indisponível e falhas usam o motor existente.
 
 A física é limitada a 12 dados em telas estreitas e 24 em desktop; expressões maiores ainda são resolvidas integralmente pelo motor e têm faces textuais completas. Biblioteca e tema são carregados como código/assets locais; `assetPath` deriva de `document.baseURI`. A limpeza usa `clear`, `hide` e remoção do canvas. Dice Box 1.1.4 não expõe método público de destruição do renderer/listeners, uma limitação do ciclo de vida da dependência.
+
+
+## F02-R5 — geometria e escala da mesa 3D (2026-12-02)
+
+Antes das alteracoes, foi executada no Edge uma reproducao minima de @3d-dice/dice-box com os modelos e tema default originais, fora dos estilos do Amandoka Magicka. A geometria padrao apareceu corretamente. A comparacao encontrou duas causas: o tema local usava malhas gemstone com proporcoes diferentes das malhas originais (por exemplo, d20 com profundidade maior que a malha default), e a altura do painel mudava quando o prompt era substituido pelo resultado. A biblioteca dimensiona o renderer a partir do contêiner durante a inicializacao/redimensionamento de janela, e a mudanca interna do grid nao acionava esse redimensionamento, deixando dimensoes CSS e buffer WebGL divergentes. Nao foi identificada necessidade de alterar camera ou criar modelos.
+
+A mesa agora usa as malhas e o mapa normal oficiais do tema default, mantendo texturas locais recoloridas em violeta e dourado. O fator uniforme da Dice Box foi elevado para 9 (o padrao e 5); as forcas e amortecimento originais da aplicacao foram preservados. O host do canvas preenche a area disponivel sem transformacao CSS; as linhas do grid reservam altura estavel para a mesa e o resultado, inclusive em breakpoints estreitos. A inicializacao continua sob demanda no componente Angular, e onDieComplete segue como unica origem das faces entregues ao resolvedor puro e gravadas no historico.
+
+Validacao visual em Edge 158, usando WebGL SwiftShader: apos cada rolagem fisica concluir, foram capturadas e inspecionadas as sete imagens abaixo. O canvas e o buffer mediram 714x460 CSS/px internos na mesa desktop; os numeros visiveis correspondem aos resultados mostrados. D100 e representado pela combinacao fisica de dezenas e unidades.
+
+| Dado | Resultado | Captura |
+|---|---:|---|
+| D4 | 3 | artifacts/dice-3d-d4.png |
+| D6 | 2 | artifacts/dice-3d-d6.png |
+| D8 | 8 | artifacts/dice-3d-d8.png |
+| D10 | 3 | artifacts/dice-3d-d10.png |
+| D12 | 4 | artifacts/dice-3d-d12.png |
+| D20 | 2 | artifacts/dice-3d-d20.png |
+| D100 | 61 | artifacts/dice-3d-d100.png |
+
+Build de producao aprovada. Permanecem os avisos de orcamento CSS/JavaScript relatados pela CLI; nenhuma suite automatizada foi executada nesta tarefa. A inspecao visual foi feita em navegador real, nao por Playwright. A correcao visual aguarda a revisao das capturas pela Criadora.

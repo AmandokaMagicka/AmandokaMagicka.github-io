@@ -46,5 +46,10 @@ h1 em { color:var(--gold-light,#d4b477); font-weight:400; }
 .primary-link{font:inherit;cursor:pointer}
 .hero-actions.single-action{justify-content:flex-start}
 .identity-card-action{padding:0;text-align:left;font:inherit;cursor:pointer}
+.identity-card{cursor:pointer}
+.identity-card:focus-visible{outline:2px solid #e1c48e;outline-offset:3px}
+.identity-card:hover{border-color:#d4b477b8;box-shadow:0 0 1.25rem #d4b47720,0 .8rem 2rem #0005}
 .identity-card-action .card-title{color:var(--old-ivory);font:400 1.25rem var(--font-display);margin:0 0 .5rem}
 .identity-card-action .card-description{color:var(--text-muted);font-size:.77rem;line-height:1.6}
+
+.identity-card{cursor:pointer}.identity-card:focus-visible{outline:2px solid #e1c48e;outline-offset:3px}.identity-card:hover{border-color:#d4b477b8;box-shadow:0 0 1.25rem #d4b47720,0 .8rem 2rem #0005}.identity-card-action{padding:0;text-align:left;font:inherit}.identity-card-action .card-title{color:var(--old-ivory);font:400 1.25rem var(--font-display);margin:0 0 .5rem}.identity-card-action .card-description{color:var(--text-muted);font-size:.77rem;line-height:1.6}

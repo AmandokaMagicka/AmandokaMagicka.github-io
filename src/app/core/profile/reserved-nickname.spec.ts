@@ -1,4 +1,4 @@
-import { isCanonicalCreatorNickname, isReservedCreatorNickname, normalizeNickname, validateNickname } from './reserved-nickname';
+import { isReservedCreatorNickname, normalizeNickname, validateNickname } from './reserved-nickname';
 
 describe('reserved nickname policy (F01-R2)', () => {
   it.each([
@@ -16,14 +16,13 @@ describe('reserved nickname policy (F01-R2)', () => {
     expect(isReservedCreatorNickname('Am4nd0kaM4g1ck4')).toBe(true);
   });
 
-  it('keeps common neighboring names available and only recognizes the exact legacy creator name', () => {
+  it('keeps common neighboring names available and blocks every reserved spelling in registration validation', () => {
     for (const name of ['Amanda', 'AmandaSilva', 'MagickaWizard', 'DarkMage', 'Arcana', 'LadyAmanda']) {
       expect(validateNickname(name)).toMatchObject({ valid: true });
     }
-    expect(isCanonicalCreatorNickname('Amandoka')).toBe(true);
-    expect(isCanonicalCreatorNickname('Amandoka Silva')).toBe(false);
-    expect(isCanonicalCreatorNickname('A.man.doka')).toBe(false);
-    expect(isCanonicalCreatorNickname('amandoka')).toBe(false);
+    for (const name of ['Amandoka', 'Amandoka Magicka', 'Amandoka Mágicka', 'Am4nd0kaM4g1ck4']) {
+      expect(validateNickname(name)).toMatchObject({ valid: false, error: 'reserved' });
+    }
   });
 
   it('supports exact normalized availability checks for a future known-name source', () => {

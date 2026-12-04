@@ -1,7 +1,6 @@
 import { Inject, Injectable, Optional, signal } from '@angular/core';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfile, ProfileImageSelection, validateProfile } from './local-profile';
-import { isCanonicalCreatorNickname, normalizeNickname } from './reserved-nickname';
 import { PROFILE_AVATAR_CATALOG } from './profile-avatars';
 import { LocalAccountService } from './local-account.service';
 
@@ -54,8 +53,6 @@ export class LocalProfileService {
   save(username: string, avatar: string, image: ProfileImageSelection = { source: 'preset' }, identity: { zodiacId: string | null; arcanaId?: string | null } = { zodiacId: this.profile?.zodiacId ?? null, arcanaId: this.profile?.arcanaId ?? null }): LocalProfile {
     const current = this.profile;
     const errors = validateProfile(username, avatar, {
-      allowReservedNickname: current?.creatorIdentity === 'creator'
-        && normalizeNickname(username) === normalizeNickname(current.username),
       imageSelection: image,
       zodiacId: identity.zodiacId,
       requireZodiac: true,
@@ -91,7 +88,7 @@ export class LocalProfileService {
 
   updateImage(avatar: string, image: ProfileImageSelection): LocalProfile | null {
     const current = this.profile;
-    if (!current || Object.keys(validateProfile(current.username, avatar, { allowReservedNickname: true, imageSelection: image, allowLegacyAvatar: false })).length) return null;
+    if (!current || Object.keys(validateProfile(current.username, avatar, { imageSelection: image, allowLegacyAvatar: false })).length) return null;
     const updated: LocalProfile = {
       ...current,
       avatar,
@@ -130,7 +127,7 @@ export class LocalProfileService {
       ...value,
       profileVersion: 2,
       avatarSource: 'preset',
-      creatorIdentity: isCanonicalCreatorNickname(value['username'] as string) ? 'creator' : null,
+      creatorIdentity: null,
     } as LocalProfile;
     return migrated;
   }
@@ -147,7 +144,7 @@ export class LocalProfileService {
     return typeof value['username'] === 'string'
       && typeof value['avatar'] === 'string'
       && typeof value['createdAt'] === 'string'
-      && Object.keys(validateProfile(value['username'], value['avatar'], { allowReservedNickname: true, allowLegacyAvatar: true })).length === 0
+      && Object.keys(validateProfile(value['username'], value['avatar'], { allowLegacyAvatar: true })).length === 0
       && !Number.isNaN(Date.parse(value['createdAt']));
   }
 

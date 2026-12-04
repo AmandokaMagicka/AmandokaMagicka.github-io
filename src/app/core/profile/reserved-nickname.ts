@@ -33,11 +33,6 @@ export function normalizeNickname(value: string): string {
   return mapped.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1');
 }
 
-/** Exact legacy nickname check used only when migrating the pre-existing creator record. */
-export function isCanonicalCreatorNickname(value: string): boolean {
-  return typeof value === 'string' && value.trim() === 'Amandoka';
-}
-
 export function isReservedCreatorNickname(value: string): boolean {
   const normalized = normalizeNickname(value);
   if (!normalized) return false;
@@ -47,7 +42,7 @@ export function isReservedCreatorNickname(value: string): boolean {
 /** Supports future availability checks using a caller-provided set of known nicknames. */
 export function validateNickname(
   nickname: string,
-  options: { existingNicknames?: readonly string[]; allowReservedCreator?: boolean } = {},
+  options: { existingNicknames?: readonly string[] } = {},
 ): NicknameValidation {
   if (typeof nickname !== 'string' || nickname.trim().length === 0) return { valid: false, normalized: '', error: 'required' };
   const trimmed = nickname.trim();
@@ -55,7 +50,7 @@ export function validateNickname(
   if ([...trimmed].length < 2 || [...trimmed].length > 24 || normalized.length === 0) {
     return { valid: false, normalized, error: 'length' };
   }
-  if (!options.allowReservedCreator && isReservedCreatorNickname(trimmed)) return { valid: false, normalized, error: 'reserved' };
+  if (isReservedCreatorNickname(trimmed)) return { valid: false, normalized, error: 'reserved' };
   if (options.existingNicknames?.some((name) => normalizeNickname(name) === normalized)) {
     return { valid: false, normalized, error: 'taken' };
   }

@@ -7,7 +7,7 @@ app-root { display:block; min-height:100vh; }
 .brand-copy strong { font:500 1.1rem var(--font-display); letter-spacing:.02em; }
 .brand-copy small { color:var(--bronze); font-size:.55rem; letter-spacing:.3em; }
 .primary-nav { display:flex; align-items:center; gap:.25rem; }
-.primary-nav a { display:flex; align-items:center; gap:.5rem; min-height:44px; padding:.6rem .9rem; color:var(--text-muted); text-decoration:none; border-radius:5px; font-size:.82rem; transition:color .15s,background .15s; white-space:nowrap; }
+.primary-nav a { display:flex; align-items:center; gap:.5rem; min-height:44px; padding:.6rem .9rem; color:var(--text-muted); text-decoration:none; border-radius:5px; font-size:.82rem; transition:color .2s ease,background .2s ease; white-space:nowrap; }
 .primary-nav a span { color:var(--bronze); font-size:1rem; }
 .primary-nav a:hover,.primary-nav a.active { color:var(--ivory); background:rgba(110,74,142,.2); }
 .primary-nav a.active { box-shadow:inset 0 -2px var(--ritual-amethyst); }
@@ -84,3 +84,5 @@ app-root { display:block; min-height:100vh; }
 @media(prefers-reduced-motion:reduce) { .achievement-toast { animation:none; }.primary-nav a,.user-menu-trigger { transition:none; }.user-menu-panel { animation:none; } }
 @media(max-width:680px) { .site-header .brand { min-width:0; }.site-header .guest-actions,.site-header .user-header { min-width:0; gap:.25rem; }.site-header .guest-actions button { padding-inline:.42rem; font-size:.66rem; }.site-header .primary-nav { width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr)); }.site-header .primary-nav a { min-width:0; white-space:normal; overflow-wrap:anywhere; text-align:center; line-height:1.2; padding-inline:.12rem; } }
 @media(max-width:360px) { .header-nickname { max-width:5.5rem; font-size:.65rem; }.user-menu-trigger { gap:.3rem; padding-inline:.3rem; }.user-header { gap:.18rem; }.notification-button { width:31px; min-height:31px; } }
+
+.notification-button { position:relative; display:grid; place-items:center; color:#d5b66b; transition:filter .2s ease, box-shadow .2s ease; }.notification-button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }.notification-button:hover { filter:drop-shadow(0 0 5px rgba(213,182,107,.55)); box-shadow:0 0 10px rgba(213,182,107,.2); }.notification-count { position:absolute; top:2px; right:2px; min-width:14px; height:14px; padding:0 3px; display:grid; place-items:center; border-radius:99px; background:#8f263b; color:#fff4e6; font:600 .58rem/1 sans-serif; }

@@ -50,8 +50,9 @@ body { background: radial-gradient(ellipse at 78% 3%,rgba(53,35,68,.24),transpar
 .brand-mark { display:block; width:44px; height:44px; object-fit:contain; }
 .brand-copy strong { letter-spacing:.035em; }
 .sidebar-rule { background:linear-gradient(90deg,transparent,rgba(212,180,119,.36),transparent); }
-.primary-nav a { border-left:2px solid transparent; }
-.primary-nav a.active { background:linear-gradient(90deg,rgba(110,74,142,.24),rgba(53,35,68,.08)); border-left-color:var(--gold-light); box-shadow:inset 1px 0 rgba(212,180,119,.16); }
+.primary-nav a { position:relative; border-left:0; }
+.primary-nav a.active { background:linear-gradient(90deg,rgba(110,74,142,.24),rgba(53,35,68,.08)); box-shadow:none; }
+.primary-nav a.active::after { content:''; position:absolute; height:2px; width:58%; bottom:0; left:21%; background:var(--gold-light); border-radius:2px; }
 .topbar { background:rgba(13,11,19,.72); border-bottom-color:rgba(176,141,87,.2); }
 .guest-actions button,.notification-button,.user-menu summary { border-color:rgba(176,141,87,.35); background:linear-gradient(135deg,#201c25,#17151b); }
 .guest-actions .create-profile-button { color:var(--gold-light); border-color:rgba(212,180,119,.68); background:linear-gradient(135deg,rgba(53,35,68,.64),rgba(28,27,35,.9)); }

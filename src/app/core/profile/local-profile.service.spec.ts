@@ -49,7 +49,7 @@ describe('LocalProfileService', () => {
     expect(service.save('Morgana', 'neutral', undefined, { zodiacId: 'zodiac-aries' }).zodiacId).toBe('zodiac-aries');
   });
 
-  it('migrates the existing canonical Amandoka profile without changing its data and protects its title on edits', () => {
+  it('migrates existing legacy data without granting the reserved creator identity', () => {
     const legacy = { username: 'Amandoka', avatar: 'moon', createdAt: '2025-04-03T12:00:00.000Z' };
     storage.set('amandoka-magicka.local-profile', legacy);
 
@@ -58,14 +58,14 @@ describe('LocalProfileService', () => {
       ...legacy,
       profileVersion: 2,
       avatarSource: 'preset',
-      creatorIdentity: 'creator',
+      creatorIdentity: null,
     });
     expect(storage.get('amandoka-magicka.local-profile')).toEqual(migrated);
 
-    const edited = service.save('Amandoka', 'moon', undefined, { zodiacId: 'zodiac-leo' });
-    expect(edited.createdAt).toBe(legacy.createdAt);
-    expect(edited.creatorIdentity).toBe('creator');
-    expect(edited.avatar).toBe('moon');
+    expect(() => service.save('Amandoka', 'moon', undefined, { zodiacId: 'zodiac-leo' })).toThrow('Perfil inválido.');
+    expect(service.profile?.createdAt).toBe(legacy.createdAt);
+    expect(service.profile?.creatorIdentity).toBeNull();
+    expect(service.profile?.avatar).toBe('moon');
   });
 
   it('does not grant the creator identity to a new profile or a legacy nickname imitation', () => {
