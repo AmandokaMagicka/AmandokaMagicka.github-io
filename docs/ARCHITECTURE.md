@@ -115,3 +115,7 @@ Talentos expõem categoria, pré-requisitos, repetibilidade e benefícios penden
 ## F04-D — distribuição e projeções de atributos
 
 O motor puro `src/engine/characters/ability-distribution.ts` coordena métodos de criação sem replicar regras: array e distribuição aleatória passam por F03-A/F02, point-buy reutiliza custos F03-A e aumentos de antecedente usam o contrato F04-C/F03-A. O método e o pool aleatório são persistidos no personagem; leitura valida apenas os dados salvos e nunca rola novamente. Scores base/modificações permanecem a fonte de verdade; efetivos e derivados são projeções dos motores F03. A validação do agregado já aciona os contratos de atributos para multiclasse e talentos.
+
+## F04-E — concessões rastreadas
+
+O motor de personagem mantém escolhas de proficiência separadas das concessões efetivas. CharacterService reconcilia fontes de classe, espécie, antecedente, talento e subclasse antes da validação/persistência; concessões não geridas permanecem intactas. Conclusão valida todas as escolhas obrigatórias de F04-E e os contratos F03-B/C seguem calculando proficiência efetiva, perícias, salvaguardas e Percepção passiva.

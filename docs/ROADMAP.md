@@ -21,7 +21,7 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F04-B | Escolha de classe e espécie | Concluída — referências F03-G validadas, classes limitadas ao suporte F03, subclasses por classe/ nível e pré-requisitos SRD de multiclasse; sem interface ou concessões automáticas; 347 testes, TypeScript, build e `git diff --check` aprovados |
 | F04-C | Antecedentes, talentos e idiomas | Concluída — quatro antecedentes com benefícios estruturados por IDs F03-G, talentos categorizados/pré-requisitos/repetibilidade validados, idiomas Standard/Rare e fontes preservadas; 354 testes, TypeScript, build Pages e `git diff --check` aprovados em worktree limpa baseada na baseline `1d12e86` |
 | F04-D | Distribuição de atributos | Concluída — 241 testes dos motores em 14 arquivos, TypeScript app/spec, build Pages e git diff --check aprovados; cinco falhas preexistentes de Perfil/Home registradas como pendências independentes |
-| F04-E | Perícias e proficiências | Planejada |
+| F04-E | Perícias e proficiências | Em andamento — concessões por classe/origem, escolhas rastreadas e validação integrada ao agregado; 245 testes de motores, TypeScript, build Pages e diff-check aprovados; suíte global sem regressões (5 falhas preexistentes); integração/deploy pendentes |
 | F04-F | Equipamentos iniciais | Planejada |
 | F04-G | Magias iniciais | Planejada |
 | F04-H | Nome, identidade e história | Planejada |
