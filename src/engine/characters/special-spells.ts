@@ -229,10 +229,12 @@ export function wildShapeMaximum(druidLevel: number): number { return druidLevel
 /** Reconciles feature-derived spells by provenance, preserving selections from every other source. */
 export function reconcileSpecialSpellGrants(
   current: readonly CharacterSpell[], rules: readonly SpecialSpellGrantRule[], choices: Readonly<Record<string, readonly CharacterSpell[]>>,
-  spellCatalog: readonly CatalogRecord[], characterLevel: number,
+  spellCatalog: readonly CatalogRecord[], characterLevel: number, allowIncomplete = false,
 ): CharacterSpell[] {
   if (!Number.isInteger(characterLevel) || characterLevel < 1 || characterLevel > 20) throw new SpecialSpellGrantError('Nível do personagem inválido.');
-  const retained = current.filter(item => !item.source.id.startsWith('grant:'));
+  const completedChoiceSources = new Set(rules.filter(rule => (choices[rule.source.id]?.length ?? 0) === (rule.choices?.count ?? 0))
+    .map(rule => `choice:${rule.source.id}`));
+  const retained = current.filter(item => !item.source.id.startsWith('grant:') && !completedChoiceSources.has(item.source.id));
   const result = [...retained];
   const byId = new Map(spellCatalog.map(record => [record.id, record]));
   for (const rule of rules) {
@@ -244,7 +246,9 @@ export function reconcileSpecialSpellGrants(
     if (!(ABILITY_NAMES as readonly string[]).includes(rule.castingAbility) && (rule.castingAbility !== 'choose'
       || !rule.abilityChoices?.length || rule.abilityChoices.some(a => !(ABILITY_NAMES as readonly string[]).includes(a)))) throw new SpecialSpellGrantError('Atributo de conjuração da concessão inválido.');
     const chosen = choices[rule.source.id] ?? [];
-    if (chosen.length !== (rule.choices?.count ?? 0)) throw new SpecialSpellGrantError(`A concessão ${rule.source.name} exige ${rule.choices?.count ?? 0} escolha(s).`);
+    const requiredChoices = rule.choices?.count ?? 0;
+    if (chosen.length > requiredChoices || chosen.length !== requiredChoices && !allowIncomplete) throw new SpecialSpellGrantError(`A concessão ${rule.source.name} exige ${requiredChoices} escolha(s).`);
+    if (rule.castingAbility === 'choose' && chosen.some(choice => choice.ability !== chosen[0]?.ability)) throw new SpecialSpellGrantError(`${rule.source.name} exige o mesmo atributo de conjuração em todas as escolhas.`);
     const generated: CharacterSpell[] = [];
     for (const spellId of rule.spellIds ?? []) generated.push(createGrant(rule, spellId, rule.castingAbility === 'choose' ? rule.abilityChoices![0] : rule.castingAbility, byId));
     for (const choice of chosen) {
@@ -257,6 +261,7 @@ export function reconcileSpecialSpellGrants(
       if (choice.spellList && Array.isArray(catalogClasses) && !catalogClasses.some(item => typeof item === 'object' && item !== null && normalize(String((item as Record<string, unknown>)['name'])) === normalize(choice.spellList!))) throw new SpecialSpellGrantError(`${record.name} não pertence à lista ${choice.spellList}.`);
       if (rule.castingAbility === 'choose' && !rule.abilityChoices!.includes(choice.ability)) throw new SpecialSpellGrantError(`Atributo de conjuração inválido para ${rule.source.name}.`);
       if (rule.castingAbility !== 'choose' && choice.ability !== rule.castingAbility) throw new SpecialSpellGrantError(`${rule.source.name} usa ${rule.castingAbility} como atributo de conjuração.`);
+      if (chosen.length !== requiredChoices) continue;
       generated.push({ spell: { id: record.id, category: 'spells' }, kind: 'feature', source: { id: `grant:${rule.source.id}`, name: rule.source.name },
         ability: choice.ability, ...(choice.spellList ? { spellList: choice.spellList } : {}),
         ...(rule.alwaysPrepared && (!rule.alwaysPreparedLevels || rule.alwaysPreparedLevels.includes(level)) ? { alwaysPrepared: true } : {}),

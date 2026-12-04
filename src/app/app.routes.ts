@@ -4,6 +4,7 @@ import { HomePage } from './features/home/home-page';
 import { ProfilePage } from './features/profile/profile-page';
 import { DicePage } from './features/dice/dice-page';
 import { LegacyPage } from './features/home/legacy-page';
+import { characterCreatorSessionGuard } from './features/characters/character-creator.guard';
 
 export const routes: Routes = [
   { path: '', component: HomePage, title: 'Início | Amandoka Magicka' },
@@ -11,5 +12,7 @@ export const routes: Routes = [
   { path: 'legado', component: LegacyPage, title: 'Seu legado | Amandoka Magicka' },
   { path: 'perfil', component: ProfilePage, title: 'Perfil local | Amandoka Magicka' },
   { path: 'dados', component: DicePage, title: 'Dados & rolagens | Amandoka Magicka' },
+  { path: 'personagens/criar', loadComponent: () => import('./features/characters/character-creator-page').then((page) => page.CharacterCreatorPage),
+    canActivate: [characterCreatorSessionGuard], title: 'Criar personagem | Amandoka Magicka' },
   { path: '**', redirectTo: '' },
 ];

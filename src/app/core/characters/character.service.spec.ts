@@ -187,6 +187,20 @@ describe('CharacterService (F04-A)', () => {
     expect(changed.resources.find(resource=>resource.id==='spell-slot:standard:1')?.current).toBe(2);
   });
 
+  it('persists incomplete Magic Initiate choices in drafts and reconciles them into grants when completed', async () => {
+    const draft = await service.createDraft('Mira');
+    const source = { id:'choice:feat:magic-initiate:Wizard', name:'Magic Initiate (Wizard)' };
+    const partial = await service.update(draft.id, { feats:[{id:'feats.magic-initiate',category:'feats',choices:{spellList:'Wizard'}}], spellSelections:[
+      {spell:{id:'spells.light',category:'spells'},kind:'cantrip',source,ability:'intelligence',spellList:'Wizard'},
+      {spell:{id:'spells.mage-hand',category:'spells'},kind:'cantrip',source,ability:'intelligence',spellList:'Wizard'},
+    ] });
+    expect(partial.spellSelections?.map(item=>item.source.id)).toEqual([source.id,source.id]);
+    const complete = await service.update(draft.id, { spellSelections:[...(partial.spellSelections??[]),
+      {spell:{id:'spells.shield',category:'spells'},kind:'feature',source,ability:'intelligence',spellList:'Wizard'}] });
+    expect(complete.spellSelections?.filter(item=>item.source.id==='grant:feat:magic-initiate:Wizard')).toHaveLength(3);
+    expect(complete.spellSelections?.find(item=>item.spell.id==='spells.shield')).toMatchObject({alwaysPrepared:true,freeCasting:{maximum:1,current:1}});
+  });
+
   it('integrates Wizard Spell Mastery choices and removes the grant when the Wizard level drops below 18', async () => {
     const draft = await service.createDraft('Mira');
     const updated = await service.update(draft.id, { classProgression:[{classId:'classes.wizard',levels:18}], spellSelections:[

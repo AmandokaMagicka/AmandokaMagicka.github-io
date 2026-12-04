@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CatalogCategory, CatalogFile, validateCatalogFile, validateCatalogManifest } from '../catalog/catalog-types';
 import { ProficiencyGrant } from '../rules/proficiencies';
+import { createAbilityScoreSet } from '../rules/abilities';
 import { CharacterCatalogIndex, createCharacterDraft, validateCharacter } from './character';
 import { getCharacterProficiencyChoiceRules } from './proficiencies';
 import { auditEquipmentCatalogs, getCharacterInventorySummary, getCharacterStartingEquipmentOptions,
-  reconcileCharacterStartingEquipment, selectCharacterStartingEquipment, setCharacterEquipmentSlot } from './starting-equipment';
+  reconcileCharacterStartingEquipment, selectCharacterStartingEquipment, setCharacterEquipmentSlot, validateCharacterStartingEquipment } from './starting-equipment';
 
 const publicData = (path: string): unknown => {
   const text = readFileSync(join(process.cwd(), 'public', 'data', path), 'utf8');
@@ -64,6 +65,19 @@ describe('F04-F audited SRD catalog integration', () => {
     const packageA = getCharacterStartingEquipmentOptions(character, index).classPackages.find((pack) => pack.id === 'A')!;
     const toolEntry = packageA.items.find((item) => item.choice === 'proficient-tool');
     expect(toolEntry?.options).toEqual([{ category: 'tools', id: 'tools.musical-instrument-lute' }]);
+    const withBackground = { ...character, background: { id: 'backgrounds.acolyte', category: 'backgrounds' as const } };
+    const awarded = selectCharacterStartingEquipment(withBackground, index, { classPackageId: 'A', backgroundPackageId: 'B',
+      classItemChoices: { '2': { category: 'tools', id: 'tools.musical-instrument-lute' } } });
+    expect(awarded.inventory.some((item) => item.item.id === 'tools.musical-instrument-lute')).toBe(true);
+    expect(() => validateCharacterStartingEquipment(awarded, index, true)).not.toThrow();
+  });
+
+  it('derives carrying capacity from the catalog Size trait when a structured size field is absent', () => {
+    const draft = createCharacterDraft('capacity-trait', 'Audit', '2026-12-04T12:00:00.000Z', manifest);
+    const character = { ...draft, species:{id:'species.dragonborn',category:'species' as const}, abilities:createAbilityScoreSet({
+      strength:15,dexterity:10,constitution:10,intelligence:10,wisdom:10,charisma:10,
+    }) };
+    expect(getCharacterInventorySummary(character,index).carryingCapacity).toBe(225);
   });
 
   it('persists and reloads chosen gear and provenance, then replaces draft packages after an origin change', () => {

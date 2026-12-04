@@ -1,0 +1,110 @@
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
+import { TestBed } from '@angular/core/testing';
+import { CharacterRecord } from '../../../engine/characters/character';
+import { CharacterService } from '../../core/characters/character.service';
+import { CharacterCreatorPage } from './character-creator-page';
+import { LocalAccountService } from '../../core/profile/local-account.service';
+import { characterCreatorSessionGuard } from './character-creator.guard';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
+import { CatalogDataService } from '../../core/services/catalog-data.service';
+
+const draft = { id: 'draft-1', name: 'Mira', status: 'draft', updatedAt: '2026-12-04T12:00:00.000Z' } as CharacterRecord;
+
+describe('Character creator route access', () => {
+  it('allows the creator only with an active local session', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: LocalAccountService, useValue: { signedIn: true } }] });
+    expect(TestBed.runInInjectionContext(() => characterCreatorSessionGuard({} as ActivatedRouteSnapshot, { url: '/personagens/criar' } as RouterStateSnapshot))).toBe(true);
+  });
+
+  it('redirects guests to the home page and keeps the requested destination', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: LocalAccountService, useValue: { signedIn: false } }] });
+    const result = TestBed.runInInjectionContext(() => characterCreatorSessionGuard({} as ActivatedRouteSnapshot, { url: '/personagens/criar' } as RouterStateSnapshot));
+    expect(result instanceof UrlTree).toBe(true);
+    const router = TestBed.inject(Router);
+    expect(router.serializeUrl(result as UrlTree)).toContain('returnTo=%2Fpersonagens%2Fcriar');
+  });
+});
+
+describe('CharacterCreatorPage', () => {
+  let drafts: CharacterRecord[];
+  let service: { list: ReturnType<typeof vi.fn>; createDraft: ReturnType<typeof vi.fn>; save: ReturnType<typeof vi.fn>; update: ReturnType<typeof vi.fn>; complete: ReturnType<typeof vi.fn> };
+  let navigation: ReturnType<typeof vi.fn>;
+  let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+
+  beforeEach(async () => {
+    drafts = [draft];
+    service = {
+      list: vi.fn().mockImplementation(async () => drafts),
+      createDraft: vi.fn().mockImplementation(async (name: string) => ({ ...draft, id: 'new-draft', name })),
+      save: vi.fn().mockImplementation(async (record: CharacterRecord) => record),
+      update: vi.fn().mockImplementation(async (_id: string, changes: Partial<CharacterRecord>) => ({ ...draft, ...changes })),
+      complete: vi.fn(),
+    };
+    navigation = vi.fn().mockResolvedValue(true);
+    queryParams = new BehaviorSubject(convertToParamMap({}));
+    await TestBed.configureTestingModule({
+      imports: [CharacterCreatorPage],
+      providers: [
+        { provide: CharacterService, useValue: service },
+        { provide: CatalogDataService, useValue: { loadBundle: vi.fn().mockResolvedValue({ manifest: { sourceVersion: 'test' }, catalogs: new Map() }) } },
+        { provide: ActivatedRoute, useValue: { queryParamMap: queryParams.asObservable(), snapshot: { queryParamMap: convertToParamMap({}) } } },
+        { provide: Router, useValue: { navigate: navigation } },
+      ],
+    }).compileComponents();
+  });
+
+  it('lists resumable drafts and opens the staged flow when one is selected', async () => {
+    const fixture = TestBed.createComponent(CharacterCreatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(fixture.componentInstance.drafts).toEqual([draft]);
+    expect(element.querySelector('.draft-list')?.textContent).toContain('Mira');
+    element.querySelector<HTMLButtonElement>('.resume-action')?.click();
+    fixture.detectChanges();
+    expect(element.querySelector('.wizard-shell')).not.toBeNull();
+    expect(element.querySelectorAll('.step-tab')).toHaveLength(8);
+    expect(navigation).toHaveBeenCalledWith([], expect.objectContaining({ queryParams: { draft: 'draft-1', step: 1 } }));
+  });
+
+  it('creates a draft, saves before navigating and opens the stage form', async () => {
+    const fixture = TestBed.createComponent(CharacterCreatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    await page.startDraft();
+    expect(service.createDraft).toHaveBeenCalledWith('Novo personagem');
+    await page.goToStep(2);
+    fixture.detectChanges();
+    expect(page.activeStep).toBe(2);
+    expect(service.save).toHaveBeenCalledWith(expect.objectContaining({ id: 'new-draft' }));
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Espécie e classe');
+    await page.saveDraft();
+    expect(service.save).toHaveBeenCalledWith(expect.objectContaining({ id: 'new-draft' }));
+    expect(page.saveMessage).toContain('Rascunho salvo');
+  });
+
+  it('renders each of the seven F04-I.2–I.8 forms inside the existing wizard', async () => {
+    const fixture = TestBed.createComponent(CharacterCreatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    await page.resumeDraft(draft);
+    fixture.detectChanges();
+    const expected = ['Espécie e classe', 'Antecedente, talentos e idiomas', 'Distribuição de atributos', 'Perícias e proficiências',
+      'Equipamentos iniciais', 'Seleção de magias', 'Revisão'];
+    for (let index = 0; index < expected.length; index++) {
+      await page.goToStep(index + 2);
+      fixture.detectChanges();
+      expect((fixture.nativeElement as HTMLElement).querySelector('.wizard-shell'), `stage ${index + 2}, active draft ${String(page.activeDraft?.id)}`).not.toBeNull();
+      expect((fixture.nativeElement as HTMLElement).querySelector('.step-panel h2')?.textContent?.trim()).toBe(expected[index]);
+    }
+  });
+});

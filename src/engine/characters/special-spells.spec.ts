@@ -23,6 +23,17 @@ describe('F04-G.6 special spell grants', () => {
     expect(() => reconcileSpecialSpellGrants([], [rule], {'species:lineage':[]}, catalog, 3)).toThrow('exige 1 escolha');
   });
 
+  it('preserves valid partial feat choices on drafts and grants spells once all choices are complete', () => {
+    const rule: SpecialSpellGrantRule = { source:{id:'feat:magic-initiate:Wizard',name:'Magic Initiate (Wizard)'}, choices:{count:3,spellLists:['Wizard'],levels:[0,1],allowCantrips:true}, castingAbility:'choose', abilityChoices:['intelligence','wisdom','charisma'], alwaysPrepared:true, alwaysPreparedLevels:[1] };
+    const partial = [selection('spells.light','intelligence'), selection('spells.mage-hand','intelligence')].map(item => ({...item,source:{id:'choice:feat:magic-initiate:Wizard',name:'Magic Initiate (Wizard)'} }));
+    expect(reconcileSpecialSpellGrants(partial,[rule],{'feat:magic-initiate:Wizard':partial},catalog,1,true)).toEqual(partial);
+    expect(() => reconcileSpecialSpellGrants(partial,[rule],{'feat:magic-initiate:Wizard':partial},catalog,1)).toThrow('exige 3 escolha(s)');
+    const all=[...partial,{...selection('spells.shield','intelligence'),source:partial[0].source}];
+    expect(reconcileSpecialSpellGrants(all,[rule],{'feat:magic-initiate:Wizard':all},catalog,1,true).map(item=>item.source.id))
+      .toEqual(['grant:feat:magic-initiate:Wizard','grant:feat:magic-initiate:Wizard','grant:feat:magic-initiate:Wizard']);
+    expect(() => reconcileSpecialSpellGrants([...all,all[0]],[rule],{'feat:magic-initiate:Wizard':[...all,all[0]]},catalog,1,true)).toThrow('exige 3 escolha(s)');
+  });
+
   it('keeps grants from distinct sources for the same spell, drops stale grants, and rejects duplicates per source', () => {
     const a: SpecialSpellGrantRule = {source:{id:'subclass:one',name:'Subclass One'},spellIds:['spells.shield'],castingAbility:'intelligence',alwaysPrepared:true};
     const b: SpecialSpellGrantRule = {source:{id:'species:two',name:'Species Two'},spellIds:['spells.shield'],castingAbility:'charisma',freeCasting:{maximum:1,recovery:'longRest',canUseSpellSlots:true}};

@@ -85,8 +85,8 @@ export function selectCharacterStartingEquipment(
   const classPackage = options.classPackages.find((item) => item.id === selection?.classPackageId);
   const backgroundPackage = options.backgroundPackages.find((item) => item.id === selection?.backgroundPackageId);
   if (!classPackage || !backgroundPackage) throw new StartingEquipmentError('Pacote de classe ou antecedente inválido.', 'invalid-choice');
-  const classItems = resolvePackage(classPackage, selection.classItemChoices ?? {}, index);
-  const backgroundItems = resolvePackage(backgroundPackage, selection.backgroundItemChoices ?? {}, index);
+  const classItems = resolvePackage(classPackage, selection.classItemChoices ?? {}, index, character);
+  const backgroundItems = resolvePackage(backgroundPackage, selection.backgroundItemChoices ?? {}, index, character);
   const classRecord = index.catalogs.get('classes')?.records.find((record) => CLASS_SOURCE(record.id) === options.classSourceId)!;
   const backgroundRecord = index.catalogs.get('backgrounds')?.records.find((record) => BACKGROUND_SOURCE(record.id) === options.backgroundSourceId)!;
   const classSource = { id: options.classSourceId, name: classRecord.name };
@@ -235,7 +235,11 @@ export function getCharacterInventorySummary(character: CharacterRecord, index: 
   const strength = character.abilities ? effectiveAbilityScore(character.abilities.strength) : null;
   const species = character.species ? index.catalogs.get('species')?.records.find((record) => record.id === character.species!.id) : undefined;
   const sizeValue = species?.mechanics['size'];
-  const sizeName = isRecord(sizeValue) ? sizeValue['name'] : typeof sizeValue === 'string' ? sizeValue : undefined;
+  const sizeTrait = Array.isArray(species?.mechanics['traits'])
+    ? (species!.mechanics['traits'] as unknown[]).find(item => isRecord(item) && String(item['name']).toLowerCase() === 'size') : undefined;
+  const sizeDescription = isRecord(sizeTrait) && typeof sizeTrait['desc'] === 'string' ? sizeTrait['desc'] : '';
+  const traitSize = sizeDescription.match(/\b(tiny|small|medium|large|huge|gargantuan)\b/i)?.[1];
+  const sizeName = isRecord(sizeValue) ? sizeValue['name'] : typeof sizeValue === 'string' ? sizeValue : traitSize;
   const multiplier = sizeName === 'Tiny' ? 7.5 : sizeName === 'Large' ? 30 : sizeName === 'Huge' ? 60 : sizeName === 'Gargantuan' ? 120 : sizeName === 'Small' || sizeName === 'Medium' ? 15 : null;
   const capacity = strength !== null && multiplier !== null ? strength * multiplier : null;
   return { items, carriedWeight, coinWeight, totalWeight, carryingCapacity: capacity,
@@ -328,13 +332,14 @@ function readClassPackages(record: CatalogRecord, index: CharacterCatalogIndex, 
   return packages;
 }
 
-function resolvePackage(pack: EquipmentPackage, selections: Readonly<Record<string, CharacterCatalogReference>>, index: CharacterCatalogIndex): CharacterInventoryItem[] {
+function resolvePackage(pack: EquipmentPackage, selections: Readonly<Record<string, CharacterCatalogReference>>, index: CharacterCatalogIndex,
+  character?: CharacterRecord): CharacterInventoryItem[] {
   const expectedKeys = new Set<string>(); const items: CharacterInventoryItem[] = [];
   pack.items.forEach((entry, itemIndex) => {
     let ref = entry.item;
     if (entry.options || entry.choice) {
       const key = String(itemIndex); expectedKeys.add(key); const selected = selections[key];
-      const choices = entry.options ?? resolveDynamicChoice(entry.choice!, index);
+      const choices = entry.options ?? resolveDynamicChoice(entry.choice!, index, character);
       if (!selected || !choices.some((candidate) => candidate.category === selected.category && candidate.id === selected.id)) {
         throw new StartingEquipmentError(`Escolha um item válido para a opção ${key} do pacote ${pack.id}.`, 'incomplete');
       }
@@ -350,7 +355,7 @@ function resolvePackage(pack: EquipmentPackage, selections: Readonly<Record<stri
 function validatePackageGrant(character: CharacterRecord, index: CharacterCatalogIndex, sourceId: string, pack: EquipmentPackage,
   selections: Readonly<Record<string, CharacterCatalogReference>>): void {
   const sourceItems = character.inventory.filter((item) => item.source?.id === sourceId);
-  const expected = resolvePackage(pack, selections, index);
+  const expected = resolvePackage(pack, selections, index, character);
   const itemKey = (item: CharacterInventoryItem) => `${item.item.category}:${item.item.id}:${item.quantity}:${item.notes ?? ''}`;
   const actualKeys = sourceItems.map(itemKey).sort();
   const expectedKeys = expected.map(itemKey).sort();

@@ -11,6 +11,10 @@ export function reconcileCharacterSpellState(character: CharacterRecord, index: 
     if (!source.startsWith('grant:')) {
       if (source.startsWith('class:')) return progression.some(item => `class:${item.classId}` === source);
       if (source.startsWith('subclass:')) return progression.some(item => `subclass:${item.subclassId}` === source);
+      if (source.startsWith('choice:feat:magic-initiate:')) {
+        const list = source.slice('choice:feat:magic-initiate:'.length);
+        return character.feats.some(feat => feat.id === 'feats.magic-initiate' && feat.choices?.spellList === list);
+      }
       return true;
     }
     const grant = source.slice('grant:'.length);
@@ -37,10 +41,11 @@ export function reconcileCharacterSpellState(character: CharacterRecord, index: 
     for (const rule of rules) {
       const list = rule.choices!.spellLists[0];
       choiceMap[rule.source.id] = selections.filter(item => item.spellList === list
-        && (item.source.id === `grant:${rule.source.id}` || item.source.id === rule.source.id || item.source.id === 'grant:feat:magic-initiate'));
+        && (item.source.id === `grant:${rule.source.id}` || item.source.id === rule.source.id || item.source.id === 'grant:feat:magic-initiate'
+          || item.source.id === `choice:${rule.source.id}`));
     }
     selections = reconcileSpecialSpellGrants(selections, rules, choiceMap, index.catalogs.get('spells')?.records ?? [],
-      Math.max(1, character.classProgression.reduce((sum,item)=>sum+item.levels,0)));
+      Math.max(1, character.classProgression.reduce((sum,item)=>sum+item.levels,0)), character.status === 'draft');
   }
   const subclassGrants = deriveSubclassSpellGrants(progression, index.catalogs.get('subclasses')?.records ?? [], index.catalogs.get('spells')?.records ?? []);
   selections = [...selections.filter(item => !item.source.id.startsWith('grant:subclass:'))];
