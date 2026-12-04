@@ -246,3 +246,5 @@ Completed and published as commit e78aff8 on main. Proficiency grant and choice 
 ## Leque de cartas na home (2026-12-04)
 
 A home foi atualizada para apresentar cinco cartas de tarô completas em leque no cartão de identidade mística. As cartas usam o componente compartilhado e ilustrações locais, com adaptação de escala e sobreposição em telas estreitas. As alterações visuais foram publicadas junto com os demais ajustes pendentes após a aprovação da Criadora.
+
+Home tarot fan CSS is now in the global stylesheet under `.tarot-fan` / `.fan-card` namespaced selectors so the component remains under Angular's 8 kB hard CSS budget without changing the design. Validation after integration with F04-E: full suite 369/369 in 34 files; production build exit 0. Remaining budget warnings: initial bundle 579.09 kB/500 kB recommended, Home component CSS 7.81 kB/4 kB recommended, Seu Legado CSS 7.91 kB/4 kB recommended; all are below their 8 kB hard component ceiling. `git diff --check` passes with LF/CRLF notices.
