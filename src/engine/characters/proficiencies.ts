@@ -22,6 +22,10 @@ const CLASS: Record<string, { skills: number; options: readonly SkillName[] | 'a
   wizard: { skills: 2, options: ['arcana','history','insight','investigation','medicine','religion'], weapons: ['simple'], armor: [] },
 };
 const SAVE_NAMES: Record<string, readonly string[]> = { barbarian:['strength','constitution'], bard:['dexterity','charisma'], cleric:['wisdom','charisma'], druid:['intelligence','wisdom'], fighter:['strength','constitution'], monk:['strength','dexterity'], paladin:['wisdom','charisma'], ranger:['strength','dexterity'], rogue:['dexterity','intelligence'], sorcerer:['constitution','charisma'], warlock:['wisdom','charisma'], wizard:['intelligence','wisdom'] };
+export const ARTISAN_TOOL_CATALOG_IDS: ReadonlySet<string> = new Set(['tools.alchemists-supplies','tools.brewers-supplies','tools.calligraphers-supplies','tools.carpenters-tools',
+  'tools.cartographers-tools','tools.cobblers-tools','tools.cooks-utensils','tools.glassblowers-tools','tools.jewelers-tools',
+  'tools.leatherworkers-tools','tools.masons-tools','tools.painters-supplies','tools.potters-tools','tools.smiths-tools',
+  'tools.tinkers-tools','tools.weavers-tools','tools.woodcarvers-tools']);
 const ID_TO_SKILL: Record<string,string> = Object.fromEntries(SKILLS.map((s)=>[s,s]));
 
 /** Enumerates player-choice obligations from selected sources; fixed class traits are projected separately. */
@@ -32,7 +36,8 @@ export function getCharacterProficiencyChoiceRules(character: CharacterRecord, i
     const initial=i===0; const src=`class:${progress.classId}`;
     if(initial || key==='bard' || key==='rogue' || key==='ranger') rules.push({sourceId:src+':skills',kind:'skill',count:initial?cls.skills:1,options:initial?cls.options:cls.options});
     if((initial && cls.tools)||(key==='bard'&&!initial)) {
-      const toolOptions=cls.toolOptions?.length?cls.toolOptions:(index.catalogs.get('tools')?.records.filter(t=>key==='bard'?t.id.startsWith('tools.musical-instrument-'):t.id.startsWith('tools.musical-instrument-')||t.name.includes(' Supplies (')).map(t=>t.id)??[]);
+      const toolOptions=cls.toolOptions?.length?cls.toolOptions:(index.catalogs.get('tools')?.records.filter(t=>t.id.startsWith('tools.musical-instrument-')
+        || key==='monk'&&ARTISAN_TOOL_CATALOG_IDS.has(t.id)).map(t=>t.id)??[]);
       rules.push({sourceId:src+':tools',kind:'tool',count:initial?cls.tools!:1,options:toolOptions});
     }
     if(key==='barbarian'&&progress.levels>=3) rules.push({sourceId:src+':primal-knowledge',kind:'skill',count:1,options:cls.options});

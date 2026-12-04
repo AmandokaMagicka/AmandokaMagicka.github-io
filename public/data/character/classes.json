@@ -842,7 +842,9 @@
                                           "caster_type":  "NONE",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"weapons","id":"weapons.greataxe"},"quantity":1},{"item":{"category":"weapons","id":"weapons.handaxe"},"quantity":4},{"item":{"category":"equipment","id":"equipment.explorers-pack"},"quantity":1}],"gold":15},{"id":"B","items":[],"gold":75}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
@@ -2125,13 +2127,15 @@
                                           "caster_type":  "FULL",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.leather-armor"},"quantity":1},{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":2},{"choice":"musical-instrument","quantity":1},{"item":{"category":"equipment","id":"equipment.entertainers-pack"},"quantity":1}],"gold":19},{"id":"B","items":[],"gold":90}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=31",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  31
                                    },
                         "relationships":  [
 
@@ -3387,13 +3391,15 @@
                                           "caster_type":  "FULL",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.chain-shirt"},"quantity":1},{"item":{"category":"shields","id":"shields.shield"},"quantity":1},{"item":{"category":"weapons","id":"weapons.mace"},"quantity":1},{"options":[{"category":"equipment","id":"equipment.holy-symbol-amulet"},{"category":"equipment","id":"equipment.holy-symbol-emblem"},{"category":"equipment","id":"equipment.holy-symbol-reliquary"}],"quantity":1},{"item":{"category":"equipment","id":"equipment.priests-pack"},"quantity":1}],"gold":7},{"id":"B","items":[],"gold":110}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=36",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  36
                                    },
                         "relationships":  [
 
@@ -4689,13 +4695,15 @@
                                           "caster_type":  "FULL",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.leather-armor"},"quantity":1},{"item":{"category":"shields","id":"shields.shield"},"quantity":1},{"item":{"category":"weapons","id":"weapons.sickle"},"quantity":1},{"item":{"category":"equipment","id":"equipment.druidic-focus-wooden-staff"},"quantity":1},{"item":{"category":"equipment","id":"equipment.explorers-pack"},"quantity":1},{"item":{"category":"tools","id":"tools.herbalism-kit"},"quantity":1}],"gold":9},{"id":"B","items":[],"gold":50}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=41",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  41
                                    },
                         "relationships":  [
 
@@ -5376,13 +5384,15 @@
                                           "caster_type":  "NONE",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.chain-mail"},"quantity":1},{"item":{"category":"weapons","id":"weapons.greatsword"},"quantity":1},{"item":{"category":"weapons","id":"weapons.flail"},"quantity":1},{"item":{"category":"weapons","id":"weapons.javelin"},"quantity":8},{"item":{"category":"equipment","id":"equipment.dungeoneers-pack"},"quantity":1}],"gold":4},{"id":"B","items":[{"item":{"category":"armor","id":"armor.studded-leather-armor"},"quantity":1},{"item":{"category":"weapons","id":"weapons.scimitar"},"quantity":1},{"item":{"category":"weapons","id":"weapons.shortsword"},"quantity":1},{"item":{"category":"weapons","id":"weapons.longbow"},"quantity":1},{"item":{"category":"equipment","id":"equipment.arrows-20"},"quantity":1},{"item":{"category":"equipment","id":"equipment.quiver"},"quantity":1},{"item":{"category":"equipment","id":"equipment.dungeoneers-pack"},"quantity":1}],"gold":11},{"id":"C","items":[],"gold":155}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=47",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  47
                                    },
                         "relationships":  [
 
@@ -6249,13 +6259,15 @@
                                           "caster_type":  "NONE",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"weapons","id":"weapons.spear"},"quantity":1},{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":5},{"choice":"proficient-tool","quantity":1},{"item":{"category":"equipment","id":"equipment.explorers-pack"},"quantity":1}],"gold":11},{"id":"B","items":[],"gold":50}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=50",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  50
                                    },
                         "relationships":  [
 
@@ -7275,13 +7287,15 @@
                                           "caster_type":  "HALF",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.chain-mail"},"quantity":1},{"item":{"category":"shields","id":"shields.shield"},"quantity":1},{"item":{"category":"weapons","id":"weapons.longsword"},"quantity":1},{"item":{"category":"weapons","id":"weapons.javelin"},"quantity":6},{"options":[{"category":"equipment","id":"equipment.holy-symbol-amulet"},{"category":"equipment","id":"equipment.holy-symbol-emblem"},{"category":"equipment","id":"equipment.holy-symbol-reliquary"}],"quantity":1},{"item":{"category":"equipment","id":"equipment.priests-pack"},"quantity":1}],"gold":9},{"id":"B","items":[],"gold":150}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=53",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  53
                                    },
                         "relationships":  [
 
@@ -8309,13 +8323,15 @@
                                           "caster_type":  "HALF",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.studded-leather-armor"},"quantity":1},{"item":{"category":"weapons","id":"weapons.scimitar"},"quantity":1},{"item":{"category":"weapons","id":"weapons.shortsword"},"quantity":1},{"item":{"category":"weapons","id":"weapons.longbow"},"quantity":1},{"item":{"category":"equipment","id":"equipment.arrows-20"},"quantity":1},{"item":{"category":"equipment","id":"equipment.quiver"},"quantity":1},{"item":{"category":"equipment","id":"equipment.druidic-focus-sprig-of-mistletoe"},"quantity":1},{"item":{"category":"equipment","id":"equipment.explorers-pack"},"quantity":1}],"gold":7},{"id":"B","items":[],"gold":150}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=58",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  58
                                    },
                         "relationships":  [
 
@@ -8938,13 +8954,15 @@
                                           "caster_type":  "NONE",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.leather-armor"},"quantity":1},{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":2},{"item":{"category":"weapons","id":"weapons.shortsword"},"quantity":1},{"item":{"category":"weapons","id":"weapons.shortbow"},"quantity":1},{"item":{"category":"equipment","id":"equipment.arrows-20"},"quantity":1},{"item":{"category":"equipment","id":"equipment.quiver"},"quantity":1},{"item":{"category":"tools","id":"tools.thieves-tools"},"quantity":1},{"item":{"category":"equipment","id":"equipment.burglars-pack"},"quantity":1}],"gold":8},{"id":"B","items":[],"gold":100}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=61",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  61
                                    },
                         "relationships":  [
 
@@ -10201,13 +10219,15 @@
                                           "caster_type":  "FULL",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"weapons","id":"weapons.spear"},"quantity":1},{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":2},{"item":{"category":"equipment","id":"equipment.arcane-focus-crystal"},"quantity":1},{"item":{"category":"equipment","id":"equipment.dungeoneers-pack"},"quantity":1}],"gold":28},{"id":"B","items":[],"gold":50}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=64",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  64
                                    },
                         "relationships":  [
 
@@ -11072,13 +11092,15 @@
                                           "caster_type":  "PACT",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"armor","id":"armor.leather-armor"},"quantity":1},{"item":{"category":"weapons","id":"weapons.sickle"},"quantity":1},{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":2},{"item":{"category":"equipment","id":"equipment.arcane-focus-orb"},"quantity":1},{"item":{"category":"equipment","id":"equipment.book"},"quantity":1,"notes":"Occult lore"},{"item":{"category":"equipment","id":"equipment.scholars-pack"},"quantity":1}],"gold":15},{"id":"B","items":[],"gold":100}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=70",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  70
                                    },
                         "relationships":  [
 
@@ -12222,13 +12244,15 @@
                                           "caster_type":  "FULL",
                                           "primary_abilities":  [
 
-                                                                ]
+                                                                ],
+
+                                          "startingEquipment": [{"id":"A","items":[{"item":{"category":"weapons","id":"weapons.dagger"},"quantity":2},{"item":{"category":"equipment","id":"equipment.arcane-focus-staff"},"quantity":1},{"item":{"category":"equipment","id":"equipment.robe"},"quantity":1},{"item":{"category":"equipment","id":"equipment.book"},"quantity":1,"notes":"Spellbook"},{"item":{"category":"equipment","id":"equipment.scholars-pack"},"quantity":1}],"gold":5},{"id":"B","items":[],"gold":55}]
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",
-                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=28",
+                                       "reference":  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=77",
                                        "section":  "Classes",
-                                       "page":  28
+                                       "page":  77
                                    },
                         "relationships":  [
 

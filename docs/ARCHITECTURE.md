@@ -97,7 +97,7 @@ Esta autenticação é uma camada de teste local, sujeita a alteração pelo pr�
 
 `src/engine/characters` contém modelo, validação, derivação e migração puros, compostos pelos tipos dos motores F02/F03. `CharacterService` exige sessão ativa local e persiste uma coleção mult personagem por conta via `LocalStorageService`, com namespace pela conta e sua data de criação; IDs usados permanecem reservados mesmo após exclusão. `CatalogDataService.loadBundle()` fornece catálogo e manifesto para validar IDs e registrar compatibilidade do snapshot. Rascunhos só ficam jogáveis pela operação validada `complete`; campanhas não são vinculadas nesta etapa.
 
-Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md). F04-A não altera interface, perfil ou imagens. Seleções automáticas por classe/antecedente/talento, efeitos mecânicos, progressão de XP e integração de campanha permanecem pendentes.
+Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md). F04-A não altera interface, perfil ou imagens. Progressão detalhada de XP e integração de campanha permanecem pendentes.
 
 ## F02-R4 — fronteira da física 3D
 `ArcaneDiceTable` encapsula a dependência visual Dice Box e só inicializa após solicitação explícita de rolagem. A página passa a expressão/modo, recebe faces encerradas e encaminha os valores a `resolveDiceRollFromFaces`; fallback chama o motor aleatório normal. Os assets MIT do tema são servidos de `public/assets/dice-box/`, e o caminho via `document.baseURI` atende subdiretórios do GitHub Pages. O bundle e renderer são lazy; não afetam outras rotas.
@@ -110,7 +110,7 @@ Esquema, estados, migração e limites estão em [CHARACTERS.md](CHARACTERS.md).
 
 `src/engine/characters/origins.ts` é TypeScript puro e projeta `mechanics.creation` dos quatro registros de antecedente F03-G em aumentos F03-A, concessões F03-B, talentos de origem e pacotes de equipamento referenciados por ID. `replaceCharacterBackground` remove apenas concessões cuja fonte identifica o antecedente anterior; outros grants permanecem. Idiomas e talentos usam referências de catálogo existentes com proveniência opcional validada pelo agregado `CharacterRecord`.
 
-Talentos expõem categoria, pré-requisitos, repetibilidade e benefícios pendentes. O consumidor valida pré-requisitos de nível, atributos e nomes de features presentes na progressão catalogada. Nenhum efeito de talento, aumento de atributo, benefício por classe/espécie, escolha de ferramenta ou pacote de equipamento é aplicado ao inventário nesta etapa. O registro `languageCategory` diferencia Standard/Rare no catálogo; seleção inicial e concessões adicionais mantêm suas fontes, sem entradas repetidas pelo mesmo idioma.
+Talentos expõem categoria, pré-requisitos, repetibilidade e benefícios pendentes. O consumidor valida pré-requisitos de nível, atributos e nomes de features presentes na progressão catalogada. F04-F aplica pacotes iniciais e referências de itens ao inventário sem executar efeitos de talentos, aumento de atributo ou benefícios gerais de classe/espécie. O registro `languageCategory` diferencia Standard/Rare no catálogo; seleção inicial e concessões adicionais mantêm suas fontes, sem entradas repetidas pelo mesmo idioma.
 
 ## F04-D — distribuição e projeções de atributos
 
@@ -119,3 +119,7 @@ O motor puro `src/engine/characters/ability-distribution.ts` coordena métodos d
 ## F04-E — concessões rastreadas
 
 O motor de personagem mantém escolhas de proficiência separadas das concessões efetivas. CharacterService reconcilia fontes de classe, espécie, antecedente, talento e subclasse antes da validação/persistência; concessões não geridas permanecem intactas. Conclusão valida todas as escolhas obrigatórias de F04-E e os contratos F03-B/C seguem calculando proficiência efetiva, perícias, salvaguardas e Percepção passiva.
+
+## F04-F — equipamento inicial
+
+`src/engine/characters/starting-equipment.ts` modela os pacotes de classe inicial e antecedente sobre os catálogos existentes. A seleção grava itens, quantidades, moedas e proveniência; reconciliar uma mudança de origem em um rascunho remove apenas concessões iniciais obsoletas. Classes adicionadas por multiclasse não dão pacote, e personagens concluídos não recebem outro pacote por alterações posteriores. Inventário inicial, espaços equipados, carga, armadura/escudo, treinamento, impedimentos, propriedades de armas e proficiência de ferramenta são projeções puras. Regras, catálogos e limites estão em [EQUIPMENT.md](EQUIPMENT.md).

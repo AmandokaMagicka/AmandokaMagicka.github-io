@@ -50,7 +50,7 @@
                                },
                      "equipment":  {
                                        "path":  "equipment/equipment.json",
-                                       "count":  99
+                                       "count":  104
                                    },
                      "spells":  {
                                     "path":  "spells/spells.json",

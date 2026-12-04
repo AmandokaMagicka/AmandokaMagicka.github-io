@@ -14,6 +14,9 @@
                                           "ac_base":  2,
                                           "ac_add_dexmod":  false,
                                           "ac_cap_dexmod":  null
+                                      ,
+                                          "weightMilliPounds": 6000,
+                                          "costCopper": 1000
                                       },
                         "source":  {
                                        "documentId":  "srd-5.2.1",

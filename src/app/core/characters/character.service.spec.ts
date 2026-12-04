@@ -165,6 +165,8 @@ describe('CharacterService (F04-A)', () => {
       ],
       feats: [{ category: 'feats', id: 'feats.alert' }],
       languages: ['languages.common', 'languages.elvish', 'languages.dwarvish'].map((id) => ({ category: 'languages' as const, id })),
+      // This fixture represents an already persisted character from before F04-F.
+      startingEquipment: undefined,
       inventory: [{ item: { category: 'equipment', id: 'equipment.adventurers-pack' }, quantity: 1 }],
       hitPoints: createHitPointTrack('fighter', 1),
       armorClassSetup: { base: { kind: 'unarmored' }, modifiers: [] },
