@@ -58,7 +58,7 @@ export class LocalAccountService {
   }
 
   async register(nickname: string, password: string, keepConnected = true): Promise<void> {
-    if (!validateNickname(nickname, { allowReservedCreator: nickname.trim() === 'Amandoka' }).valid) throw new Error('nickname-invalid');
+    if (!validateNickname(nickname).valid) throw new Error('nickname-invalid');
     if (this.findAccount(nickname)) throw new Error('account-exists');
     if (!passwordValid(password)) throw new Error('password-invalid');
     if (!globalThis.crypto?.subtle || !globalThis.crypto.getRandomValues) throw new Error('crypto-unavailable');

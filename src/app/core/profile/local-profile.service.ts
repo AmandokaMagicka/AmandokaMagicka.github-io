@@ -3,7 +3,7 @@ import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalProfile, ProfileImageSelection, validateProfile } from './local-profile';
 import { PROFILE_AVATAR_CATALOG } from './profile-avatars';
 import { LocalAccountService } from './local-account.service';
-import { normalizeNickname } from './reserved-nickname';
+import { isReservedCreatorNickname, normalizeNickname } from './reserved-nickname';
 
 const PROFILE_STORAGE_KEY = 'amandoka-magicka.local-profile';
 const PROFILE_SESSION_KEY = 'amandoka-magicka.local-profile-session';
@@ -54,7 +54,7 @@ export class LocalProfileService {
   save(username: string, avatar: string, image: ProfileImageSelection = { source: 'preset' }, identity: { zodiacId: string | null; arcanaId?: string | null } = { zodiacId: this.profile?.zodiacId ?? null, arcanaId: this.profile?.arcanaId ?? null }): LocalProfile {
     const current = this.profile;
     const errors = validateProfile(username, avatar, {
-      allowReservedNickname: this.accounts?.activeNickname?.trim() === 'Amandoka',
+      allowReservedNickname: false,
       imageSelection: image,
       zodiacId: identity.zodiacId,
       requireZodiac: true,
@@ -117,7 +117,7 @@ export class LocalProfileService {
   private isProfile(value: unknown): value is LocalProfile {
     if (!this.isRecord(value)) return false;
     if (value['profileVersion'] !== 2 || !['preset', 'custom'].includes(value['avatarSource'] as string)
-      || (value['creatorIdentity'] !== null && value['creatorIdentity'] !== 'creator')) return false;
+      || (value['creatorIdentity'] != null && value['creatorIdentity'] !== 'creator')) return false;
     if (value['avatarSource'] === 'custom' && (typeof value['customImageRef'] !== 'string' || !value['customImageRef'].trim())) return false;
     if (value['avatarSource'] === 'preset' && value['customImageRef'] !== undefined) return false;
     return this.validLegacyFields(value);
@@ -146,7 +146,7 @@ export class LocalProfileService {
     return typeof value['username'] === 'string'
       && typeof value['avatar'] === 'string'
       && typeof value['createdAt'] === 'string'
-      && Object.keys(validateProfile(value['username'], value['avatar'], { allowLegacyAvatar: true })).length === 0
+      && Object.keys(validateProfile(value['username'], value['avatar'], { allowLegacyAvatar: true, allowReservedNickname: value['username'].trim() === 'Amandoka' })).length === 0
       && !Number.isNaN(Date.parse(value['createdAt']));
   }
 

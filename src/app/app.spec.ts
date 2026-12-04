@@ -83,7 +83,10 @@ describe('App', () => {
     expect(rendered.querySelector('.hero-actions')?.textContent).not.toContain('Descobrir meu perfil');
     expect(rendered.querySelector('.hero-actions')?.textContent).not.toContain('Criar minha conta');
     expect(rendered.querySelector('.hero-copy .intro')?.textContent).not.toContain('Crie uma identidade');
-    expect(rendered.querySelector('.identity-card-complete')?.textContent).toContain('menu da sua conta no cabeçalho');
+    expect(rendered.querySelector('.identity-card')?.getAttribute('aria-label')).toContain('Meu perfil');
+    expect(rendered.querySelector('.identity-card')?.getAttribute('href')).toContain('/perfil');
+    expect(rendered.querySelector('.identity-card')?.textContent).toContain('Meu perfil');
+    expect(rendered.querySelector('.identity-card')?.textContent).not.toContain('Criar minha conta');
   });
 
   it('navigates to the about page', async () => {

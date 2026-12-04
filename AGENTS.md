@@ -23,3 +23,13 @@
 
 ## F02-R4 â€” dados fÃ­sicos 3D
 A exceÃ§Ã£o autorizada para WebGL Ã© `@3d-dice/dice-box`, exclusivamente na mesa de `/dados`. Carregue a biblioteca sob demanda, use somente faces retornadas pelos dados fÃ­sicos como entrada da resoluÃ§Ã£o pura e mantenha o motor sem dependÃªncia de apresentaÃ§Ã£o. Os arquivos de tema sÃ£o estÃ¡ticos e locais; derive o caminho de assets da URL base do documento para suportar GitHub Pages. Preserve resultados/histÃ³rico e espere a revisÃ£o da Criadora das capturas antes de iniciar outra funcionalidade.
+
+- Diretriz permanente de continuidade: alterações preexistentes no workspace não impedem a execução de uma tarefa autorizada. Inspecione o diff, preserve o trabalho existente e integre mudanças sem sobrescrever conteúdo alheio ao escopo.
+
+- Investigue falhas recuperáveis do ambiente e tente recuperar ferramentas já instaladas.
+- Execute verificações independentes separadamente, para que uma falha não impeça as demais.
+- Não declare uma tarefa concluída sem validação observável dos critérios solicitados.
+- Documente impedimentos técnicos com precisão, incluindo o comando, o resultado e o que não pôde ser validado.
+
+- Node portÃ¡til desta mÃ¡quina: C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64 (Node 26, alinhado ao major do workflow Pages). No PowerShell, configure o PATH do processo: `$env:Path = 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64;' + $env:Path`.
+- No PowerShell, use `npm.cmd` diretamente (por exemplo, `& 'C:\Users\Usuario\AppData\Local\AmandokaMagicka\node-v26.14.0-win-x64\npm.cmd' test -- --watch=false`) porque a polÃ­tica pode bloquear o shim `npm.ps1`.
