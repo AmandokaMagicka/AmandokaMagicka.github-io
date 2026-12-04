@@ -60,3 +60,7 @@ Auditoria normativa: [SRD 5.2.1, Generate Your Scores e Adjust Ability Scores, p
 
 Validação parcial nesta worktree: 106 testes de motores F02/F03/F04-A/B/C/D em cinco arquivos aprovados. Suíte Angular completa, TypeScript da aplicação/testes e build Pages não compilam na base `d9189b7`, por erros fora desta etapa: import `normalizeNickname` ausente em `local-profile.service.ts` e argumentos `allowReservedCreator`/`allowReservedNickname` incompatíveis em `profile-page.ts`. Nenhum arquivo de perfil/Home foi alterado pela F04-D; `git diff --check` e deploy ainda dependem de validação final.
 Atualizacao da validacao: vitest run --globals src/engine aprovou 241 testes em 14 arquivos.
+
+### Atualização da integração e validação (2026-12-04)
+
+A branch também integrou `a1776d6` de `main`, que restaurou a compilação dos arquivos de perfil. Na versão integrada, TypeScript da aplicação e dos testes passou; `npm test -- --watch=false` executou 365 testes, com 360 aprovados e 5 falhas nos testes preexistentes de perfil/Home (F01), fora da F04-D. `npm run build:pages` passou, com avisos do bundle inicial (562,03 kB / 500 kB), CSS Home (7,83 kB / 4 kB) e Legado (7,87 kB / 4 kB). F04-D não foi promovida a `main` nem teve deploy enquanto a suíte global mantém essas falhas.

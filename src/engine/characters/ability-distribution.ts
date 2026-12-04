@@ -141,7 +141,7 @@ export function validateCharacterAbilityDistribution(character: CharacterRecord,
     if (character.backgroundAbilityIncrease !== undefined) {
       throw new CharacterAbilityDistributionError('Aumentos de antecedente não podem existir sem um método e valores de atributo.', 'invalid-record');
     }
-    if (requireComplete) throw new CharacterAbilityDistributionError('Escolha e valide um método de distribuição de atributos.', 'incomplete');
+    if (requireComplete) throw new CharacterAbilityDistributionError('Rascunho incompleto: escolha e valide um método de distribuição de atributos.', 'incomplete');
     return;
   }
   if (distribution === null || typeof distribution !== 'object' || Array.isArray(distribution)

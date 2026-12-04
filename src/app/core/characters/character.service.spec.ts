@@ -150,6 +150,7 @@ describe('CharacterService (F04-A)', () => {
       species: { category: 'species', id: 'species.human' },
       classProgression: [{ classId: 'classes.fighter', levels: 1 }],
       background: { category: 'backgrounds', id: 'backgrounds.acolyte' },
+      abilityDistribution: { method: 'standard-array' },
       abilities: createAbilityScoreSet({ strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 }),
       selectedSkills: ['athletics', 'perception'],
       proficiencies: [
