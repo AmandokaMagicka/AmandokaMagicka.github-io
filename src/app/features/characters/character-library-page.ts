@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { CatalogCategory, CatalogFile, CatalogLocaleBundle } from '../../../engine/catalog/catalog-types';
@@ -48,6 +48,7 @@ export class CharacterLibraryPage implements OnInit {
   private readonly charactersService = inject(CharacterService);
   private readonly catalogData = inject(CatalogDataService);
   private readonly router = inject(Router);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   readonly abilityNames: readonly AbilityName[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
   readonly abilityLabels: Record<AbilityName, string> = {
     strength: 'Força', dexterity: 'Destreza', constitution: 'Constituição', intelligence: 'Inteligência', wisdom: 'Sabedoria', charisma: 'Carisma',
@@ -71,7 +72,7 @@ export class CharacterLibraryPage implements OnInit {
       this.catalogs = bundle.catalogs;
       this.locale = bundle.locale;
     } catch (error) { this.error = errorMessage(error); }
-    finally { this.loading = false; }
+    finally { this.loading = false; this.changeDetector.detectChanges(); }
   }
 
   openImport(): void { document.querySelector<HTMLInputElement>('.character-library input[type=file]')?.click(); }
@@ -88,7 +89,7 @@ export class CharacterLibraryPage implements OnInit {
       await this.refresh();
       this.message = `“${imported.name}” foi importado para esta conta.`;
     } catch (error) { this.error = errorMessage(error); }
-    finally { this.busy = false; }
+    finally { this.busy = false; this.changeDetector.detectChanges(); }
   }
 
   async exportCharacter(character: CharacterRecord): Promise<void> {
@@ -101,7 +102,7 @@ export class CharacterLibraryPage implements OnInit {
       URL.revokeObjectURL(url);
       this.message = `Arquivo JSON de “${character.name}” exportado.`;
     } catch (error) { this.error = errorMessage(error); }
-    finally { this.busy = false; }
+    finally { this.busy = false; this.changeDetector.detectChanges(); }
   }
 
   resume(character: CharacterRecord): void { void this.router.navigate(['/personagens/criar'], { queryParams: { draft: character.id } }); }
