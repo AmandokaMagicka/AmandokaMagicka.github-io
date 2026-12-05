@@ -1,0 +1,105 @@
+<section class="appearance-editor" aria-labelledby="appearance-title">
+  <header class="editor-heading">
+    <div>
+      <p class="eyebrow">APARÊNCIA DO PERSONAGEM</p>
+      <h2 id="appearance-title">Personalizar miniatura</h2>
+      <p class="editor-intro">Escolhas visuais não alteram atributos ou equipamento.</p>
+    </div>
+    <button class="icon-button" type="button" aria-label="Cancelar personalização" (click)="cancel()" [disabled]="saving">×</button>
+  </header>
+
+  @if (error) { <p class="editor-error" role="alert">{{ error }}</p> }
+
+  <div class="editor-layout">
+    <aside class="preview-column" aria-label="Prévia da miniatura e equipamento atual">
+      <div class="preview-heading"><span>PRÉVIA</span><span>{{ activeBodyTypeName }}</span></div>
+      <div class="preview-frame">
+        <div class="frame-corner corner-top-left" aria-hidden="true"></div>
+        <div class="frame-corner corner-top-right" aria-hidden="true"></div>
+        <div class="frame-corner corner-bottom-left" aria-hidden="true"></div>
+        <div class="frame-corner corner-bottom-right" aria-hidden="true"></div>
+        <app-miniature-composition [appearance]="appearance" [catalog]="catalog" [speciesId]="speciesId"
+          [bodyTypeId]="bodyTypeId" [label]="'Miniatura de ' + character.name" />
+        @if (!hasBodyArtwork) {
+          <p class="preview-pending" role="status">Arte do corpo pendente no catálogo. A prévia aparecerá quando o recurso estiver disponível.</p>
+        }
+      </div>
+      <section class="equipped-panel" aria-labelledby="equipped-title">
+        <div class="panel-heading"><span class="small-sigil" aria-hidden="true">◇</span><h3 id="equipped-title">Equipado na ficha</h3></div>
+        @if (equipmentRows.length) {
+          <ul class="equipped-list">
+            @for (item of equipmentRows; track item.slot) {
+              <li><span><b>{{ item.label }}</b><small>{{ slotLabel(item.slot) }}</small></span>
+                @if (!item.component) { <span class="resource-status">Sem componente visual</span> }
+                @else if (item.component.artworkStatus === 'pending') { <span class="resource-status pending">Arte pendente</span> }
+                @else if (item.component.availability === 'pending') { <span class="resource-status pending">Componente pendente</span> }
+                @else { <span class="resource-status ready">Camada vinculada</span> }
+              </li>
+            }
+          </ul>
+        } @else { <p class="empty-equipment">Nenhum equipamento está marcado como equipado.</p> }
+      </section>
+    </aside>
+
+    <section class="controls-column" aria-label="Opções de aparência">
+      <div class="body-type-control"><label for="body-type">Tipo de corpo</label>
+        <select id="body-type" [value]="bodyTypeId" (change)="selectBodyType($any($event.target).value)">
+          @for (bodyType of catalog.bodyTypes; track bodyType.id) { <option [value]="bodyType.id">{{ bodyType.name }}</option> }
+        </select>
+      </div>
+
+      <nav class="category-tabs" aria-label="Categorias de aparência">
+        @for (category of categories; track category.id) {
+          <button type="button" class="category-tab" [class.active]="activeCategory === category.id"
+            [attr.aria-pressed]="activeCategory === category.id" (click)="selectCategory(category.id)">{{ category.label }}</button>
+        }
+      </nav>
+
+      <section class="category-content" [attr.aria-labelledby]="'category-' + activeCategory">
+        <div class="category-heading"><div><p class="eyebrow">{{ categoryLabel(activeCategory) }}</p>
+          <h3 [id]="'category-' + activeCategory">{{ categoryDescription(activeCategory) }}</h3></div>
+          @if (isSelectableCategory(activeCategory) && selectedLayer) {
+            <button class="remove-button" type="button" (click)="removeSelected()">Remover</button>
+          }
+        </div>
+
+        @if (activeCategory === 'armor' || activeCategory === 'weapon' || activeCategory === 'shield') {
+          <p class="category-note">Esta camada acompanha o equipamento já equipado na ficha. Para alterar o item, use os controles mecânicos da personagem.</p>
+          @if (equipmentRows.filter(row => row.component?.category === activeCategory).length) {
+            <ul class="mapped-equipment-list">@for (item of equipmentRows.filter(row => row.component?.category === activeCategory); track item.slot) {
+              <li><span>{{ item.label }}</span><small>{{ item.component?.name }} · {{ item.component?.artworkStatus === 'pending' ? 'Arte pendente' : 'Camada vinculada' }}</small></li>
+            }</ul>
+          } @else { <p class="empty-category">Nenhum item desta categoria está equipado.</p> }
+        } @else {
+          @if (visibleComponents.length) {
+            <div class="component-options" role="list" [attr.aria-label]="'Opções de ' + categoryLabel(activeCategory)">
+              @for (component of visibleComponents; track component.id) {
+                <button type="button" class="component-option" role="listitem" [class.selected]="isSelected(component)"
+                  [disabled]="!compatibleIds.has(component.id)" [attr.aria-pressed]="isSelected(component)"
+                  (click)="selectComponent(component)">
+                  <span class="option-name">{{ component.name }}</span>
+                  <span class="option-status" [class.pending]="component.artworkStatus === 'pending' || component.availability === 'pending'"
+                    [class.ready]="componentStatus(component) === 'Disponível'">{{ componentStatus(component) }}</span>
+                </button>
+              }
+            </div>
+          } @else { <p class="empty-category">O catálogo ainda não possui componentes nesta categoria.</p> }
+          @if (selectedComponent?.colorVariants?.length && selectedLayer) {
+            <section class="color-section" aria-label="Variações de cor"><p class="eyebrow">CORES DISPONÍVEIS</p>
+              <div class="color-options">@for (variant of selectedComponent?.colorVariants; track variant.id) {
+                <button type="button" class="color-option" [class.selected]="colorVariantSelected(variant.colors)"
+                  (click)="selectColor(variant.id)"><span class="color-chip" [style.background]="firstColor(variant.colors)"></span>{{ variant.name }}</button>
+              }</div>
+            </section>
+          }
+        }
+      </section>
+
+      <footer class="editor-actions">
+        <button class="restore-button" type="button" (click)="restoreDefault()" [disabled]="saving">Restaurar padrão</button>
+        <div><button class="cancel-button" type="button" (click)="cancel()" [disabled]="saving">Cancelar</button>
+          <button class="save-button" type="button" (click)="save()" [disabled]="saving || !!error">{{ saving ? 'Salvando…' : 'Salvar aparência' }}</button></div>
+      </footer>
+    </section>
+  </div>
+</section>

@@ -64,9 +64,27 @@ describe('F04-A character domain model', () => {
     const draft = createCharacterDraft('draft-1', '  Mira  ', '2026-12-02T12:00:00.000Z', manifest);
     expect(draft.name).toBe('Mira');
     expect(draft.status).toBe('draft');
+    expect(draft.miniatureAppearance).toEqual({ formatVersion: 1, layers: [] });
     expect(isCharacterPlayable(draft, index)).toBe(false);
     expect(() => validateCharacter(draft, index, true)).toThrow('distribuição de atributos');
     expect(validateCharacter(draft, index).status).toBe('draft');
+  });
+
+  it('keeps miniature appearance optional for legacy characters and validates it independently of mechanics', () => {
+    const draft = createCharacterDraft('legacy-visual-1', 'Mira', '2026-12-02T12:00:00.000Z', manifest);
+    const { miniatureAppearance: _visualOnly, ...legacy } = draft;
+    expect(validateCharacter(legacy, index).miniatureAppearance).toBeUndefined();
+    const visual = {
+      formatVersion: 1 as const,
+      layers: [{ id: 'layer:body', component: 'body' as const, order: 0,
+        asset: { id: 'asset:human-body', path: 'assets/miniatures/body/human.png', format: 'png' as const, transparency: 'alpha' as const },
+        colors: { skin: '#d29b72' } }],
+    };
+    const validated = validateCharacter({ ...draft, miniatureAppearance: visual }, index);
+    expect(validated.miniatureAppearance).toEqual(visual);
+    expect(validated.abilities).toBeUndefined();
+    expect(() => validateCharacter({ ...draft, miniatureAppearance: { formatVersion: 1, layers: [{ id: 'bad' }] } }, index))
+      .toThrow('Configuração visual da miniatura inválida');
   });
 
   it('models editable narrative identity, validates its fields, and requires it for new character completion', () => {

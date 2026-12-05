@@ -1,0 +1,268 @@
+{
+  "formatVersion": 1,
+  "coordinateSystem": {
+    "canvasWidth": 1024,
+    "canvasHeight": 1024,
+    "unit": "px",
+    "anchorUnit": "normalized",
+    "origin": "top-left"
+  },
+  "standardAnchors": ["head-top", "eyes", "neck", "shoulder-left", "shoulder-right", "waist", "hand-left", "hand-right", "foot-left", "foot-right"],
+  "availableImagePaths": [],
+  "bodyTypes": [
+    { "id": "humanoid-standard", "name": "Humanoide padrão" },
+    { "id": "humanoid-small", "name": "Humanoide pequeno" },
+    { "id": "humanoid-large", "name": "Humanoide grande" }
+  ],
+  "categories": {
+    "body": [
+      {
+        "id": "miniature.body.humanoid-standard",
+        "name": "Corpo humanoide padrão",
+        "category": "body",
+        "asset": { "path": "assets/miniatures/components/body/humanoid-standard.png", "format": "png", "transparency": "alpha" },
+        "order": 10,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": {
+          "head-top": { "x": 0.5, "y": 0.08 },
+          "eyes": { "x": 0.5, "y": 0.16 },
+          "neck": { "x": 0.5, "y": 0.23 },
+          "shoulder-left": { "x": 0.34, "y": 0.29 },
+          "shoulder-right": { "x": 0.66, "y": 0.29 },
+          "waist": { "x": 0.5, "y": 0.57 },
+          "hand-left": { "x": 0.16, "y": 0.49 },
+          "hand-right": { "x": 0.84, "y": 0.49 },
+          "foot-left": { "x": 0.4, "y": 0.96 },
+          "foot-right": { "x": 0.6, "y": 0.96 }
+        },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": [] }
+      }
+    ],
+    "skin-tone": [
+      {
+        "id": "miniature.skin-tone.base",
+        "name": "Tom de pele base",
+        "category": "skin-tone",
+        "asset": { "path": "assets/miniatures/components/skin-tone/base.png", "format": "png", "transparency": "alpha" },
+        "order": 20,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "neck": { "x": 0.5, "y": 0.23 }, "hand-left": { "x": 0.16, "y": 0.49 }, "hand-right": { "x": 0.84, "y": 0.49 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "skin": "#ff00ff" },
+        "colorVariants": [
+          { "id": "miniature.color.skin.pale", "name": "Pálida", "colors": { "skin": "#e8c9a8" } },
+          { "id": "miniature.color.skin.olive", "name": "Oliva", "colors": { "skin": "#b9875c" } },
+          { "id": "miniature.color.skin.deep", "name": "Escura", "colors": { "skin": "#70452f" } }
+        ]
+      }
+    ],
+    "face": [
+      {
+        "id": "miniature.face.neutral",
+        "name": "Rosto neutro",
+        "category": "face",
+        "asset": { "path": "assets/miniatures/components/face/neutral.png", "format": "png", "transparency": "alpha" },
+        "order": 30,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "eyes": { "x": 0.5, "y": 0.16 }, "neck": { "x": 0.5, "y": 0.23 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] }
+      }
+    ],
+    "eyes": [
+      {
+        "id": "miniature.eyes.default",
+        "name": "Olhos padrão",
+        "category": "eyes",
+        "asset": { "path": "assets/miniatures/components/eyes/default.png", "format": "png", "transparency": "alpha" },
+        "order": 40,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "eyes": { "x": 0.5, "y": 0.16 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.face.neutral"] },
+        "colorSlots": { "iris": "#00ff00" },
+        "colorVariants": [
+          { "id": "miniature.color.eyes.brown", "name": "Castanhos", "colors": { "iris": "#68442c" } },
+          { "id": "miniature.color.eyes.violet", "name": "Violetas", "colors": { "iris": "#754a9d" } }
+        ]
+      }
+    ],
+    "hair": [
+      {
+        "id": "miniature.hair.short",
+        "name": "Cabelo curto",
+        "category": "hair",
+        "asset": { "path": "assets/miniatures/components/hair/short.png", "format": "png", "transparency": "alpha" },
+        "order": 50,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "head-top": { "x": 0.5, "y": 0.08 }, "eyes": { "x": 0.5, "y": 0.16 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.face.neutral"] },
+        "colorSlots": { "hair": "#00ffff" },
+        "colorVariants": [
+          { "id": "miniature.color.hair.black", "name": "Negro", "colors": { "hair": "#28232b" } },
+          { "id": "miniature.color.hair.silver", "name": "Prateado", "colors": { "hair": "#c5c3cc" } }
+        ]
+      }
+    ],
+    "beard": [
+      {
+        "id": "miniature.beard.short",
+        "name": "Barba curta",
+        "category": "beard",
+        "asset": { "path": "assets/miniatures/components/beard/short.png", "format": "png", "transparency": "alpha" },
+        "order": 60,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "eyes": { "x": 0.5, "y": 0.16 }, "neck": { "x": 0.5, "y": 0.23 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.face.neutral"] },
+        "colorSlots": { "beard": "#ff8000" },
+        "colorVariants": [
+          { "id": "miniature.color.beard.black", "name": "Negra", "colors": { "beard": "#28232b" } },
+          { "id": "miniature.color.beard.silver", "name": "Prateada", "colors": { "beard": "#c5c3cc" } }
+        ]
+      }
+    ],
+    "species-trait": [
+      {
+        "id": "miniature.species-trait.dragonborn-horns",
+        "name": "Chifres dracônicos",
+        "category": "species-trait",
+        "asset": { "path": "assets/miniatures/components/species-trait/dragonborn-horns.png", "format": "png", "transparency": "alpha" },
+        "order": 70,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "head-top": { "x": 0.5, "y": 0.08 } },
+        "compatibility": { "speciesIds": ["species.dragonborn"], "bodyTypeIds": ["humanoid-standard", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] }
+      }
+    ],
+    "clothing": [
+      {
+        "id": "miniature.clothing.traveler",
+        "name": "Traje de viajante",
+        "category": "clothing",
+        "equipmentRefs": [{ "category": "equipment", "id": "equipment.clothes-travelers" }],
+        "asset": { "path": "assets/miniatures/components/clothing/traveler.png", "format": "png", "transparency": "alpha" },
+        "order": 80,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "neck": { "x": 0.5, "y": 0.23 }, "shoulder-left": { "x": 0.34, "y": 0.29 }, "shoulder-right": { "x": 0.66, "y": 0.29 }, "waist": { "x": 0.5, "y": 0.57 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "fabric": "#ff0000", "trim": "#ffff00" },
+        "colorVariants": [
+          { "id": "miniature.color.clothing.umber", "name": "Ocre", "colors": { "fabric": "#8b5e3c", "trim": "#d4af37" } },
+          { "id": "miniature.color.clothing.violet", "name": "Violeta", "colors": { "fabric": "#684c82", "trim": "#c6a7dc" } }
+        ]
+      },
+      {
+        "id": "miniature.clothing.robe",
+        "name": "Túnica simples",
+        "category": "clothing",
+        "equipmentRefs": [{ "category": "equipment", "id": "equipment.robe" }],
+        "asset": { "path": "assets/miniatures/components/clothing/robe.png", "format": "png", "transparency": "alpha" },
+        "order": 80,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "neck": { "x": 0.5, "y": 0.23 }, "shoulder-left": { "x": 0.34, "y": 0.29 }, "shoulder-right": { "x": 0.66, "y": 0.29 }, "waist": { "x": 0.5, "y": 0.57 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "fabric": "#ff0000" },
+        "colorVariants": [{ "id": "miniature.color.robe.blue", "name": "Azul", "colors": { "fabric": "#354b78" } }]
+      }
+    ],
+    "armor": [
+      {
+        "id": "miniature.armor.leather",
+        "name": "Armadura de couro",
+        "category": "armor",
+        "equipmentRefs": [{ "category": "armor", "id": "armor.leather-armor" }],
+        "asset": { "path": "assets/miniatures/components/armor/leather.png", "format": "png", "transparency": "alpha" },
+        "order": 90,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "neck": { "x": 0.5, "y": 0.23 }, "shoulder-left": { "x": 0.34, "y": 0.29 }, "shoulder-right": { "x": 0.66, "y": 0.29 }, "waist": { "x": 0.5, "y": 0.57 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "leather": "#0000ff", "metal": "#ffffff" },
+        "colorVariants": [{ "id": "miniature.color.armor.leather", "name": "Couro castanho", "colors": { "leather": "#714a30", "metal": "#9f9a90" } }]
+      }
+    ],
+    "weapon": [
+      {
+        "id": "miniature.weapon.short-sword",
+        "name": "Espada curta",
+        "category": "weapon",
+        "equipmentRefs": [{ "category": "weapons", "id": "weapons.shortsword" }],
+        "asset": { "path": "assets/miniatures/components/weapon/short-sword.png", "format": "png", "transparency": "alpha" },
+        "order": 100,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "hand-right": { "x": 0.84, "y": 0.49 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "metal": "#ffffff", "grip": "#0000ff" },
+        "colorVariants": [{ "id": "miniature.color.weapon.steel", "name": "Aço", "colors": { "metal": "#a7a9ac", "grip": "#543b2a" } }]
+      }
+    ],
+    "shield": [
+      {
+        "id": "miniature.shield.round",
+        "name": "Escudo redondo",
+        "category": "shield",
+        "equipmentRefs": [{ "category": "shields", "id": "shields.shield" }],
+        "asset": { "path": "assets/miniatures/components/shield/round.png", "format": "png", "transparency": "alpha" },
+        "order": 110,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "hand-left": { "x": 0.16, "y": 0.49 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "surface": "#ff0000", "metal": "#ffffff" },
+        "colorVariants": [{ "id": "miniature.color.shield.bronze", "name": "Bronze", "colors": { "surface": "#70452f", "metal": "#b08d57" } }]
+      }
+    ],
+    "accessory": [
+      {
+        "id": "miniature.accessory.pendant",
+        "name": "Pingente simples",
+        "category": "accessory",
+        "equipmentRefs": [{ "category": "equipment", "id": "equipment.holy-symbol-amulet" }],
+        "asset": { "path": "assets/miniatures/components/accessory/pendant.png", "format": "png", "transparency": "alpha" },
+        "order": 120,
+        "availability": "available",
+        "artworkStatus": "pending",
+        "dimensions": { "width": 1024, "height": 1024 },
+        "position": { "x": 0, "y": 0 },
+        "anchors": { "neck": { "x": 0.5, "y": 0.23 } },
+        "compatibility": { "speciesIds": ["*"], "bodyTypeIds": ["humanoid-standard", "humanoid-small", "humanoid-large"], "requiresComponentIds": ["miniature.body.humanoid-standard"] },
+        "colorSlots": { "metal": "#ffff00", "gem": "#ff00ff" },
+        "colorVariants": [{ "id": "miniature.color.pendant.gold", "name": "Ouro", "colors": { "metal": "#d4af37", "gem": "#684c82" } }]
+      }
+    ]
+  },
+  "incompatibilities": [
+    { "componentIds": ["miniature.clothing.traveler", "miniature.clothing.robe"] }
+  ]
+}

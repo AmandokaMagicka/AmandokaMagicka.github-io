@@ -1,0 +1,122 @@
+import { CharacterMiniatureAppearance, MINIATURE_COMPONENT_TYPES } from './miniature-appearance';
+import { MiniatureCatalog, MiniatureCatalogComponent } from './miniature-catalog';
+import { composeCharacterMiniature } from './miniature-composition';
+
+const allCategories = Object.fromEntries(MINIATURE_COMPONENT_TYPES.map((category) => [category, []])) as unknown as MiniatureCatalog['categories'];
+const base = {
+  availability: 'available' as const,
+  artworkStatus: 'available' as const,
+  dimensions: { width: 1024, height: 1024 },
+  position: { x: 0, y: 0 },
+  anchors: { 'head-top': { x: 0.5, y: 0.08 }, eyes: { x: 0.5, y: 0.16 }, neck: { x: 0.5, y: 0.23 } },
+  compatibility: { speciesIds: ['*'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: [] },
+};
+
+const body: MiniatureCatalogComponent = {
+  ...base, id: 'component.body', name: 'Corpo base', category: 'body',
+  asset: { path: 'assets/miniatures/components/body/fixture-body.png', format: 'png', transparency: 'alpha' }, order: 10,
+  anchors: { 'head-top': { x: 0.5, y: 0.08 }, eyes: { x: 0.5, y: 0.16 }, neck: { x: 0.5, y: 0.23 } },
+};
+const face: MiniatureCatalogComponent = {
+  ...base, id: 'component.face', name: 'Rosto', category: 'face',
+  asset: { path: 'assets/miniatures/components/face/fixture-face.png', format: 'png', transparency: 'alpha' }, order: 30,
+  dimensions: { width: 512, height: 1024 }, position: { x: 0.02, y: 0.01 },
+  anchors: { eyes: { x: 0.5, y: 0.16 } },
+  compatibility: { speciesIds: ['species.human'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: ['component.body'] },
+};
+const hair: MiniatureCatalogComponent = {
+  ...base, id: 'component.hair', name: 'Cabelo', category: 'hair',
+  asset: { path: 'assets/miniatures/components/hair/fixture-hair.png', format: 'png', transparency: 'alpha' }, order: 50,
+  anchors: { 'head-top': { x: 0.5, y: 0.08 } },
+  compatibility: { speciesIds: ['*'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: ['component.face'] },
+  colorSlots: { hair: '#00ffff' },
+};
+
+const catalog: MiniatureCatalog = {
+  formatVersion: 1,
+  coordinateSystem: { canvasWidth: 1024, canvasHeight: 1024, unit: 'px', anchorUnit: 'normalized', origin: 'top-left' },
+  standardAnchors: ['head-top', 'eyes', 'neck'],
+  availableImagePaths: [body.asset.path, face.asset.path, hair.asset.path],
+  bodyTypes: [{ id: 'humanoid-standard', name: 'Humanoide padrão' }],
+  categories: { ...allCategories, body: [body], face: [face], hair: [hair] },
+  incompatibilities: [],
+};
+
+function appearance(layers: CharacterMiniatureAppearance['layers'] = [
+  { id: 'layer:hair', component: 'hair', asset: { id: hair.id, ...hair.asset }, order: 30, colors: { hair: '#aabbcc' } },
+  { id: 'layer:body', component: 'body', asset: { id: body.id, ...body.asset }, order: 10 },
+  { id: 'layer:face', component: 'face', asset: { id: face.id, ...face.asset }, order: 20 },
+]): CharacterMiniatureAppearance { return { formatVersion: 1, layers }; }
+
+describe('character miniature composition engine', () => {
+  it('resolves configured assets, sorts overlays, preserves frame proportions, and aligns shared anchors', () => {
+    const result = composeCharacterMiniature(appearance(), catalog, 'species.human', 'humanoid-standard');
+    expect(result.issues).toEqual([]);
+    expect(result.layers.map((layer) => layer.componentId)).toEqual(['component.body', 'component.face', 'component.hair']);
+    expect(result.width / result.height).toBe(1);
+    expect(result.layers[1]).toMatchObject({ order: 20, width: 50, height: 100, left: 0.27, top: 0.01, source: face.asset.path });
+    expect(result.layers[2].colors).toEqual({ hair: '#aabbcc' });
+    expect(result.layers[2].sourceColors).toEqual({ hair: '#00ffff' });
+  });
+
+  it('reports missing components, stale references, pending artwork, and unavailable catalog entries without broken layers', () => {
+    const pendingCatalog: MiniatureCatalog = {
+      ...catalog,
+      categories: { ...catalog.categories, hair: [{ ...hair, artworkStatus: 'pending' }] },
+      availableImagePaths: [body.asset.path, face.asset.path],
+    };
+    const configured = appearance([
+      { id: 'layer:missing', component: 'accessory', asset: { id: 'component.missing', path: 'assets/miniatures/components/accessory/gone.png', format: 'png', transparency: 'alpha' }, order: 5 },
+      { id: 'layer:wrong-path', component: 'hair', asset: { id: hair.id, path: 'assets/miniatures/components/hair/other.png', format: 'png', transparency: 'alpha' }, order: 6 },
+      { id: 'layer:pending-art', component: 'hair', asset: { id: hair.id, ...hair.asset }, order: 7 },
+    ]);
+    const result = composeCharacterMiniature(configured, pendingCatalog, 'species.human', 'humanoid-standard');
+    expect(result.layers).toEqual([]);
+    expect(result.issues.map((issue) => issue.code)).toEqual(['component-missing', 'reference-mismatch', 'artwork-pending']);
+  });
+
+  it('distinguishes an unavailable catalog component from an available component with pending artwork', () => {
+    const unavailableCatalog: MiniatureCatalog = {
+      ...catalog,
+      categories: { ...catalog.categories, hair: [{ ...hair, availability: 'pending' }] },
+      availableImagePaths: [body.asset.path, face.asset.path, hair.asset.path],
+    };
+    const result = composeCharacterMiniature(appearance(), unavailableCatalog, 'species.human', 'humanoid-standard');
+    expect(result.layers.map((layer) => layer.component)).toEqual(['body', 'face']);
+    expect(result.issues.map((issue) => issue.code)).toContain('component-pending');
+  });
+
+  it('omits incompatible and dependent layers and reports unsupported color slots', () => {
+    const incompatibleCatalog: MiniatureCatalog = {
+      ...catalog,
+      categories: { ...catalog.categories, hair: [{ ...hair, compatibility: { ...hair.compatibility, speciesIds: ['species.dragonborn'] } }] },
+    };
+    const incompatible = composeCharacterMiniature(appearance(), incompatibleCatalog, 'species.human', 'humanoid-standard');
+    expect(incompatible.layers.map((layer) => layer.component)).toEqual(['body', 'face']);
+    expect(incompatible.issues.map((issue) => issue.code)).toContain('incompatible');
+
+    const withoutFace = composeCharacterMiniature(appearance([appearance().layers[0], appearance().layers[1]]), catalog, 'species.human', 'humanoid-standard');
+    expect(withoutFace.layers.map((layer) => layer.component)).toEqual(['body']);
+    expect(withoutFace.issues.map((issue) => issue.code)).toContain('required-component-missing');
+
+    const wrongColor = appearance();
+    wrongColor.layers[0] = { ...wrongColor.layers[0], colors: { trim: '#ffffff' } };
+    const colors = composeCharacterMiniature(wrongColor, catalog, 'species.human', 'humanoid-standard');
+    expect(colors.layers[0].colors).toEqual({});
+    expect(colors.issues.map((issue) => issue.code)).toContain('unsupported-color-slot');
+  });
+
+  it('does not compose selections with explicitly incompatible component pairs', () => {
+    const conflicted: MiniatureCatalog = { ...catalog, incompatibilities: [{ componentIds: [body.id, hair.id] }] };
+    const result = composeCharacterMiniature(appearance(), conflicted, 'species.human', 'humanoid-standard');
+    expect(result.layers).toEqual([]);
+    expect(result.issues.filter((issue) => issue.code === 'incompatible')).toHaveLength(2);
+    expect(result.issues.map((issue) => issue.code)).toContain('required-component-missing');
+  });
+
+  it('returns a safe empty composition for malformed visual data', () => {
+    const result = composeCharacterMiniature({ formatVersion: 8, layers: [] }, catalog, 'species.human', 'humanoid-standard');
+    expect(result.layers).toEqual([]);
+    expect(result.issues[0].code).toBe('invalid-configuration');
+  });
+});

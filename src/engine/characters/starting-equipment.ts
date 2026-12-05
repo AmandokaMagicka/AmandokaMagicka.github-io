@@ -3,6 +3,7 @@ import { ArmorClassResult, ArmorProfile, calculateArmorClass } from '../rules/hi
 import { hasArmorTraining, hasToolProficiency, hasWeaponProficiency } from '../rules/proficiencies';
 import { ARTISAN_TOOL_CATALOG_IDS } from './proficiencies';
 import { CatalogCategory, CatalogRecord } from '../catalog/catalog-types';
+import { getCreatureSizeCategory } from '../rules/creature-size';
 import { CharacterCatalogIndex, CharacterCatalogReference, CharacterCurrency, CharacterInventoryItem, CharacterRecord,
   CharacterStartingEquipment } from './character';
 import { getBackgroundGrant } from './origins';
@@ -234,12 +235,7 @@ export function getCharacterInventorySummary(character: CharacterRecord, index: 
   const totalWeight = carriedWeight + coinWeight;
   const strength = character.abilities ? effectiveAbilityScore(character.abilities.strength) : null;
   const species = character.species ? index.catalogs.get('species')?.records.find((record) => record.id === character.species!.id) : undefined;
-  const sizeValue = species?.mechanics['size'];
-  const sizeTrait = Array.isArray(species?.mechanics['traits'])
-    ? (species!.mechanics['traits'] as unknown[]).find(item => isRecord(item) && String(item['name']).toLowerCase() === 'size') : undefined;
-  const sizeDescription = isRecord(sizeTrait) && typeof sizeTrait['desc'] === 'string' ? sizeTrait['desc'] : '';
-  const traitSize = sizeDescription.match(/\b(tiny|small|medium|large|huge|gargantuan)\b/i)?.[1];
-  const sizeName = isRecord(sizeValue) ? sizeValue['name'] : typeof sizeValue === 'string' ? sizeValue : traitSize;
+  const sizeName = getCreatureSizeCategory(species?.mechanics);
   const multiplier = sizeName === 'Tiny' ? 7.5 : sizeName === 'Large' ? 30 : sizeName === 'Huge' ? 60 : sizeName === 'Gargantuan' ? 120 : sizeName === 'Small' || sizeName === 'Medium' ? 15 : null;
   const capacity = strength !== null && multiplier !== null ? strength * multiplier : null;
   return { items, carriedWeight, coinWeight, totalWeight, carryingCapacity: capacity,

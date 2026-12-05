@@ -6,6 +6,9 @@ import { migrateCharacterStore } from '../../../engine/characters/character-stor
 import { reconcileCharacterProficiencies } from '../../../engine/characters/proficiencies';
 import { reconcileCharacterStartingEquipment } from '../../../engine/characters/starting-equipment';
 import { reconcileCharacterSpellState } from '../../../engine/characters/spell-reconciliation';
+import { reconcileMiniatureAppearance } from '../../../engine/characters/miniature-personalization';
+import { MiniatureEquippedItem, reconcileMiniatureEquipment } from '../../../engine/characters/miniature-equipment';
+import { MiniatureCatalogService } from './miniature-catalog.service';
 import { CatalogDataService } from '../services/catalog-data.service';
 import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalAccountService } from '../profile/local-account.service';
@@ -29,6 +32,7 @@ export class CharacterServiceError extends Error {
 export class CharacterService {
   private readonly storage = inject(LocalStorageService);
   private readonly catalogData = inject(CatalogDataService);
+  private readonly miniatureCatalog = inject(MiniatureCatalogService);
   private readonly accounts = inject(LocalAccountService);
   private readonly generateId = inject(CHARACTER_ID_GENERATOR);
   private readonly now = inject(CHARACTER_CLOCK);
@@ -61,8 +65,10 @@ export class CharacterService {
       && JSON.stringify(character.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
       throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
-      reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index), index), index, previous.status !== 'draft');
+    const mechanical = reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
+      reconcileCharacterProficiencies({ ...clone(character), updatedAt: this.now() }, index), index), index);
+    const candidate = await this.reconcileMiniatureChanges(previous, mechanical);
+    const updated = validateCharacter(candidate, index, previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
     return clone(updated);
@@ -102,8 +108,10 @@ export class CharacterService {
         ...clone(source), id, status: importedStatus, createdAt: now, updatedAt: now, campaignId: undefined,
         conditions: { ...clone(source.conditions), creatureId: id },
       };
-      imported = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
-        reconcileCharacterProficiencies(candidate, index), index), index), index, candidate.status !== 'draft');
+      const mechanical = reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
+        reconcileCharacterProficiencies(candidate, index), index), index);
+      const reconciled = await this.reconcileMiniatureChanges(undefined, mechanical);
+      imported = validateCharacter(reconciled, index, candidate.status !== 'draft');
     } catch (error) {
       throw new CharacterServiceError(`O personagem do arquivo não passou pela validação atual. ${error instanceof Error ? error.message : ''}`, 'invalid-import');
     }
@@ -131,8 +139,10 @@ export class CharacterService {
       && JSON.stringify(changes.startingEquipment) !== JSON.stringify(previous.startingEquipment)) {
       throw new CharacterServiceError('O pacote inicial não pode ser concedido novamente após concluir a personagem.', 'invalid-transition');
     }
-    const updated = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(reconcileCharacterProficiencies({ ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index), index), index,
-      previous.status !== 'draft');
+    const mechanical = reconcileCharacterSpellState(reconcileCharacterStartingEquipment(reconcileCharacterProficiencies(
+      { ...clone(previous), ...clone(changes), id, createdAt: previous.createdAt, updatedAt: this.now() }, index), index), index);
+    const candidate = await this.reconcileMiniatureChanges(previous, mechanical);
+    const updated = validateCharacter(candidate, index, previous.status !== 'draft');
     store.records[position] = updated;
     this.writeStore(store);
     return clone(updated);
@@ -176,6 +186,26 @@ export class CharacterService {
   private async catalogIndex(): Promise<CharacterCatalogIndex> {
     this.catalogIndexPromise ??= this.catalogData.loadBundle();
     return this.catalogIndexPromise;
+  }
+
+  private async reconcileMiniatureChanges(previous: CharacterRecord | undefined, candidate: CharacterRecord): Promise<CharacterRecord> {
+    if (previous?.miniatureAppearance !== undefined && candidate.miniatureAppearance === undefined) {
+      throw new CharacterServiceError('A configuração visual existente não pode ser removida.', 'invalid-transition');
+    }
+    const speciesChanged = previous !== undefined && previous.species?.id !== candidate.species?.id;
+    const appearanceChanged = previous === undefined ? candidate.miniatureAppearance !== undefined
+      : JSON.stringify(previous.miniatureAppearance) !== JSON.stringify(candidate.miniatureAppearance);
+    const equipmentChanged = previous === undefined ? Object.values(candidate.equipment).some(Boolean)
+      : JSON.stringify(previous.equipment) !== JSON.stringify(candidate.equipment);
+    if ((!speciesChanged && !appearanceChanged && !equipmentChanged) || candidate.miniatureAppearance === undefined) return candidate;
+    const catalog = await this.miniatureCatalog.load();
+    const appearance = reconcileMiniatureAppearance(candidate.miniatureAppearance, catalog, candidate.species?.id);
+    const equippedItems = (['armor', 'shield', 'mainHand', 'offHand'] as const).flatMap((slot): MiniatureEquippedItem[] => {
+      const item = candidate.equipment[slot];
+      return item ? [{ ...item, slot } as MiniatureEquippedItem] : [];
+    });
+    const synchronized = reconcileMiniatureEquipment(appearance, catalog, equippedItems, candidate.species?.id);
+    return { ...candidate, miniatureAppearance: synchronized.appearance };
   }
 
   private uniqueId(reserved: readonly string[]): string {

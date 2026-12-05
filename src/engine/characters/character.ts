@@ -16,6 +16,7 @@ import { CharacterAbilityDistributionError, validateCharacterAbilityDistribution
 import { CharacterProficiencyError, validateCharacterProficiencyChoices } from './proficiencies';
 import { StartingEquipmentError, validateCharacterStartingEquipment } from './starting-equipment';
 import { SpellSelectionError, validateSpellSelectionRules } from './spell-selection';
+import { CharacterMiniatureAppearance, createCharacterMiniatureAppearance, validateCharacterMiniatureAppearance } from './miniature-appearance';
 
 export const CHARACTER_FORMAT_VERSION = 1;
 export const CHARACTER_STORE_KEY = 'amandoka-magicka.characters';
@@ -160,6 +161,8 @@ export interface CharacterRecord {
   narrative: CharacterNarrative;
   /** Optional for records predating F04-H. New drafts start with an editable identity block. */
   identity?: CharacterIdentity;
+  /** Optional for records predating F05-A; presentation-only and never affects game rules. */
+  miniatureAppearance?: CharacterMiniatureAppearance;
   appearanceRef?: string;
   campaignId?: string;
   catalogSnapshot: CharacterCatalogSnapshot;
@@ -194,6 +197,7 @@ export function createCharacterDraft(id: string, name: string, now: string, mani
     currencyGrants: [], startingEquipment: { awarded: false }, equipment: {}, spells: [], spellSelections: [], resources: [],
     narrative: { backstory: '', personality: '', ideals: '', bonds: '', flaws: '', objectives: '', motivations: '', notes: '' },
     identity: {},
+    miniatureAppearance: createCharacterMiniatureAppearance(),
     catalogSnapshot: { formatVersion: manifest.formatVersion, sourceVersion: manifest.sourceVersion }, createdAt: now, updatedAt: now,
   };
 }
@@ -263,6 +267,7 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
       || !isRecord(value['equipment']) || !Array.isArray(value['spells']) || !Array.isArray(value['resources'])
       || !isRecord(value['conditions']) || !isRecord(value['narrative']) || !isRecord(value['catalogSnapshot'])
       || value['identity'] !== undefined && !isRecord(value['identity'])
+      || value['miniatureAppearance'] !== undefined && !isRecord(value['miniatureAppearance'])
       || !Number.isInteger(value['catalogSnapshot']['formatVersion']) || !validText(value['catalogSnapshot']['sourceVersion'])
       || !validDate(value['createdAt']) || !validDate(value['updatedAt']) || Date.parse(value['updatedAt'] as string) < Date.parse(value['createdAt'] as string)) {
     throw invalid('Registro de personagem inválido.');
@@ -270,6 +275,10 @@ export function validateCharacter(value: unknown, index: CharacterCatalogIndex, 
 
   const character = value as unknown as CharacterRecord;
   validateCharacterIdentity(character, false);
+  if (character.miniatureAppearance !== undefined) {
+    try { validateCharacterMiniatureAppearance(character.miniatureAppearance); }
+    catch { throw invalid('Configuração visual da miniatura inválida.'); }
+  }
   if (character.classProgression.some((entry) => !isRecord(entry) || !validText(entry['classId']) || !Number.isSafeInteger(entry['levels'])
       || (entry['levels'] as number) < 1 || (entry['levels'] as number) > 20
       || (entry['subclassId'] !== undefined && !validText(entry['subclassId'])))

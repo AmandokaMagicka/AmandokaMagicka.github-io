@@ -96,3 +96,114 @@ A F04-G não inclui interface de seleção, execução de magias durante campanh
 Compatibilidade: `identity` e os novos campos narrativos são aditivos. Registros anteriores sem `identity` continuam válidos, inclusive quando já concluídos; `objectives` e `motivations` ausentes em narrativas antigas não invalidam a leitura. Personagens novos recebem `identity: {}` e precisam preencher os requisitos antes da conclusão. Nomes reservados para a conta da Criadora não são tratados como nickname de conta quando usados como nome/apelido de personagem. A persistência continua protegida pela sessão e pela chave isolada de cada conta.
 
 Validação da F04-H: 434 testes em 40 arquivos, TypeScript da aplicação e testes, build Pages e `git diff --check` aprovados. Não há interface, miniaturas, geração automática de história ou alteração do perfil da conta.
+
+## F05-A — modelo de miniaturas de personagens
+
+`CharacterRecord.miniatureAppearance` guarda a personalização visual individual, separada dos campos mecânicos. O modelo versionado contém camadas independentes para corpo, tom de pele, rosto, olhos, cabelo, barba, características de espécie, roupas, armaduras, armas, escudos e acessórios. Cada camada tem ID estável, referência estática de asset PNG com transparência alfa, ordem inteira explícita (menor ao fundo) e, opcionalmente, cores hexadecimais em slots nomeados. IDs de camada e posições de sobreposição não podem se repetir; caminhos de assets ficam sob `assets/miniatures/`.
+
+Personagens novos recebem uma configuração vazia. O campo é opcional no formato persistido, então personagens anteriores sem miniatura continuam legíveis sem migração destrutiva. `CharacterService` valida e persiste a configuração pelos fluxos usuais de leitura/atualização e conserva o isolamento por conta já aplicado ao agregado. O modelo não armazena bytes de imagem, não aplica efeitos mecânicos e não inclui catálogo de artes, interface ou composição/renderização; os caminhos permitem adicionar PNGs estáticos posteriormente.
+
+Validação F05-A: `npm.cmd test -- --watch=false` — 466 testes em 45 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. Os testes unitários do modelo e integrados do serviço cobrem tipos de componente, PNG alfa, cores, ordem, IDs, caminhos, compatibilidade legada e isolamento entre contas.
+
+## F05-B — catálogo de componentes visuais
+
+`public/data/character/miniature-components.json` organiza registros pelas 12 categorias de F05-A. IDs estáveis identificam cada componente/asset; cada registro guarda nome, categoria, caminho PNG alfa, ordem, dimensões de quadro, posição, âncoras normalizadas, compatibilidade de espécies/tipos de corpo, dependências visuais e variantes de cor. O espaço comum é um quadro PNG de 1024×1024 px, origem no canto superior esquerdo e coordenadas de âncora/posição normalizadas de 0 a 1. Os tipos de corpo iniciais são `humanoid-standard`, `humanoid-small` e `humanoid-large`.
+
+As entradas estão disponíveis como dados de catálogo, enquanto `artworkStatus` diferencia as artes: nesta etapa todas estão `pending`, `availableImagePaths` está vazio e nenhum PNG substituto foi criado. O caminho reservado de cada imagem já é declarado para permitir incluir recursos artísticos depois por alteração do JSON. Variantes cromáticas usam IDs próprios e mapas de slots hexadecimais. `colorSlots` declara as cores RGB reservadas nos PNGs para permitir recoloração seletiva futura, preservando bordas e transparências. Regras de compatibilidade e incompatibilidade ficam nos dados e a validação identifica referências ausentes, IDs duplicados, dados geométricos fora do quadro e seleções incompatíveis. `MiniatureCatalogService` carrega o JSON pelo `PublicDataService` e verifica IDs de espécie contra `species.json`, preservando o caminho `/data/` do Pages.
+
+O catálogo é somente estético e não altera regras, equipamento ou efeitos mecânicos. Esta etapa não inclui artes, interface nem renderizador. Validação F05-B: `npm.cmd test -- --watch=false` — 486 testes em 47 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado.
+
+## F05-C — motor de composição de miniaturas
+
+`composeCharacterMiniature` recebe a configuração F05-A, o catálogo F05-B e as referências de espécie/tipo de corpo. Resolve assets por ID estável e exige que categoria, caminho e contrato PNG alfa coincidam. Ausências, divergências, componentes indisponíveis, artes pendentes, incompatibilidades, dependências e variações sem slot são retornadas como ocorrências tipadas; camadas sem arte não viram imagens quebradas nem imagens substitutas. Camadas elegíveis usam a ordem persistida no personagem. O catálogo fornece as dimensões, posição e âncoras normalizadas; âncoras comuns alinham sobreposições ao corpo e a geometria preserva as proporções do quadro.
+
+`MiniatureCompositionComponent` é standalone e reutilizável. Recebe composição, catálogo, espécie e tipo de corpo, então refaz a pilha quando esses inputs mudam. HTML/CSS sobrepõe PNGs em um contêiner proporcional; imagens alfa mantêm sua transparência original. Para cores, `MiniatureImageProcessorService` altera somente pixels RGB que correspondem aos slots declarados em `colorSlots`, mantém os bytes alfa e devolve PNG. O processamento de cor é executado apenas em camadas que pedem alteração. O componente não lê nem altera dados mecânicos.
+
+Os testes usam pequenos PNGs RGBA sintéticos em base64 e fixtures de catálogo para verificar dimensões, canal alfa, sobreposição, ancoragem, compatibilidade, recoloração e mudança de inputs. Eles não são artes do produto. F05-C não inclui editor de personalização nem tabuleiro.
+
+Validação F05-C: `npm.cmd test -- --watch=false` — 499 testes em 50 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado.
+
+## F05-D — motor de personalização de aparência
+
+`miniature-personalization.ts` concentra as operações estéticas sobre `CharacterMiniatureAppearance`: consulta de escolhas compatíveis, seleção/substituição e remoção de componentes personalizáveis, seleção de tipo de corpo, aplicação de variantes cromáticas declaradas pelo catálogo, restauração do padrão e reconciliação. A F05-D cobre corpo, tom de pele, rosto, olhos, cabelo, barba e características de espécie; roupas, acessórios e a representação do equipamento mecânico são descritos em F05-E.
+
+As opções são resolvidas pelos IDs estáveis do catálogo e filtradas pelo tipo de corpo, espécie, dependências, incompatibilidades e estado da arte. Recursos ausentes, pendentes ou incompatíveis não são inventados. Na troca de tipo de corpo, o motor escolhe um corpo compatível disponível e mantém as escolhas ainda compatíveis; na troca de espécie, remove apenas camadas que deixaram de ser válidas. A restauração usa os componentes disponíveis do catálogo, sem definir caminhos próprios.
+
+`CharacterService` reconcilia alterações de aparência e de espécie nos fluxos de salvamento, atualização e importação. Registros antigos sem `miniatureAppearance` continuam sem esse campo até uma edição estética explícita. A aparência permanece independente dos atributos, recursos e demais efeitos mecânicos; o serviço continua usando a chave isolada da conta ativa.
+
+Validação F05-D: `npm.cmd test -- --watch=false` — 506 testes em 51 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. Os unitários cobrem filtros, seleção, substituição, cores, remoção, restauração, troca de tipo de corpo/espécie e referências obsoletas; os testes integrados verificam persistência, isolamento, compatibilidade legada e preservação dos dados mecânicos.
+
+## F05-E — personalização visual de equipamentos
+
+Os componentes do JSON de miniaturas podem declarar `equipmentRefs`, referências exatas aos catálogos mecânicos de equipamentos, armas, armaduras e escudos. `MiniatureCatalogService` valida essas referências contra os JSONs SRD existentes. Os vínculos iniciais cobrem roupas de viajante, túnica, armadura de couro, espada curta, escudo e amuleto; cada componente continua identificado por seu próprio ID visual. Atributos visuais e IDs mecânicos não são convertidos entre si.
+
+`reconcileMiniatureEquipment` recebe somente os espaços já equipados no registro F04-F e projeta os componentes visuais compatíveis nas camadas armor, weapon e shield. A sincronização acompanha equipar, desequipar, importar e salvar personagens; cores de camadas preservadas continuam válidas enquanto o item permanece equipado. Camadas de roupa e acessório podem ser escolhidas como estética independente e não escrevem no inventário nem nos espaços mecânicos. Itens sem vínculo, componentes incompatíveis, componentes pendentes e artes pendentes são retornados como ocorrências tipadas, sem criar imagem substituta.
+
+As artes associadas permanecem `pending` no catálogo desta etapa; por isso, os vínculos já são verificáveis e expansíveis, mas não são apresentadas imagens de equipamento indisponíveis. Personagens antigos sem configuração visual continuam sem ela até receberem uma personalização explícita. A alteração dos campos estéticos não concede nem remove itens ou benefícios mecânicos.
+
+Validação F05-E: `npm.cmd test -- --watch=false` — 511 testes em 52 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. Os unitários cobrem associação, ordem, compatibilidade, preservação de roupas/acessórios, remoção de camadas ao desequipar, variantes cromáticas e arte ausente; os integrados cobrem referências aos catálogos SRD, persistência pelo serviço, legado e isolamento entre aparência e inventário.
+
+## F05-F — interface de personalização de miniaturas
+
+`MiniatureAppearanceEditorComponent` é integrado à biblioteca de personagens e reutiliza `MiniatureCatalogService`, as regras puras de F05-D, a sincronização de equipamentos F05-E e `MiniatureCompositionComponent`. A prévia central mostra somente as camadas de arte disponíveis; componentes sem arte permanecem identificados e desabilitados, sem imagem genérica. As categorias de corpo, pele, rosto, olhos, cabelo, barba, espécie, roupas, armadura, armas, escudos e acessórios ficam em controles compactos. Armaduras, armas e escudos refletem o equipamento já equipado; a interface estética não pode editá-lo.
+
+O editor mantém uma cópia temporária da configuração. Cancelar fecha a edição sem chamar a persistência e sem alterar a aparência salva. Salvar envia somente `miniatureAppearance` pelo `CharacterService`; a aparência padrão usa as opções do catálogo e mantém o equipamento mecanicamente equipado. A composição e os controles se reorganizam para telas estreitas.
+
+Capturas reais em Edge headless, com janela de desktop e viewport móvel:
+
+- [Editor desktop](../artifacts/f05-f/miniature-editor-desktop.png)
+- [Editor mobile](../artifacts/f05-f/miniature-editor-mobile.png)
+
+As capturas mostram o estado atual do catálogo, em que as artes corporais e de roupas estão pendentes; a prévia apresenta uma área vazia informativa, sem arte substituta.
+
+Validação F05-F: `npm.cmd test -- --watch=false` — 516 testes em 53 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. Testes unitários cobrem categorias, estados pendentes, cores, restauração, cancelar e salvar; testes integrados cobrem persistência somente visual via biblioteca e cancelamento sem gravação.
+
+## F05-G — integração das miniaturas com a ficha
+
+A seção **Ver ficha** da biblioteca agora incorpora `MiniatureCompositionComponent` e o catálogo estático compartilhado. A miniatura usa a aparência persistida ou, para personagens antigos, uma configuração vazia compatível com o catálogo; a composição mantém as proporções e reconstrói quando o registro do personagem muda. O acesso **Editar aparência** abre o `MiniatureAppearanceEditorComponent` existente. Após salvar, `CharacterService` atualiza o registro da biblioteca e a miniatura recebe imediatamente a nova configuração.
+
+A ficha projeta os espaços mecânicos já equipados usando `reconcileMiniatureEquipment`, sem escrever no inventário ou nos equipamentos. Vínculos ausentes, incompatibilidades e artes pendentes são identificados; o catálogo atual ainda não contém artes corporais, então o quadro informa a pendência e não mostra imagem substituta. A área se ajusta a telas desktop e mobile.
+
+Capturas reais da ficha local, renderizada em Chromium com um personagem legado de demonstração:
+
+- [Ficha desktop](../artifacts/f05-g/character-sheet-desktop.png)
+- [Ficha mobile](../artifacts/f05-g/character-sheet-mobile.png)
+
+Validação F05-G: `npm.cmd test -- --watch=false` — 518 testes em 53 arquivos aprovados; TypeScript da aplicação e testes aprovado; `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. Testes integrados cobrem personagem legado, abertura do compositor e projeção de equipamento equipado sem alterar os campos mecânicos.
+
+## F05-H — preparação para o tabuleiro tático
+
+`src/engine/characters/miniature-tactical.ts` converte as seis categorias de tamanho em ocupação visual de uma grade parametrizada. No padrão de 5 pés, Tiny usa um subespaço de 2,5 pés (quatro por célula); Small e Medium usam 1×1 célula; Large, 2×2; Huge, 3×3; Gargantuan, 4×4. A leitura do tamanho reutiliza o campo mecânico estruturado ou o traço legado “Size” por `getCreatureSizeCategory`, também compartilhado com a projeção de capacidade de carga. A tabela adotada é a do [SRD 5.2.1, seção Combat](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=14).
+
+`placeTacticalMiniature` calcula o retângulo em pixels a partir de posição de grade, escala da célula e âncora de centro, base ou canto. `fitMiniatureComposition` reduz a composição para caber na ocupação sem distorcer ou cortar o canal alfa. `TacticalMiniatureTokenComponent` recebe aparência, catálogo, tamanho, coordenada, seleção e rótulos visuais; reutiliza `MiniatureCompositionComponent` para camadas e equipamento já sincronizados. Seleção e estados são somente indicadores de apresentação: o componente não move criaturas nem executa regras de combate. O mesmo contrato aceita NPCs e criaturas sem depender de `CharacterRecord`.
+
+Artes corporais ausentes ou pendentes são sinalizadas sem substituir imagens. `MiniatureImageProcessorService` compartilha promessas de recoloração por asset e paleta, evitando refazer o mesmo processamento entre miniaturas; o cache é limitado a 256 combinações e remove resultados com falha.
+
+Validação F05-H: 530 testes em 57 arquivos aprovados; TypeScript da aplicação e testes aprovado; build Pages aprovado; `git diff --check` aprovado. Os testes cobrem as seis ocupações, Tiny em quarto de célula, escalas, três âncoras, preservação de proporções, seleção/estados, camadas de equipamento, arte pendente e cache de recoloração.
+
+## F05-I — encerramento integrado
+
+O sistema de miniaturas F05-A–H está implementado: modelo visual versionado e persistido por personagem, catálogo estático validado, composição por camadas, personalização, sincronização de equipamentos, editor aprovado, miniatura na ficha, compatibilidade com registros antigos e token preparatório reutilizável. `CharacterService` mantém a aparência no agregado da conta ativa, preserva registros antigos sem o campo e reconcilia apenas mudanças visuais/equipamento já existente; testes de serviço cobrem leitura e escrita entre contas distintas. A suíte integrada verifica modelo, catálogo, composição, personalização, equipamento, editor, ficha e geometria/token tático.
+
+O sistema funcional não significa que as ilustrações finais estejam prontas. Neste commit, `availableImagePaths` continua vazio e os 13 registros de componentes do catálogo permanecem com `artworkStatus: pending`; nenhum PNG artístico, imagem genérica ou recurso substituto foi criado. O editor e a ficha exibem o estado pendente e não quebram quando os arquivos de arte não existem. A F05-H fornece somente geometria e representação reutilizável para um futuro tabuleiro; não há tabuleiro, movimento ou combate implementados.
+
+### Especificação para as artes definitivas pendentes
+
+Produzir um PNG RGBA transparente por componente catalogado, usando o caminho declarado em `public/data/character/miniature-components.json` sob `assets/miniatures/components/`. O quadro comum é 1024×1024 px, origem no canto superior esquerdo; todos os registros atuais usam `position: { x: 0, y: 0 }`, então a arte deve ser exportada no quadro completo, sem recorte individual nem deslocamento embutido. Manter o posicionamento do desenho relativo às âncoras normalizadas abaixo e preservar o canal alfa; pixels transparentes devem permanecer transparentes, inclusive após recoloração. A cor de chave indicada por `colorSlots` é reservada para a região recolorível e não deve aparecer como cor final da arte. Não achatar sobre fundo opaco.
+
+| Categoria e arquivo | Dimensão e posição | Âncoras normalizadas (x, y) |
+|---|---|---|
+| `body/humanoid-standard.png` | 1024×1024; (0, 0) | cabeça (0,50; 0,08), olhos (0,50; 0,16), pescoço (0,50; 0,23), ombros (0,34/0,66; 0,29), cintura (0,50; 0,57), mãos (0,16/0,84; 0,49), pés (0,40/0,60; 0,96) |
+| `skin-tone/base.png` | 1024×1024; (0, 0) | pescoço (0,50; 0,23), mãos (0,16/0,84; 0,49) |
+| `face/neutral.png`, `eyes/default.png` | 1024×1024; (0, 0) | olhos (0,50; 0,16); rosto também usa pescoço (0,50; 0,23) |
+| `hair/short.png` | 1024×1024; (0, 0) | topo da cabeça (0,50; 0,08), olhos (0,50; 0,16) |
+| `beard/short.png` | 1024×1024; (0, 0) | olhos (0,50; 0,16), pescoço (0,50; 0,23) |
+| `species-trait/dragonborn-horns.png` | 1024×1024; (0, 0) | topo da cabeça (0,50; 0,08) |
+| `clothing/traveler.png`, `clothing/robe.png`, `armor/leather.png` | 1024×1024; (0, 0) | pescoço (0,50; 0,23), ombros (0,34/0,66; 0,29), cintura (0,50; 0,57) |
+| `weapon/short-sword.png` | 1024×1024; (0, 0) | mão direita (0,84; 0,49) |
+| `shield/round.png` | 1024×1024; (0, 0) | mão esquerda (0,16; 0,49) |
+| `accessory/pendant.png` | 1024×1024; (0, 0) | pescoço (0,50; 0,23) |
+
+Os IDs, caminhos, ordem de camada, posição, âncoras, compatibilidade, cores reservadas e variantes do catálogo são a referência normativa para produção e integração das artes. A escala de personagem e a ocupação do token são calculadas pelos motores; a arte não deve ser redimensionada para o tamanho da célula.
+
+Validação integrada F05-I: 530 testes em 57 arquivos aprovados (`npm.cmd test -- --watch=false`); TypeScript de aplicação e testes aprovado (`npx.cmd tsc -p tsconfig.app.json --noEmit` e `npx.cmd tsc -p tsconfig.spec.json --noEmit`); `npm.cmd run build:pages` aprovado; `git diff --check` aprovado. O build produz bundle inicial de 640,64 kB e reporta avisos de orçamento existentes; não impede a compilação. Interfaces F05-F e F05-G têm aprovação visual registrada. Publicação e commit exclusivos da F05 serão registrados em `MEMORY.md` após confirmação do Pages.

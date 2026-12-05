@@ -307,3 +307,9 @@ Capturas reais Edge: artifacts/p05-arcana-grid-desktop.png, artifacts/p05-arcana
 ## P06 — catálogo zodiacal (2026-12-04; implementação validada, aprovação visual pendente)
 
 Criadas as oito ilustrações zodiacais ausentes em PNG quadrado 1024×1024, mantendo as quatro imagens existentes e os 12 ícones SVG. Cada imagem carregou no Edge sob o signo correto; nenhuma falha de rede ou erro de página. Mobile em 390 px sem overflow. Capturas: `artifacts/p06-zodiac-desktop.png`, `artifacts/p06-zodiac-mobile.png`, `artifacts/p06-zodiac-contact-sheet.png`. Suíte completa 403/403 em 37 arquivos; build aprovado com 633,74 kB iniciais e os 12 PNGs no output. `git diff --check` passou, com avisos LF/CRLF. P06 aguarda revisão visual; P07, commit e publicação não realizados.
+
+## F05-I — encerramento do sistema de miniaturas (2026-12-05)
+
+F05-A–H integradas: modelo/persistência visual isolada por conta, catálogo, composição e recoloração por camadas, personalização, projeção dos equipamentos, editor F05-F e ficha F05-G aprovados visualmente, compatibilidade com personagens antigos e token/geometria preparatórios. As seis categorias de tamanho e o token não implementam tabuleiro, movimento ou combate. Não foram produzidas artes: os 13 registros seguem `artworkStatus: pending`, `availableImagePaths` vazio; `docs/CHARACTERS.md` registra PNG RGBA 1024×1024, posição (0,0), âncoras normalizadas e transparência por componente.
+
+Validação integrada: suíte 530/530 em 57 arquivos; TypeScript app/spec; build Pages aprovado (bundle inicial 640,64 kB, com avisos de orçamento); `git diff --check` sem erros (avisos de normalização LF/CRLF). O commit F05 e o push serão seguidos pela conferência do workflow e do site publicado.

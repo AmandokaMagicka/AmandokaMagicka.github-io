@@ -1,0 +1,108 @@
+import { TestBed } from '@angular/core/testing';
+import { CharacterRecord } from '../../../engine/characters/character';
+import { MINIATURE_COMPONENT_TYPES, CharacterMiniatureAppearance } from '../../../engine/characters/miniature-appearance';
+import { MINIATURE_CATALOG_FORMAT_VERSION, MINIATURE_CANVAS_SIZE, MiniatureCatalog, MiniatureCatalogComponent } from '../../../engine/characters/miniature-catalog';
+import { MiniatureImageProcessorService } from '../../core/characters/miniature-image-processor.service';
+import { MiniatureAppearanceEditorComponent } from './miniature-appearance-editor';
+
+const emptyCategories = Object.fromEntries(MINIATURE_COMPONENT_TYPES.map((category) => [category, [] as MiniatureCatalogComponent[]])) as MiniatureCatalog['categories'];
+const compatibility: MiniatureCatalogComponent['compatibility'] = { speciesIds: ['*'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: [] };
+
+function visualComponent(id: string, category: MiniatureCatalogComponent['category'], options: {
+  artworkStatus?: 'available' | 'pending'; colorSlots?: Record<string, string>; colorVariants?: MiniatureCatalogComponent['colorVariants'];
+} = {}): MiniatureCatalogComponent {
+  return { id, name: id, category,
+    asset: { path: `assets/miniatures/components/${category}/${id.split('.').at(-1)}.png`, format: 'png', transparency: 'alpha' },
+    order: (MINIATURE_COMPONENT_TYPES.indexOf(category) + 1) * 10, availability: 'available', artworkStatus: options.artworkStatus ?? 'available',
+    dimensions: { width: MINIATURE_CANVAS_SIZE, height: MINIATURE_CANVAS_SIZE }, position: { x: 0, y: 0 }, anchors: { neck: { x: .5, y: .23 } },
+    compatibility, ...(options.colorSlots ? { colorSlots: options.colorSlots } : {}), ...(options.colorVariants ? { colorVariants: options.colorVariants } : {}) };
+}
+
+const body = visualComponent('body.standard', 'body');
+const skin = visualComponent('skin.base', 'skin-tone', { colorSlots: { skin: '#ff00ff' },
+  colorVariants: [{ id: 'skin.warm', name: 'Quente', colors: { skin: '#b9875c' } }, { id: 'skin.cool', name: 'Fria', colors: { skin: '#c8a9a0' } }] });
+const hair = visualComponent('hair.short', 'hair', { colorSlots: { hair: '#00ffff' },
+  colorVariants: [{ id: 'hair.silver', name: 'Prateado', colors: { hair: '#c5c3cc' } }] });
+const pendingClothes = visualComponent('clothing.travelers', 'clothing', { artworkStatus: 'pending' });
+const catalog: MiniatureCatalog = {
+  formatVersion: MINIATURE_CATALOG_FORMAT_VERSION,
+  coordinateSystem: { canvasWidth: MINIATURE_CANVAS_SIZE, canvasHeight: MINIATURE_CANVAS_SIZE, unit: 'px', anchorUnit: 'normalized', origin: 'top-left' },
+  standardAnchors: ['neck'], availableImagePaths: [body.asset.path, skin.asset.path, hair.asset.path],
+  bodyTypes: [{ id: 'humanoid-standard', name: 'Humanoide padrão' }],
+  categories: { ...emptyCategories, body: [body], 'skin-tone': [skin], hair: [hair], clothing: [pendingClothes] }, incompatibilities: [],
+};
+const originalAppearance: CharacterMiniatureAppearance = { formatVersion: 1, layers: [
+  { id: 'layer:body', component: 'body', asset: { id: body.id, ...body.asset }, order: 10 },
+  { id: 'layer:skin', component: 'skin-tone', asset: { id: skin.id, ...skin.asset }, order: 20 },
+] };
+const character = { id: 'character-1', name: 'Mira', status: 'complete', species: { id: 'species.human', category: 'species' },
+  equipment: {}, miniatureAppearance: originalAppearance } as CharacterRecord;
+
+describe('MiniatureAppearanceEditorComponent', () => {
+  let colorize: ReturnType<typeof vi.fn>;
+  beforeEach(() => {
+    colorize = vi.fn().mockResolvedValue('data:image/png;base64,test');
+    TestBed.configureTestingModule({ imports: [MiniatureAppearanceEditorComponent], providers: [
+      { provide: MiniatureImageProcessorService, useValue: { colorize } },
+    ] });
+  });
+  afterEach(() => TestBed.resetTestingModule());
+
+  function createEditor() {
+    const fixture = TestBed.createComponent(MiniatureAppearanceEditorComponent);
+    fixture.componentRef.setInput('character', character);
+    fixture.componentRef.setInput('catalog', catalog);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('shows the full-body preview, compact categories, and pending art without placeholder images', () => {
+    const fixture = createEditor();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('app-miniature-composition')).not.toBeNull();
+    expect(element.querySelectorAll('.category-tab')).toHaveLength(12);
+    expect(element.querySelector('.preview-pending')).toBeNull();
+    [...element.querySelectorAll<HTMLButtonElement>('.category-tab')].find((button) => button.textContent?.includes('Roupas'))?.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.visibleComponents.map((item) => item.id)).toContain(pendingClothes.id);
+    const pendingOption = [...element.querySelectorAll<HTMLButtonElement>('.component-option')]
+      .find((button) => button.textContent?.includes(pendingClothes.name));
+    expect(pendingOption?.disabled).toBe(true);
+    expect(pendingOption?.textContent).toContain('Arte pendente');
+    expect(element.querySelectorAll('.component-option img')).toHaveLength(0);
+  });
+
+  it('edits components and catalog colors in a local draft; cancel leaves the character untouched', () => {
+    const fixture = createEditor();
+    const editor = fixture.componentInstance;
+    const canceled = vi.fn();
+    const saved = vi.fn();
+    editor.cancelled.subscribe(canceled);
+    editor.saved.subscribe(saved);
+    editor.selectCategory('hair');
+    fixture.detectChanges();
+    expect(editor.compatibleIds.has(hair.id)).toBe(true);
+    editor.selectComponent(hair);
+    editor.selectColor('hair.silver');
+    expect(editor.appearance.layers.find((layer) => layer.component === 'hair')?.colors).toEqual({ hair: '#c5c3cc' });
+    editor.cancel();
+    expect(canceled).toHaveBeenCalledOnce();
+    expect(saved).not.toHaveBeenCalled();
+    expect(character.miniatureAppearance).toEqual(originalAppearance);
+  });
+
+  it('restores catalog defaults and emits only the visual configuration on save', () => {
+    const fixture = createEditor();
+    const editor = fixture.componentInstance;
+    const saved = vi.fn();
+    editor.saved.subscribe(saved);
+    editor.selectCategory('hair');
+    editor.selectComponent(hair);
+    editor.selectColor('hair.silver');
+    editor.restoreDefault();
+    expect(editor.appearance.layers.map((layer) => layer.asset.id)).toEqual(['body.standard', 'skin.base']);
+    editor.save();
+    expect(saved).toHaveBeenCalledWith(expect.objectContaining({ bodyTypeId: 'humanoid-standard', layers: expect.any(Array) }));
+    expect(character.miniatureAppearance).toEqual(originalAppearance);
+  });
+});

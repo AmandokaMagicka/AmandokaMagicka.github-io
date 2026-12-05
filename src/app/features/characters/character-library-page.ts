@@ -3,19 +3,30 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { CatalogCategory, CatalogFile, CatalogLocaleBundle } from '../../../engine/catalog/catalog-types';
 import { CharacterCatalogReference, CharacterRecord } from '../../../engine/characters/character';
+import { CharacterMiniatureAppearance, createCharacterMiniatureAppearance } from '../../../engine/characters/miniature-appearance';
+import { MiniatureCatalog } from '../../../engine/characters/miniature-catalog';
+import { MiniatureEquippedItem, reconcileMiniatureEquipment } from '../../../engine/characters/miniature-equipment';
 import { localizedCatalogName } from '../../../engine/catalog/catalog-localization';
 import { AbilityName, effectiveAbilityScore } from '../../../engine/rules/abilities';
 import { CharacterService } from '../../core/characters/character.service';
 import { CatalogDataService } from '../../core/services/catalog-data.service';
+import { MiniatureCatalogService } from '../../core/characters/miniature-catalog.service';
+import { MiniatureAppearanceEditorComponent } from './miniature-appearance-editor';
+import { MiniatureCompositionComponent } from '../../shared/components/miniature-composition/miniature-composition';
 
 @Component({
-  selector: 'app-character-library-page', standalone: true, imports: [DatePipe, RouterLink],
+  selector: 'app-character-library-page', standalone: true, imports: [DatePipe, RouterLink, MiniatureAppearanceEditorComponent, MiniatureCompositionComponent],
   template: `
     <main class="character-library" aria-labelledby="library-title">
       <header class="library-heading"><p class="eyebrow">SUA JORNADA</p><h1 id="library-title">Meus personagens</h1><p>Consulte suas fichas e leve seus personagens com você em arquivos JSON.</p><div class="library-actions"><a class="primary-action" routerLink="/personagens/criar">Criar personagem <span aria-hidden="true">↗</span></a><button class="secondary-action" type="button" (click)="openImport()" [disabled]="busy">Importar JSON</button><input #filePicker class="visually-hidden" type="file" accept="application/json,.json" (change)="importFile($event)" aria-label="Escolher arquivo de personagem JSON" /></div></header>
       @if (loading) { <p class="library-message" role="status">Carregando personagens…</p> }
       @if (error) { <p class="library-message error" role="alert">{{ error }}</p> }
       @if (message) { <p class="library-message success" role="status">{{ message }}</p> }
+      @if (editingCharacter && miniatureCatalog) {
+        <app-miniature-appearance-editor [character]="editingCharacter" [catalog]="miniatureCatalog"
+          [equipmentLabels]="equipmentLabels(editingCharacter)" [saving]="busy"
+          (saved)="saveAppearance($event)" (cancelled)="cancelAppearance()" />
+      }
       @if (!loading && !characters.length) { <section class="library-empty"><span aria-hidden="true">✧</span><h2>Sua coleção começa aqui</h2><p>Crie um personagem ou importe uma ficha JSON para vê-la nesta biblioteca.</p></section> }
       <section class="character-grid" aria-label="Personagens salvos">
         @for (character of characters; track character.id) {
@@ -26,9 +37,28 @@ import { CatalogDataService } from '../../core/services/catalog-data.service';
             <p class="character-background">{{ referenceName(character.background) }}</p>
             <div class="character-actions">
               @if (character.status === 'draft') { <button type="button" class="text-action" (click)="resume(character)">Continuar rascunho</button> }
+              <button type="button" class="secondary-action appearance-action" (click)="openAppearance(character)" [disabled]="busy">Personalizar miniatura</button>
               <button type="button" class="secondary-action" (click)="exportCharacter(character)" [disabled]="busy">Exportar JSON</button>
             </div>
             <details class="character-details"><summary>Ver ficha</summary>
+              <section class="sheet-miniature" aria-label="Miniatura do personagem">
+                <div class="sheet-miniature-heading"><h3>Miniatura</h3><button type="button" class="text-action" (click)="openAppearance(character)" [disabled]="busy">Editar aparência</button></div>
+                @if (miniatureCatalog) {
+                  <div class="sheet-miniature-frame">
+                    <app-miniature-composition [appearance]="miniatureAppearanceFor(character)" [catalog]="miniatureCatalog"
+                      [speciesId]="character.species?.id ?? '__unknown_species__'" [bodyTypeId]="miniatureBodyTypeFor(character)"
+                      [label]="'Miniatura de ' + character.name" />
+                  </div>
+                  @if (!hasAvailableMiniatureArtwork(character)) {
+                    <p class="sheet-miniature-status" role="status">Arte da miniatura pendente no catálogo. Nenhuma imagem substituta é exibida.</p>
+                  }
+                  @if (hasEquippedItems(character)) {
+                    <p class="sheet-equipment-status">{{ equipmentVisualSummary(character) }}</p>
+                  }
+                } @else {
+                  <p class="sheet-miniature-status" role="status">O catálogo de miniaturas está temporariamente indisponível.</p>
+                }
+              </section>
               @if (character.identity?.nickname || character.identity?.age || character.identity?.appearance) { <section><h3>Identidade</h3><p>@if (character.identity?.nickname) { <span>{{ character.identity?.nickname }} · </span> }@if (character.identity?.age) { <span>{{ character.identity?.age }} anos · </span> }{{ character.identity?.alignment || '' }}</p>@if (character.identity?.appearance) { <p>{{ character.identity?.appearance }}</p> }</section> }
               @if (character.abilities) { <section><h3>Atributos</h3><div class="ability-list">@for (ability of abilityNames; track ability) { <span>{{ abilityLabels[ability] }} <b>{{ effectiveScore(character, ability) }}</b></span> }</div></section> }
               @if (character.narrative.backstory || character.narrative.personality || character.narrative.ideals || character.narrative.bonds || character.narrative.flaws || character.narrative.objectives || character.narrative.motivations) { <section><h3>História e personalidade</h3>@if (character.narrative.backstory) { <p>{{ character.narrative.backstory }}</p> }@if (character.narrative.personality) { <p><b>Personalidade:</b> {{ character.narrative.personality }}</p> }@if (character.narrative.ideals) { <p><b>Ideais:</b> {{ character.narrative.ideals }}</p> }@if (character.narrative.bonds) { <p><b>Vínculos:</b> {{ character.narrative.bonds }}</p> }@if (character.narrative.flaws) { <p><b>Defeitos:</b> {{ character.narrative.flaws }}</p> }@if (character.narrative.objectives) { <p><b>Objetivos:</b> {{ character.narrative.objectives }}</p> }@if (character.narrative.motivations) { <p><b>Motivações:</b> {{ character.narrative.motivations }}</p> }</section> }
@@ -47,6 +77,7 @@ import { CatalogDataService } from '../../core/services/catalog-data.service';
 export class CharacterLibraryPage implements OnInit {
   private readonly charactersService = inject(CharacterService);
   private readonly catalogData = inject(CatalogDataService);
+  private readonly miniatureCatalogs = inject(MiniatureCatalogService);
   private readonly router = inject(Router);
   private readonly changeDetector = inject(ChangeDetectorRef);
   readonly abilityNames: readonly AbilityName[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
@@ -60,6 +91,8 @@ export class CharacterLibraryPage implements OnInit {
   busy = false;
   error = '';
   message = '';
+  editingCharacter?: CharacterRecord;
+  miniatureCatalog?: MiniatureCatalog;
 
   async ngOnInit(): Promise<void> { await this.refresh(); }
 
@@ -67,15 +100,95 @@ export class CharacterLibraryPage implements OnInit {
     this.loading = true;
     this.error = '';
     try {
-      const [records, bundle] = await Promise.all([this.charactersService.list(), this.catalogData.loadBundle()]);
+      const [records, bundle, miniatureCatalog] = await Promise.all([
+        this.charactersService.list(), this.catalogData.loadBundle(),
+        this.miniatureCatalogs.load().catch(() => undefined),
+      ]);
       this.characters = records.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
       this.catalogs = bundle.catalogs;
       this.locale = bundle.locale;
+      this.miniatureCatalog = miniatureCatalog;
     } catch (error) { this.error = errorMessage(error); }
     finally { this.loading = false; this.changeDetector.detectChanges(); }
   }
 
   openImport(): void { document.querySelector<HTMLInputElement>('.character-library input[type=file]')?.click(); }
+
+  async openAppearance(character: CharacterRecord): Promise<void> {
+    this.busy = true; this.error = ''; this.message = '';
+    try {
+      this.miniatureCatalog = await this.miniatureCatalogs.load();
+      this.editingCharacter = character;
+    } catch (error) { this.error = errorMessage(error); }
+    finally { this.busy = false; this.changeDetector.detectChanges(); }
+  }
+
+  miniatureAppearanceFor(character: CharacterRecord): CharacterMiniatureAppearance {
+    const base = character.miniatureAppearance ?? createCharacterMiniatureAppearance();
+    if (!this.miniatureCatalog) return base;
+    const equippedItems = (['armor', 'shield', 'mainHand', 'offHand'] as const).flatMap((slot): MiniatureEquippedItem[] => {
+      const item = character.equipment[slot];
+      return item ? [{ ...item, slot } as MiniatureEquippedItem] : [];
+    });
+    return reconcileMiniatureEquipment(base, this.miniatureCatalog, equippedItems, character.species?.id).appearance;
+  }
+
+  miniatureBodyTypeFor(character: CharacterRecord): string {
+    return this.miniatureAppearanceFor(character).bodyTypeId ?? this.miniatureCatalog?.bodyTypes[0]?.id ?? 'humanoid-standard';
+  }
+
+  hasAvailableMiniatureArtwork(character: CharacterRecord): boolean {
+    if (!this.miniatureCatalog) return false;
+    const appearance = this.miniatureAppearanceFor(character);
+    return appearance.layers.some((layer) => layer.component === 'body'
+      && this.miniatureCatalog?.categories.body.some((component) => component.id === layer.asset.id
+        && component.availability === 'available' && component.artworkStatus === 'available'));
+  }
+
+  hasEquippedItems(character: CharacterRecord): boolean {
+    return (['armor', 'shield', 'mainHand', 'offHand'] as const).some((slot) => !!character.equipment[slot]);
+  }
+
+  equipmentVisualSummary(character: CharacterRecord): string {
+    if (!this.miniatureCatalog) return 'Os equipamentos continuam vinculados à ficha.';
+    const equippedItems = (['armor', 'shield', 'mainHand', 'offHand'] as const).flatMap((slot): MiniatureEquippedItem[] => {
+      const item = character.equipment[slot];
+      return item ? [{ ...item, slot } as MiniatureEquippedItem] : [];
+    });
+    const { unrepresented } = reconcileMiniatureEquipment(character.miniatureAppearance ?? createCharacterMiniatureAppearance(),
+      this.miniatureCatalog, equippedItems, character.species?.id);
+    if (!unrepresented.length) return 'As camadas visuais acompanham os espaços equipados na ficha.';
+    const details = unrepresented.map(({ equipment, reason }) => {
+      const name = this.referenceName(equipment);
+      const status = reason === 'mapping-missing' ? 'sem vínculo visual'
+        : reason === 'incompatible' ? 'incompatível com a aparência'
+          : reason === 'component-pending' ? 'componente visual pendente' : 'arte pendente';
+      return `${name}: ${status}`;
+    });
+    return `Equipamentos sincronizados com a ficha; ${details.join('; ')}.`;
+  }
+
+  async saveAppearance(appearance: CharacterMiniatureAppearance): Promise<void> {
+    const character = this.editingCharacter;
+    if (!character || this.busy) return;
+    this.busy = true; this.error = ''; this.message = '';
+    try {
+      const updated = await this.charactersService.update(character.id, { miniatureAppearance: appearance });
+      this.characters = this.characters.map((item) => item.id === updated.id ? updated : item);
+      this.editingCharacter = undefined;
+      this.message = `A aparência de “${updated.name}” foi salva.`;
+    } catch (error) { this.error = errorMessage(error); }
+    finally { this.busy = false; this.changeDetector.detectChanges(); }
+  }
+
+  cancelAppearance(): void { if (!this.busy) this.editingCharacter = undefined; }
+
+  equipmentLabels(character: CharacterRecord): Partial<Record<'armor' | 'shield' | 'mainHand' | 'offHand', string>> {
+    return Object.fromEntries((['armor', 'shield', 'mainHand', 'offHand'] as const).flatMap((slot) => {
+      const reference = character.equipment[slot];
+      return reference ? [[slot, this.referenceName(reference)]] : [];
+    })) as Partial<Record<'armor' | 'shield' | 'mainHand' | 'offHand', string>>;
+  }
 
   async importFile(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;

@@ -7,6 +7,11 @@ import { LocalStorageService } from '../storage/local-storage.service';
 import { LocalAccountService } from '../profile/local-account.service';
 import { CHARACTER_CLOCK, CHARACTER_ID_GENERATOR, CharacterService, CharacterServiceError, characterStoreKeyForAccount } from './character.service';
 import { rollCharacterAbilityScores, selectCharacterAbilityDistributionMethod } from '../../../engine/characters/ability-distribution';
+import { MINIATURE_COMPONENT_TYPES } from '../../../engine/characters/miniature-appearance';
+import { MINIATURE_CATALOG_FORMAT_VERSION, MINIATURE_CANVAS_SIZE, MiniatureCatalog, MiniatureCatalogComponent } from '../../../engine/characters/miniature-catalog';
+import { MiniatureCatalogService } from './miniature-catalog.service';
+import { restoreDefaultMiniatureAppearance, selectMiniatureComponent } from '../../../engine/characters/miniature-personalization';
+import { setCharacterEquipmentSlot, clearCharacterEquipmentSlot } from '../../../engine/characters/starting-equipment';
 
 const manifest = { formatVersion: 1, sourceVersion: 'SRD 5.2.1', catalogs: {} };
 const catalog = (category: string, ids: string[]) => ({ formatVersion: 1, category: category as never,
@@ -19,6 +24,8 @@ const catalogIndex: CharacterCatalogIndex = { manifest, catalogs: new Map([
   ['species', catalog('species', ['species.human'])], ['classes', catalog('classes', ['classes.fighter','classes.wizard','classes.warlock','classes.druid','classes.bard','classes.ranger'])],
   ['backgrounds', catalog('backgrounds', ['backgrounds.acolyte'])], ['feats', catalog('feats', ['feats.alert','feats.magic-initiate'])],
   ['equipment', catalog('equipment', ['equipment.adventurers-pack'])],
+  ['weapons', catalog('weapons', ['weapons.shortsword'])], ['armor', catalog('armor', ['armor.leather-armor'])],
+  ['shields', catalog('shields', ['shields.shield'])],
   ['languages', catalog('languages', ['languages.common', 'languages.elvish', 'languages.dwarvish'])],
   ['spells', { ...catalog('spells', ['spells.light', 'spells.mage-hand', 'spells.shield','spells.mastery-low','spells.mastery-high','spells.circle-of-death','spells.contact-other-plane','spells.speak-with-animals','spells.find-familiar','spells.hunters-mark','spells.power-word-heal','spells.power-word-kill']), records: [
     { id:'spells.light', name:'Light', category:'spells', mechanics:{ level:0, classes:[{name:'Wizard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
@@ -35,6 +42,37 @@ const catalogIndex: CharacterCatalogIndex = { manifest, catalogs: new Map([
     { id:'spells.power-word-kill', name:'Power Word Kill', category:'spells', mechanics:{ level:9, classes:[{name:'Bard'}] }, source:{documentId:'srd',reference:'srd'}, relationships:[], execution:'supported' },
   ] } as unknown as ReturnType<typeof catalog>],
 ]) };
+
+const visualCategories = Object.fromEntries(MINIATURE_COMPONENT_TYPES.map((category) => [category, [] as MiniatureCatalogComponent[]])) as MiniatureCatalog['categories'];
+const visualBase: MiniatureCatalogComponent['compatibility'] = { speciesIds: ['*'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: [] };
+function visualComponent(id: string, category: MiniatureCatalogComponent['category'], compatibility = visualBase,
+  colorSlots?: Record<string, string>, colorVariants?: MiniatureCatalogComponent['colorVariants'],
+  equipmentRefs?: MiniatureCatalogComponent['equipmentRefs']): MiniatureCatalogComponent {
+  return { id, name: id, category, asset: { path: `assets/miniatures/components/${category}/${id.split('.').at(-1)}.png`, format: 'png', transparency: 'alpha' },
+    order: (MINIATURE_COMPONENT_TYPES.indexOf(category) + 1) * 10, availability: 'available', artworkStatus: 'available',
+    dimensions: { width: MINIATURE_CANVAS_SIZE, height: MINIATURE_CANVAS_SIZE }, position: { x: 0, y: 0 }, anchors: { neck: { x: 0.5, y: 0.23 } }, compatibility,
+    ...(colorSlots ? { colorSlots } : {}), ...(colorVariants ? { colorVariants } : {}), ...(equipmentRefs ? { equipmentRefs } : {}) };
+}
+const visualRecords = [
+  visualComponent('visual.body.standard', 'body'),
+  visualComponent('visual.skin.base', 'skin-tone', { ...visualBase, requiresComponentIds: ['visual.body.standard'] }, { skin: '#ff00ff' }, [
+    { id: 'visual.color.skin.warm', name: 'Quente', colors: { skin: '#b9875c' } },
+  ]),
+  visualComponent('visual.face.default', 'face', { ...visualBase, requiresComponentIds: ['visual.body.standard'] }),
+  visualComponent('visual.trait.human', 'species-trait', { speciesIds: ['species.human'], bodyTypeIds: ['humanoid-standard'], requiresComponentIds: ['visual.body.standard'] }),
+  visualComponent('visual.armor.leather', 'armor', { ...visualBase, requiresComponentIds: ['visual.body.standard'] }, undefined, undefined,
+    [{ category: 'armor', id: 'armor.leather-armor' }]),
+  visualComponent('visual.weapon.short', 'weapon', { ...visualBase, requiresComponentIds: ['visual.body.standard'] }, undefined, undefined,
+    [{ category: 'weapons', id: 'weapons.shortsword' }]),
+  visualComponent('visual.shield.round', 'shield', { ...visualBase, requiresComponentIds: ['visual.body.standard'] }, undefined, undefined,
+    [{ category: 'shields', id: 'shields.shield' }]),
+  visualComponent('visual.accessory.pendant', 'accessory'),
+];
+for (const component of visualRecords) visualCategories[component.category].push(component);
+const visualCatalog: MiniatureCatalog = { formatVersion: MINIATURE_CATALOG_FORMAT_VERSION,
+  coordinateSystem: { canvasWidth: MINIATURE_CANVAS_SIZE, canvasHeight: MINIATURE_CANVAS_SIZE, unit: 'px', anchorUnit: 'normalized', origin: 'top-left' },
+  standardAnchors: ['neck'], availableImagePaths: visualRecords.map((component) => component.asset.path),
+  bodyTypes: [{ id: 'humanoid-standard', name: 'Padrão' }], categories: visualCategories, incompatibilities: [] };
 
 describe('CharacterService (F04-A)', () => {
   let service: CharacterService;
@@ -54,6 +92,7 @@ describe('CharacterService (F04-A)', () => {
       LocalStorageService,
       { provide: LocalAccountService, useValue: { get signedIn() { return signedIn; }, get account() { return signedIn ? account : null; } } },
       { provide: CatalogDataService, useValue: { loadBundle: async () => catalogIndex } },
+      { provide: MiniatureCatalogService, useValue: { load: async () => visualCatalog } },
       { provide: CHARACTER_ID_GENERATOR, useValue: () => `character-${++id}` },
       { provide: CHARACTER_CLOCK, useValue: () => new Date(Date.UTC(2026, 11, 2, 12, 0, time++)).toISOString() },
     ] });
@@ -117,6 +156,7 @@ describe('CharacterService (F04-A)', () => {
     TestBed.configureTestingModule({ providers: [
       LocalStorageService, { provide: LocalAccountService, useValue: { get signedIn() { return signedIn; }, get account() { return signedIn ? account : null; } } },
       { provide: CatalogDataService, useValue: { loadBundle: async () => catalogIndex } },
+      { provide: MiniatureCatalogService, useValue: { load: async () => visualCatalog } },
       { provide: CHARACTER_ID_GENERATOR, useValue: () => 'unused' }, { provide: CHARACTER_CLOCK, useValue: () => '2026-12-02T12:01:00.000Z' },
     ] });
     service = TestBed.inject(CharacterService);
@@ -141,6 +181,77 @@ describe('CharacterService (F04-A)', () => {
     await expect(service.update(draft.id, { identity: undefined })).rejects.toThrow('identidade narrativa');
   });
 
+  it('persists visual miniature layers per character and keeps them isolated by account', async () => {
+    const draft = await service.createDraft('Mira');
+    const appearance = {
+      formatVersion: 1 as const,
+      bodyTypeId: 'humanoid-standard',
+      layers: [
+        { id: 'layer:body', component: 'body' as const, order: 10,
+          asset: { id: 'visual.body.standard', path: visualRecords[0].asset.path, format: 'png' as const, transparency: 'alpha' as const } },
+        { id: 'layer:skin', component: 'skin-tone' as const, order: 20,
+          asset: { id: 'visual.skin.base', path: visualRecords[1].asset.path, format: 'png' as const, transparency: 'alpha' as const },
+          colors: { skin: '#b9875c' } },
+      ],
+    };
+    await service.update(draft.id, { miniatureAppearance: appearance });
+    expect((await service.getById(draft.id))?.miniatureAppearance).toEqual(appearance);
+
+    account = { nickname: 'Bea', createdAt: '2026-12-03T10:00:00.000Z' };
+    expect(await service.list()).toEqual([]);
+    const bea = await service.createDraft('Tarin');
+    expect(bea.miniatureAppearance).toEqual({ formatVersion: 1, layers: [] });
+    await service.update(bea.id, { miniatureAppearance: { formatVersion: 1, bodyTypeId: 'humanoid-standard', layers: [] } });
+    expect((await service.getById(bea.id))?.miniatureAppearance).toMatchObject({ bodyTypeId: 'humanoid-standard', layers: [] });
+
+    account = { nickname: 'Ada', createdAt: '2026-12-01T10:00:00.000Z' };
+    expect((await service.getById(draft.id))?.miniatureAppearance).toEqual(appearance);
+    expect((await service.list()).map((character) => character.id)).toEqual([draft.id]);
+  });
+
+  it('persists aesthetic choices and reconciles species-specific layers without changing mechanics', async () => {
+    const draft = await service.createDraft('Mira');
+    const beforeMechanics = { abilities: draft.abilities, hitPoints: draft.hitPoints, resources: draft.resources };
+    let appearance = restoreDefaultMiniatureAppearance(visualCatalog, 'species.human');
+    appearance = selectMiniatureComponent(appearance, visualCatalog, 'visual.face.default', 'species.human');
+    appearance = selectMiniatureComponent(appearance, visualCatalog, 'visual.trait.human', 'species.human');
+    const human = await service.update(draft.id, {
+      species: { id: 'species.human', category: 'species' }, miniatureAppearance: appearance,
+    });
+    expect(human.miniatureAppearance?.layers.map((layer) => layer.asset.id)).toContain('visual.trait.human');
+    const withoutSpecies = await service.update(draft.id, { species: undefined });
+    expect(withoutSpecies.miniatureAppearance?.layers.map((layer) => layer.asset.id)).toEqual([
+      'visual.body.standard', 'visual.skin.base', 'visual.face.default',
+    ]);
+    expect({ abilities: withoutSpecies.abilities, hitPoints: withoutSpecies.hitPoints, resources: withoutSpecies.resources }).toEqual(beforeMechanics);
+  });
+
+  it('mirrors equipped mechanical items into visual layers and removes them when unequipped', async () => {
+    const draft = await service.createDraft('Mira');
+    const weaponRef = { category: 'weapons' as const, id: 'weapons.shortsword' };
+    const withInventory = { ...draft, inventory: [{ item: weaponRef, quantity: 1 }] };
+    const equipped = setCharacterEquipmentSlot(withInventory, catalogIndex, 0, 'mainHand');
+    const appearance = restoreDefaultMiniatureAppearance(visualCatalog, 'species.human');
+    const persisted = await service.update(draft.id, {
+      inventory: equipped.inventory, equipment: equipped.equipment, miniatureAppearance: appearance,
+    });
+    expect(persisted.equipment.mainHand).toEqual(weaponRef);
+    expect(persisted.miniatureAppearance?.layers.map((layer) => layer.asset.id)).toContain('visual.weapon.short');
+
+    const visualOnly = selectMiniatureComponent(persisted.miniatureAppearance, visualCatalog, 'visual.accessory.pendant', 'species.human');
+    const styled = await service.update(draft.id, { miniatureAppearance: visualOnly });
+    expect(styled.inventory).toEqual(persisted.inventory);
+    expect(styled.equipment).toEqual(persisted.equipment);
+    expect(styled.miniatureAppearance?.layers.map((layer) => layer.asset.id)).toContain('visual.accessory.pendant');
+
+    const unequipped = clearCharacterEquipmentSlot(styled, 'mainHand');
+    const removed = await service.update(draft.id, { inventory: unequipped.inventory, equipment: unequipped.equipment });
+    expect(removed.equipment.mainHand).toBeUndefined();
+    expect(removed.miniatureAppearance?.layers.map((layer) => layer.asset.id)).not.toContain('visual.weapon.short');
+    expect(removed.miniatureAppearance?.layers.map((layer) => layer.asset.id)).toContain('visual.body.standard');
+    expect(removed.inventory).toEqual(unequipped.inventory);
+  });
+
   it('persists a random ability pool and restores the same results without rerolling', async () => {
     const draft = await service.createDraft('Mira');
     const selected = selectCharacterAbilityDistributionMethod(draft, 'random-generation');
@@ -152,6 +263,7 @@ describe('CharacterService (F04-A)', () => {
     TestBed.configureTestingModule({ providers: [
       LocalStorageService, { provide: LocalAccountService, useValue: { get signedIn() { return signedIn; }, get account() { return signedIn ? account : null; } } },
       { provide: CatalogDataService, useValue: { loadBundle: async () => catalogIndex } },
+      { provide: MiniatureCatalogService, useValue: { load: async () => visualCatalog } },
       { provide: CHARACTER_ID_GENERATOR, useValue: () => 'unused' }, { provide: CHARACTER_CLOCK, useValue: () => '2026-12-02T12:01:00.000Z' },
     ] });
     service = TestBed.inject(CharacterService);

@@ -27,7 +27,16 @@ Estados possÃ­veis: **planejada**, **em andamento**, **concluÃ­da**. SÃ³ m
 | F04-H | Nome, identidade e história | Concluída — identidade biográfica e narrativa persistidas, validadas na conclusão e compatíveis com registros antigos; 434 testes, TypeScript app/spec, build Pages e `git diff --check` aprovados |
 | F04-I | Interface integrada | Planejada |
 | F04-J | Validação final | Planejada |
-| F05 | PersonalizaÃ§Ã£o visual de miniaturas | Planejada |
+| F05 | Personalização visual de miniaturas | Concluída e publicada — F05-A–I integradas; sistema funcional com 13 artes pendentes; interfaces F/G aprovadas; tabuleiro permanece futuro |
+| F05-A | Modelo de miniaturas de personagens | Implementada — modelo visual versionado, camadas PNG alfa, ordem/cores, validação e persistência por personagem/conta; validação registrada em `CHARACTERS.md` |
+| F05-B | Catálogo de componentes visuais | Implementada — JSON estático em 12 categorias, geometrias padronizadas, compatibilidade, variações de cor e estados de arte; 486 testes, TypeScript, build Pages e diff-check aprovados |
+| F05-C | Motor de composição de miniaturas | Implementada — composição pura, componente standalone, alinhamento por âncoras, PNG alfa e recoloração seletiva; 499 testes, TypeScript, build Pages e diff-check aprovados |
+| F05-D | Motor de personalização de aparência | Implementada — seleção, cores, compatibilidade, reconciliação e persistência visual sem efeitos mecânicos; 506 testes, TypeScript, build Pages e diff-check aprovados |
+| F05-E | Personalização visual de equipamentos | Implementada — associações tipadas com itens SRD, espelhamento de espaços equipados, compatibilidade e camadas pendentes tratadas; 511 testes, TypeScript, build Pages e diff-check aprovados |
+| F05-F | Interface de personalização de miniaturas | Concluída — editor responsivo, prévia composta e salvar/cancelar; capturas desktop/mobile em `artifacts/f05-f/`; aprovação visual registrada |
+| F05-G | Integração das miniaturas com a ficha | Concluída — compositor na ficha, editor, compatibilidade legada e equipamento sincronizado; capturas desktop/mobile e aprovação visual registradas |
+| F05-H | Preparação das miniaturas para o tabuleiro tático | Concluída — ocupação, âncoras, token reutilizável e cache de recoloração; nenhuma regra de tabuleiro/movimento/combate |
+| F05-I | Validação integrada e publicação | Concluída — 530 testes, TypeScript app/spec, build Pages e diff-check aprovados; commit e deploy registrados em `MEMORY.md`; 13 artes transparentes pendentes especificadas em `CHARACTERS.md` |
 | F06 | Ficha de personagem | Planejada |
 | F07 | InventÃ¡rio e equipamentos | Planejada |
 | F08 | Tabuleiro 2D | Planejada |
