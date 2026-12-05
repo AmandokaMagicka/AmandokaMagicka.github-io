@@ -70,6 +70,31 @@ describe('CharacterService (F04-A)', () => {
     expect(storage.get<{ formatVersion: number; records: CharacterRecord[] }>(characterStoreKeyForAccount(account.nickname, account.createdAt))?.formatVersion).toBe(1);
   });
 
+  it('exports a character as JSON and imports it as a separate validated record for the active account', async () => {
+    const draft = await service.createDraft('Mira');
+    const exported = await service.exportJson(draft.id);
+    const imported = await service.importJson(exported);
+    expect(imported.name).toBe('Mira');
+    expect(imported.id).not.toBe(draft.id);
+    expect(imported.status).toBe('draft');
+    expect(imported.conditions.creatureId).toBe(imported.id);
+    expect((await service.list()).map(record => record.id)).toEqual([draft.id, imported.id]);
+  });
+
+  it('imports a JSON character into only the currently signed-in account store', async () => {
+    const ada = await service.createDraft('Mira');
+    const exported = await service.exportJson(ada.id);
+    account = { nickname: 'Bea', createdAt: '2026-12-03T10:00:00.000Z' };
+    const beaCopy = await service.importJson(exported);
+    expect((await service.list()).map(record => record.id)).toEqual([beaCopy.id]);
+    account = { nickname: 'Ada', createdAt: '2026-12-01T10:00:00.000Z' };
+    expect((await service.list()).map(record => record.id)).toEqual([ada.id]);
+  });
+
+  it('rejects unknown JSON imports', async () => {
+    await expect(service.importJson('{bad')).rejects.toMatchObject({ code: 'invalid-import' });
+  });
+
   it('isolates characters by local account and requires an active session', async () => {
     const adaCharacter = await service.createDraft('Personagem de Ada');
     account = { nickname: 'Bea', createdAt: '2026-12-02T10:00:00.000Z' };
@@ -301,5 +326,11 @@ describe('CharacterService (F04-A)', () => {
     const completed = await service.complete(draft.id);
     expect(completed.status).toBe('complete');
     await expect(service.update(draft.id, { abilities: undefined })).rejects.toThrow('Rascunho incompleto');
+
+    const exported = JSON.parse(await service.exportJson(draft.id));
+    exported.character.status = 'in-adventure'; exported.character.campaignId = 'campaign-external';
+    const importedCopy = await service.importJson(exported);
+    expect(importedCopy.status).toBe('complete');
+    expect(importedCopy.campaignId).toBeUndefined();
   });
 });

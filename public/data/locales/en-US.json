@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "locale": "en-US",
+  "categoryLabels": {
+    "species": "Species",
+    "classes": "Classes",
+    "subclasses": "Subclasses",
+    "backgrounds": "Backgrounds",
+    "feats": "Feats",
+    "skills": "Skills",
+    "languages": "Languages",
+    "weapons": "Weapons",
+    "armor": "Armor",
+    "shields": "Shields",
+    "tools": "Tools",
+    "equipment": "Equipment",
+    "spells": "Spells",
+    "monsters": "Monsters",
+    "damage-types": "Damage types"
+  },
+  "translations": {}
+}

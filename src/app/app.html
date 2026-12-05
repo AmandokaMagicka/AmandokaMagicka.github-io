@@ -26,6 +26,7 @@
           @if (userMenuOpen) {
             <nav class="user-menu-panel" aria-label="Menu do usuário"><div class="account-menu-identity"><img [src]="headerPhotoUrl() || 'assets/avatar-neutral.svg'" alt=""/><span><strong>{{ nickname }}</strong>@if (profiles.activeProfile?.creatorIdentity === 'creator') { <small class="creator-header-badge">Criadora</small> }</span></div>
               <a routerLink="/perfil" (click)="closeUserMenu()">Meu perfil</a>
+              <a routerLink="/personagens" (click)="closeUserMenu()">Meus personagens</a>
               <a routerLink="/personagens/criar" (click)="closeUserMenu()">Criar personagem</a>
               <a routerLink="/perfil" [queryParams]="{mode:'edit'}" (click)="closeUserMenu()">Editar perfil</a>
               <a routerLink="/perfil" [queryParams]="{tab:'achievements'}" (click)="closeUserMenu()">Conquistas</a>

@@ -1,6 +1,7 @@
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { CharacterCatalogIndex, CharacterRecord, CharacterStoreV1, CHARACTER_STORE_KEY, createCharacterDraft,
   isCatalogSnapshotCompatible, validateCharacter } from '../../../engine/characters/character';
+import { exportCharacterJson, readCharacterExport } from '../../../engine/characters/character-transfer';
 import { migrateCharacterStore } from '../../../engine/characters/character-store';
 import { reconcileCharacterProficiencies } from '../../../engine/characters/proficiencies';
 import { reconcileCharacterStartingEquipment } from '../../../engine/characters/starting-equipment';
@@ -18,7 +19,7 @@ export function characterStoreKeyForAccount(nickname: string, accountCreatedAt: 
 }
 
 export class CharacterServiceError extends Error {
-  constructor(message: string, readonly code: 'not-found' | 'not-signed-in' | 'duplicate-id' | 'invalid-transition' | 'invalid-store') {
+  constructor(message: string, readonly code: 'not-found' | 'not-signed-in' | 'duplicate-id' | 'invalid-transition' | 'invalid-store' | 'invalid-import') {
     super(message);
     this.name = 'CharacterServiceError';
   }
@@ -36,12 +37,7 @@ export class CharacterService {
   async createDraft(name: string): Promise<CharacterRecord> {
     const index = await this.catalogIndex();
     const store = await this.readStore(index);
-    let id = '';
-    for (let attempt = 0; attempt < 10; attempt++) {
-      const candidate = this.generateId();
-      if (typeof candidate === 'string' && candidate.trim() && !store.reservedIds.includes(candidate)) { id = candidate; break; }
-    }
-    if (!id) throw new CharacterServiceError('Não foi possível gerar um identificador único.', 'duplicate-id');
+    const id = this.uniqueId(store.reservedIds);
     const draft = createCharacterDraft(id, name, this.now(), index.manifest);
     store.reservedIds.push(id);
     store.records.push(draft);
@@ -83,6 +79,38 @@ export class CharacterService {
     const index = await this.catalogIndex();
     const store = await this.readStore(index);
     return store.records.map((record) => clone(validateCharacter(record, index)));
+  }
+
+  async exportJson(id: string): Promise<string> {
+    const record = await this.getById(id);
+    if (!record) throw new CharacterServiceError('Personagem não encontrado.', 'not-found');
+    return exportCharacterJson(record, this.now());
+  }
+
+  async importJson(value: unknown): Promise<CharacterRecord> {
+    const index = await this.catalogIndex();
+    const store = await this.readStore(index);
+    let source: CharacterRecord;
+    try { source = readCharacterExport(value); }
+    catch (error) { throw new CharacterServiceError(error instanceof Error ? error.message : 'Arquivo de personagem inválido.', 'invalid-import'); }
+    const id = this.uniqueId(store.reservedIds);
+    const now = this.now();
+    const importedStatus = source.status === 'in-adventure' ? 'complete' : source.status;
+    let imported: CharacterRecord;
+    try {
+      const candidate: CharacterRecord = {
+        ...clone(source), id, status: importedStatus, createdAt: now, updatedAt: now, campaignId: undefined,
+        conditions: { ...clone(source.conditions), creatureId: id },
+      };
+      imported = validateCharacter(reconcileCharacterSpellState(reconcileCharacterStartingEquipment(
+        reconcileCharacterProficiencies(candidate, index), index), index), index, candidate.status !== 'draft');
+    } catch (error) {
+      throw new CharacterServiceError(`O personagem do arquivo não passou pela validação atual. ${error instanceof Error ? error.message : ''}`, 'invalid-import');
+    }
+    store.records.push(imported);
+    store.reservedIds.push(id);
+    this.writeStore(store);
+    return clone(imported);
   }
 
   async update(id: string, changes: Partial<Omit<CharacterRecord, 'id' | 'createdAt' | 'updatedAt'>>): Promise<CharacterRecord> {
@@ -148,6 +176,14 @@ export class CharacterService {
   private async catalogIndex(): Promise<CharacterCatalogIndex> {
     this.catalogIndexPromise ??= this.catalogData.loadBundle();
     return this.catalogIndexPromise;
+  }
+
+  private uniqueId(reserved: readonly string[]): string {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const candidate = this.generateId();
+      if (typeof candidate === 'string' && candidate.trim() && !reserved.includes(candidate)) return candidate;
+    }
+    throw new CharacterServiceError('Não foi possível gerar um identificador único.', 'duplicate-id');
   }
 
   private async readStore(index: CharacterCatalogIndex): Promise<CharacterStoreV1> {

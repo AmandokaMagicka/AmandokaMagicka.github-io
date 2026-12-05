@@ -7,6 +7,10 @@ export const CATALOG_CATEGORIES = [
 
 export type CatalogCategory = typeof CATALOG_CATEGORIES[number];
 
+export const DEFAULT_CATALOG_LOCALE = 'pt-BR';
+export const CATALOG_LOCALES = ['pt-BR', 'en-US'] as const;
+export type CatalogLocale = typeof CATALOG_LOCALES[number];
+
 export interface CatalogSource {
   documentId: string;
   reference: string;
